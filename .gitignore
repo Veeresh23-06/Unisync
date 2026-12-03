@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
