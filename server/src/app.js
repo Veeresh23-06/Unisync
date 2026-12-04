@@ -9,6 +9,17 @@ const { generalApiRateLimiter } = require("./middleware/rateLimiter");
 const { notFoundHandler } = require("./middleware/notFoundHandler");
 const { errorHandler } = require("./middleware/errorHandler");
 const authRouter = require("./routes/authRoutes");
+const profileRouter = require("./routes/profileRoutes");
+const meRouter = require("./routes/meRoutes");
+const referenceRouter = require("./routes/referenceRoutes");
+const blockRouter = require("./routes/blockRoutes");
+const connectionRouter = require("./routes/connectionRoutes");
+const opportunityRouter = require("./routes/opportunityRoutes");
+const teamRouter = require("./routes/teamRoutes");
+const invitationRouter = require("./routes/invitationRoutes");
+const notificationRouter = require("./routes/notificationRoutes");
+const reportRouter = require("./routes/reportRoutes");
+const dashboardRouter = require("./routes/dashboardRoutes");
 
 // Build strict CORS options so only the configured frontend origin can send requests with credentials.
 function createCorsOptions(settings) {
@@ -40,6 +51,17 @@ function createApplication() {
 
   app.get("/api/health", handleHealthCheck);
   app.use("/api/auth", authRouter);
+  app.use("/api/profiles", profileRouter);
+  app.use("/api/me", meRouter);
+  app.use("/api/blocks", blockRouter);
+  app.use("/api/connections", connectionRouter);
+  app.use("/api/opportunities", opportunityRouter);
+  app.use("/api/teams", teamRouter);
+  app.use("/api/invitations", invitationRouter);
+  app.use("/api/notifications", notificationRouter);
+  app.use("/api/reports", reportRouter);
+  app.use("/api/dashboard", dashboardRouter);
+  app.use("/api", referenceRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

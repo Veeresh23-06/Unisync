@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "UniSync API Collection",
-    "description": "Postman / Bruno compatible API collection for UniSync backend endpoints.",
+    "description": "Postman / Bruno compatible API collection for UniSync backend endpoints (Steps 3, 4, and 5).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -19,7 +19,6 @@
           "name": "Health Check",
           "request": {
             "method": "GET",
-            "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/health",
               "host": ["{{baseUrl}}"],
@@ -36,12 +35,7 @@
           "name": "Register Student (Success)",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"priya.k@example.com\",\n  \"password\": \"UniSyncTest123\",\n  \"fullName\": \"Priya Kulkarni\",\n  \"department\": \"CSE\",\n  \"studyYear\": 3\n}"
@@ -57,12 +51,7 @@
           "name": "Register Student (Duplicate Email - Expect 409)",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"priya.k@example.com\",\n  \"password\": \"UniSyncTest123\",\n  \"fullName\": \"Priya Kulkarni\",\n  \"department\": \"CSE\",\n  \"studyYear\": 3\n}"
@@ -78,12 +67,7 @@
           "name": "Register Student (Weak Password - Expect 400)",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"weak.test@example.com\",\n  \"password\": \"short\",\n  \"fullName\": \"Weak Password Test\",\n  \"department\": \"ECE\",\n  \"studyYear\": 2\n}"
@@ -99,15 +83,10 @@
           "name": "Login Student (Success - Sets httpOnly Cookie)",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"priya.k@example.com\",\n  \"password\": \"UniSyncTest123\"\n}"
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\",\n  \"password\": \"UniSyncDemo@2026\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
@@ -120,15 +99,10 @@
           "name": "Login Student (Wrong Password - Expect 401)",
           "request": {
             "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"priya.k@example.com\",\n  \"password\": \"WrongPassword99\"\n}"
+              "raw": "{\n  \"email\": \"aarav.sharma@example.com\",\n  \"password\": \"WrongPassword99\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/auth/login",
@@ -141,7 +115,6 @@
           "name": "Get Current User (/me)",
           "request": {
             "method": "GET",
-            "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/auth/me",
               "host": ["{{baseUrl}}"],
@@ -150,14 +123,451 @@
           }
         },
         {
-          "name": "Logout Student (Clears Cookie)",
+          "name": "Logout Student",
           "request": {
             "method": "POST",
-            "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/auth/logout",
               "host": ["{{baseUrl}}"],
               "path": ["api", "auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profiles & Discovery",
+      "item": [
+        {
+          "name": "Search Profiles (Filter by Department & Skill)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles?department=ECE&skill=Embedded&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"],
+              "query": [
+                { "key": "department", "value": "ECE" },
+                { "key": "skill", "value": "Embedded" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Profiles (SQL Injection String - Safe)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles?search=' OR '1'='1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles"],
+              "query": [{ "key": "search", "value": "' OR '1'='1" }]
+            }
+          }
+        },
+        {
+          "name": "Get Profile By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "2"]
+            }
+          }
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/me/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "me", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Aarav Sharma\",\n  \"department\": \"CSE\",\n  \"studyYear\": 3,\n  \"bio\": \"Full-stack Node.js and MySQL builder ready for VTU hackathons.\",\n  \"availability\": \"Weekends & evenings\",\n  \"githubUrl\": \"https://github.com/example-aarav\",\n  \"portfolioUrl\": \"https://example.com/aarav\",\n  \"isVisible\": true,\n  \"skills\": [\n    { \"name\": \"Node.js\", \"level\": \"advanced\" },\n    { \"name\": \"MySQL\", \"level\": \"intermediate\" }\n  ],\n  \"interests\": [\"Hackathons\", \"Open Source\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/me/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "me", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Edit Another User Profile (Expect 403)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Tampered Name\",\n  \"department\": \"CSE\",\n  \"studyYear\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profiles/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profiles", "2"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile Completion Percentage",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/me/profile-completion",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "me", "profile-completion"]
+            }
+          }
+        },
+        {
+          "name": "List Skills",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/skills",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "skills"]
+            }
+          }
+        },
+        {
+          "name": "List Departments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/departments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "departments"]
+            }
+          }
+        },
+        {
+          "name": "Block User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"blockedUserId\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/blocks",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "blocks"]
+            }
+          }
+        },
+        {
+          "name": "Unblock User",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/blocks/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "blocks", "3"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Connections",
+      "item": [
+        {
+          "name": "Send Connection Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiverId\": 6,\n  \"message\": \"Hi! Would love to collaborate on an AI + web hackathon project.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/connections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "connections"]
+            }
+          }
+        },
+        {
+          "name": "List Incoming & Outgoing Requests",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/connections/requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "connections", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Respond to Connection Request",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"accepted\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/connections/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "connections", "1"]
+            }
+          }
+        },
+        {
+          "name": "List Accepted Connections",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/connections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "connections"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Opportunities",
+      "item": [
+        {
+          "name": "Create Opportunity",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Campus Study Group Matcher\",\n  \"description\": \"A web tool helping students form subject-wise study circles across VTU departments.\",\n  \"eventName\": \"VTU Build Sprint 2027\",\n  \"deadline\": \"2027-02-20\",\n  \"roles\": [\n    { \"roleName\": \"Frontend Developer\", \"requiredSkillName\": \"HTML & CSS\" },\n    { \"roleName\": \"UI/UX Designer\", \"requiredSkillName\": \"Figma\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/opportunities",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "opportunities"]
+            }
+          }
+        },
+        {
+          "name": "List Opportunities",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/opportunities?status=open&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "opportunities"],
+              "query": [
+                { "key": "status", "value": "open" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Opportunity Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/opportunities/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "opportunities", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update / Close Opportunity (Owner Only)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"closed\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/opportunities/4",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "opportunities", "4"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teams & Invitations",
+      "item": [
+        {
+          "name": "Create Team",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Campus Builders\",\n  \"tagline\": \"Cross-department hackathon squad\",\n  \"opportunityId\": 1,\n  \"leaderRoleName\": \"Backend Lead\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teams",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teams"]
+            }
+          }
+        },
+        {
+          "name": "Get My Teams & Invitations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/mine",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teams", "mine"]
+            }
+          }
+        },
+        {
+          "name": "Get Team Details (Members Only)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teams", "1"]
+            }
+          }
+        },
+        {
+          "name": "Invite Teammate (Owner Only)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 2,\n  \"roleName\": \"Frontend Developer\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/3/invitations",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teams", "3", "invitations"]
+            }
+          }
+        },
+        {
+          "name": "Respond to Team Invitation (Invited User Only)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"accepted\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/invitations/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "invitations", "3"]
+            }
+          }
+        },
+        {
+          "name": "Leave Team",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/teams/3/leave",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "teams", "3", "leave"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications, Reports & Dashboard",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/notifications/1/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "notifications", "1", "read"]
+            }
+          }
+        },
+        {
+          "name": "Submit Report",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reportedOpportunityId\": 2,\n  \"reason\": \"Sample test report for moderation queue verification.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports"]
+            }
+          }
+        },
+        {
+          "name": "List Reports (Admin Only - Expect 403 for Student)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports"]
+            }
+          }
+        },
+        {
+          "name": "Review Report (Admin Only - Expect 403 for Student)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"reviewed\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/reports/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "reports", "1"]
+            }
+          }
+        },
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dashboard", "summary"]
             }
           }
         }
