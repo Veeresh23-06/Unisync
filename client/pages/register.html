@@ -1,1 +1,104 @@
-<!-- Student registration page for creating a new UniSync account. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <a href="landing-page.html" class="brand-mark" style="justify-content: center; margin-bottom: 10px;">
+        <span class="brand-icon" aria-hidden="true">U</span>
+        <span>UniSync</span>
+      </a>
+      <h1 style="font-size: 1.5rem; margin-bottom: 4px;">Create your student account</h1>
+      <p style="color: var(--color-text-secondary); font-size: 0.92rem; margin-bottom: 0;">
+        Connect Minds. Create Futures.
+      </p>
+    </div>
+
+    <div id="registerAlert" class="alert alert-error" role="alert" hidden></div>
+
+    <form id="registerForm" novalidate>
+      <div class="form-field">
+        <label for="fullName" class="form-label">Full Name</label>
+        <input id="fullName" name="fullName" type="text" class="form-input" autocomplete="name" required maxlength="120">
+        <div id="fullNameError" class="field-error" aria-live="polite"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="email" class="form-label">Email Address</label>
+        <input id="email" name="email" type="email" class="form-input" autocomplete="email" required maxlength="254" placeholder="name@example.com">
+        <div id="emailError" class="field-error" aria-live="polite"></div>
+      </div>
+
+      <div class="two-column-grid" style="gap: 12px;">
+        <div class="form-field">
+          <label for="department" class="form-label">Department</label>
+          <select id="department" name="department" class="form-select" required>
+            <option value="">Select department</option>
+            <option value="CSE">CSE</option>
+            <option value="CSBS">CSBS</option>
+            <option value="AI&amp;DS">AI&amp;DS</option>
+            <option value="VLSI">VLSI</option>
+            <option value="Robotics">Robotics</option>
+            <option value="ECE">ECE</option>
+            <option value="Civil Engineering">Civil Engineering</option>
+          </select>
+          <div id="departmentError" class="field-error" aria-live="polite"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="studyYear" class="form-label">Study Year</label>
+          <select id="studyYear" name="studyYear" class="form-select" required>
+            <option value="">Select year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+          <div id="studyYearError" class="field-error" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="password" class="form-label">Password</label>
+        <div class="input-with-button">
+          <input id="password" name="password" type="password" class="form-input" autocomplete="new-password" required minlength="8" maxlength="72">
+          <button id="togglePasswordButton" type="button" class="button button-secondary button-sm" aria-label="Show password">Show</button>
+        </div>
+        <p class="field-hint">Minimum 8 characters, with at least one letter and one number.</p>
+        <div id="passwordError" class="field-error" aria-live="polite"></div>
+      </div>
+
+      <div class="form-field">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <div class="input-with-button">
+          <input id="confirmPassword" name="confirmPassword" type="password" class="form-input" autocomplete="new-password" required minlength="8" maxlength="72">
+          <button id="toggleConfirmPasswordButton" type="button" class="button button-secondary button-sm" aria-label="Show password">Show</button>
+        </div>
+        <div id="confirmPasswordError" class="field-error" aria-live="polite"></div>
+      </div>
+
+      <button id="registerSubmitButton" type="submit" class="button button-primary" style="width: 100%;">
+        Create Account
+      </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px; margin-bottom: 0; font-size: 0.9rem; color: var(--color-text-secondary);">
+      Already have an account? <a href="login.html">Sign in</a>
+    </p>
+  </main>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/register.js"></script>
+</body>
+</html>

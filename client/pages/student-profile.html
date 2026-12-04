@@ -1,1 +1,134 @@
-<!-- Public profile view showing a student's skills, projects, and collaboration action. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div style="margin-bottom: 16px;">
+          <a href="discover-students.html" class="button button-ghost button-sm">&larr; Back to Discover</a>
+        </div>
+
+        <div id="profileLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading student profile...</p>
+        </div>
+
+        <div id="profileError" class="alert alert-error" role="alert" hidden></div>
+
+        <article id="profileContent" class="card" hidden>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 24px;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div id="profileAvatar" class="avatar avatar-lg">US</div>
+              <div>
+                <h1 id="profileFullName" style="font-size: 1.6rem; margin-bottom: 4px;"></h1>
+                <p id="profileMeta" style="color: var(--color-text-secondary); font-weight: 600; margin-bottom: 6px;"></p>
+                <span id="profileAvailability" class="chip chip-muted" hidden></span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div id="profilePrimaryAction"></div>
+
+              <div id="profileOverflowMenuWrap" class="action-menu" hidden>
+                <button id="profileMenuButton" type="button" class="icon-button" aria-label="Profile options" aria-expanded="false">
+                  &hellip;
+                </button>
+                <div id="profileMenuList" class="action-menu-list" hidden>
+                  <button id="reportUserMenuItem" type="button" class="action-menu-item">Report Student</button>
+                  <button id="blockUserMenuItem" type="button" class="action-menu-item is-danger">Block User</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <section style="margin-bottom: 24px;">
+            <h2 class="card-title" style="margin-bottom: 8px;">About</h2>
+            <p id="profileBio" style="color: var(--color-text-secondary); margin-bottom: 0;"></p>
+          </section>
+
+          <div class="two-column-grid" style="margin-bottom: 24px;">
+            <section>
+              <h2 class="card-title" style="margin-bottom: 10px;">Skills</h2>
+              <div id="profileSkillsList" class="chip-list"></div>
+            </section>
+
+            <section>
+              <h2 class="card-title" style="margin-bottom: 10px;">Interests</h2>
+              <div id="profileInterestsList" class="chip-list"></div>
+            </section>
+          </div>
+
+          <section>
+            <h2 class="card-title" style="margin-bottom: 10px;">Project Links</h2>
+            <div id="profileLinksList" style="display: flex; flex-wrap: wrap; gap: 12px;"></div>
+          </section>
+        </article>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <!-- Connect Modal -->
+  <div id="connectModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="connectModalTitle">
+      <div class="card-header">
+        <h2 id="connectModalTitle" class="card-title">Send Collaboration Request</h2>
+        <button id="closeConnectModal" type="button" class="button button-ghost button-sm" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="connectModalForm">
+        <div class="form-field">
+          <label for="connectMessageInput" class="form-label">Short Introduction (Optional)</label>
+          <textarea id="connectMessageInput" class="form-textarea" maxlength="300" placeholder="Hi! Let us collaborate on an upcoming hackathon."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button id="cancelConnectModal" type="button" class="button button-secondary">Cancel</button>
+          <button id="submitConnectModal" type="submit" class="button button-primary">Send Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div id="reportModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="card-header">
+        <h2 id="reportModalTitle" class="card-title">Report Student Profile</h2>
+        <button id="closeReportModal" type="button" class="button button-ghost button-sm" aria-label="Close dialog">&times;</button>
+      </div>
+      <form id="reportModalForm">
+        <div class="form-field">
+          <label for="reportReasonInput" class="form-label">Reason (5–400 characters)</label>
+          <textarea id="reportReasonInput" class="form-textarea" required minlength="5" maxlength="400" placeholder="Describe the issue clearly for review."></textarea>
+          <div id="reportReasonError" class="field-error" aria-live="polite"></div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button id="cancelReportModal" type="button" class="button button-secondary">Cancel</button>
+          <button id="submitReportModal" type="submit" class="button button-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/studentProfile.js"></script>
+</body>
+</html>

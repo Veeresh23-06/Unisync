@@ -1,1 +1,109 @@
-/* Design tokens including UniSync colors, typography, spacing, and shadows. */
+/* Design tokens for UniSync ("Connect Minds. Create Futures."). */
+
+:root {
+  /* Brand & surface colors */
+  --color-navy-sidebar: #141B4D;
+  --color-navy-hover: #1E286B;
+  --color-primary: #5B3FE0;
+  --color-primary-hover: #4A30C7;
+  --color-primary-light: #EEF0FF;
+  --color-lavender-bg: #EEF0FF;
+  --color-page-bg: #F6F7FC;
+  --color-surface: #FFFFFF;
+  --color-border: #DCE1F3;
+
+  /* Text colors (AA contrast on white & lavender) */
+  --color-text-primary: #141B4D;
+  --color-text-secondary: #465075;
+  --color-text-muted: #616B8F;
+  --color-text-inverse: #FFFFFF;
+
+  /* Semantic status colors */
+  --color-success: #15803D;
+  --color-success-bg: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii & elevation */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 2px 8px rgba(20, 27, 77, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 27, 77, 0.09);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Layout dimensions */
+  --sidebar-width: 250px;
+  --topbar-height: 68px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-page-bg);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Visible keyboard focus outline for accessibility */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

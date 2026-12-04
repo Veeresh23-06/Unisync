@@ -1,1 +1,147 @@
-<!-- Profile editor page where the signed-in student updates bio, skills, and links. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit My Profile — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">My Profile</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Keep your skills, bio, and project links updated so peers can find you.
+            </p>
+          </div>
+          <div class="stat-card" style="padding: 12px 16px;">
+            <div>
+              <div class="stat-label">Completion</div>
+              <div id="editCompletionMissing" class="field-hint" style="margin-top: 2px;"></div>
+            </div>
+            <div id="editCompletionRing" class="completion-ring" style="--completion-percent: 0;">
+              <span id="editCompletionPercent" class="completion-ring-label">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="editProfileLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading your profile...</p>
+        </div>
+
+        <div id="editProfileAlert" class="alert" role="alert" hidden></div>
+
+        <form id="editProfileForm" class="card" hidden novalidate>
+          <div class="two-column-grid">
+            <div class="form-field">
+              <label for="profileFullName" class="form-label">Full Name</label>
+              <input id="profileFullName" type="text" class="form-input" required maxlength="120">
+            </div>
+
+            <div class="form-field">
+              <label for="profileAvailability" class="form-label">Availability</label>
+              <input id="profileAvailability" type="text" class="form-input" maxlength="60" placeholder="e.g. Weekends &amp; evenings">
+            </div>
+          </div>
+
+          <div class="two-column-grid">
+            <div class="form-field">
+              <label for="profileDepartment" class="form-label">Department</label>
+              <select id="profileDepartment" class="form-select" required></select>
+            </div>
+
+            <div class="form-field">
+              <label for="profileStudyYear" class="form-label">Study Year</label>
+              <select id="profileStudyYear" class="form-select" required>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+              <label for="profileBio" class="form-label">Short Bio</label>
+              <span id="bioCharCounter" class="field-hint">0 / 600</span>
+            </div>
+            <textarea id="profileBio" class="form-textarea" maxlength="600" placeholder="Share what you are learning, building, or looking to collaborate on..."></textarea>
+          </div>
+
+          <div class="two-column-grid">
+            <div class="form-field">
+              <label for="profileGithubUrl" class="form-label">GitHub URL</label>
+              <input id="profileGithubUrl" type="url" class="form-input" maxlength="255" placeholder="https://github.com/your-handle">
+            </div>
+
+            <div class="form-field">
+              <label for="profilePortfolioUrl" class="form-label">Portfolio / Demo URL</label>
+              <input id="profilePortfolioUrl" type="url" class="form-input" maxlength="255" placeholder="https://example.com/portfolio">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="skillTypeaheadInput" class="form-label">Skills (Max 15)</label>
+            <div class="input-with-button" style="margin-bottom: 10px;">
+              <input id="skillTypeaheadInput" type="text" class="form-input" list="editSkillsDatalist" placeholder="Type a skill (e.g. Node.js, Verilog)...">
+              <datalist id="editSkillsDatalist"></datalist>
+              <select id="skillLevelSelect" class="form-select" style="max-width: 150px;" aria-label="Skill proficiency level">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate" selected>Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+              <button id="addSkillButton" type="button" class="button button-secondary">Add</button>
+            </div>
+            <div id="selectedSkillsChips" class="chip-list"></div>
+          </div>
+
+          <div class="form-field">
+            <label for="interestTypeaheadInput" class="form-label">Interests (Max 15)</label>
+            <div class="input-with-button" style="margin-bottom: 10px;">
+              <input id="interestTypeaheadInput" type="text" class="form-input" list="editInterestsDatalist" placeholder="Type an interest (e.g. Hackathons, Edge AI)...">
+              <datalist id="editInterestsDatalist"></datalist>
+              <button id="addInterestButton" type="button" class="button button-secondary">Add</button>
+            </div>
+            <div id="selectedInterestsChips" class="chip-list"></div>
+          </div>
+
+          <div class="form-field">
+            <label class="checkbox-row">
+              <input id="profileVisibilityToggle" type="checkbox">
+              <span>Make my profile visible in student discovery</span>
+            </label>
+            <p class="field-hint">Turn this off if you want to temporarily hide your profile from peer searches.</p>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+            <a href="dashboard.html" class="button button-secondary">Cancel</a>
+            <button id="saveProfileButton" type="submit" class="button button-primary">Save Profile</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/editMyProfile.js"></script>
+</body>
+</html>

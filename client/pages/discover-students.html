@@ -1,1 +1,104 @@
-<!-- Student discovery page for searching and filtering peers by department and skills. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Students — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">Discover Students</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Find VTU engineering peers by department, skill, or collaboration interest.
+            </p>
+          </div>
+        </div>
+
+        <div class="discover-layout">
+          <aside class="card" aria-label="Search and filter students">
+            <h2 class="card-title" style="margin-bottom: 16px;">Filters</h2>
+            <form id="discoverFilterForm">
+              <div class="form-field">
+                <label for="filterSearch" class="form-label">Keyword</label>
+                <input id="filterSearch" type="search" class="form-input" placeholder="Name, skill, or bio">
+              </div>
+
+              <div class="form-field">
+                <label for="filterDepartment" class="form-label">Department</label>
+                <select id="filterDepartment" class="form-select">
+                  <option value="">All departments</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="filterSkill" class="form-label">Skill</label>
+                <input id="filterSkill" type="text" class="form-input" list="skillsDatalist" placeholder="e.g. Embedded Systems">
+                <datalist id="skillsDatalist"></datalist>
+              </div>
+
+              <div class="form-field">
+                <label for="filterInterest" class="form-label">Interest</label>
+                <select id="filterInterest" class="form-select">
+                  <option value="">All interests</option>
+                </select>
+              </div>
+
+              <div style="display: flex; gap: 8px;">
+                <button type="submit" class="button button-primary" style="flex: 1;">Apply</button>
+                <button id="clearFiltersButton" type="button" class="button button-secondary">Reset</button>
+              </div>
+            </form>
+          </aside>
+
+          <section aria-live="polite">
+            <div id="discoverLoading" class="loading-state card">
+              <div class="spinner" aria-hidden="true"></div>
+              <p>Searching student profiles...</p>
+            </div>
+
+            <div id="discoverError" class="card empty-state" hidden>
+              <p id="discoverErrorText" style="color: var(--color-danger); font-weight: 600;"></p>
+              <button id="discoverRetryButton" type="button" class="button button-secondary button-sm">Try Again</button>
+            </div>
+
+            <div id="discoverEmpty" class="card empty-state" hidden>
+              <h2 style="font-size: 1.1rem; margin-bottom: 6px;">No matching students found</h2>
+              <p style="margin-bottom: 0;">Try clearing one of your filters or searching with a broader skill keyword.</p>
+            </div>
+
+            <div id="discoverGrid" class="cards-grid" hidden></div>
+
+            <div id="discoverPagination" class="card-header" style="margin-top: 20px;" hidden>
+              <button id="prevPageButton" type="button" class="button button-secondary button-sm">Previous</button>
+              <span id="paginationInfo" style="font-size: 0.9rem; font-weight: 600;"></span>
+              <button id="nextPageButton" type="button" class="button button-secondary button-sm">Next</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/discoverStudents.js"></script>
+</body>
+</html>

@@ -1,1 +1,151 @@
-<!-- Landing page introducing UniSync and linking to sign in or registration. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniSync — Connect Minds. Create Futures.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <header class="landing-navbar">
+    <nav class="container landing-navbar-inner" aria-label="Primary navigation">
+      <a href="landing-page.html" class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">U</span>
+        <span>UniSync</span>
+      </a>
+
+      <ul class="landing-nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="discover-students.html">Discover</a></li>
+        <li><a href="opportunities.html">Opportunities</a></li>
+        <li><a href="my-teams.html">Teams</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+
+      <div id="landingNavActions" class="landing-nav-actions">
+        <a href="login.html" class="button button-secondary button-sm">Login</a>
+        <a href="register.html" class="button button-primary button-sm">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="chip" style="margin-bottom: 16px;">VTU Student Network</span>
+          <h1 class="hero-title">
+            Connect Minds.
+            <span class="hero-title-accent">Create Futures.</span>
+          </h1>
+          <p class="hero-subtext">
+            Discover talent. Find teammates. Build projects. Unlock opportunities.
+          </p>
+          <div class="hero-actions">
+            <a href="register.html" class="button button-primary">Get Started</a>
+            <a href="#features" class="button button-secondary">Explore Platform</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-panel" aria-label="UniSync campus collaboration preview">
+          <div>
+            <span class="badge badge-coming-soon">Cross-Department Collaboration</span>
+            <h2 style="margin-top: 12px; font-size: 1.35rem; margin-bottom: 8px;">
+              Built for Engineering Teams
+            </h2>
+            <p style="color: #D7DCF5; font-size: 0.94rem; margin-bottom: 20px;">
+              Connect CSE, CSBS, AI&amp;DS, VLSI, Robotics, ECE, and Civil Engineering students around shared hackathons and projects.
+            </p>
+          </div>
+
+          <div class="hero-chip-grid">
+            <div class="hero-floating-chip">
+              <span aria-hidden="true">&#128101;</span>
+              <span>Find Teammates</span>
+            </div>
+            <div class="hero-floating-chip">
+              <span aria-hidden="true">&#11088;</span>
+              <span>Showcase Skills</span>
+            </div>
+            <div class="hero-floating-chip">
+              <span aria-hidden="true">&#127942;</span>
+              <span>Explore Opportunities</span>
+            </div>
+            <div class="hero-floating-chip">
+              <span aria-hidden="true">&#128640;</span>
+              <span>Build Teams</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-section">
+      <div class="container">
+        <div style="text-align: center; max-width: 640px; margin: 0 auto 32px;">
+          <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Everything You Need to Form Balanced Teams</h2>
+          <p style="color: var(--color-text-secondary);">
+            Stop relying on scattered group chats. Present your skills clearly and collaborate across departments.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <span class="chip" style="margin-bottom: 12px;">01</span>
+            <h3>Discover Talent</h3>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Search and filter peers by department, technical skills, and shared competition interests with clear student profiles.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="chip" style="margin-bottom: 12px;">02</span>
+            <h3>Collaborate</h3>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Send focused collaboration requests, invite teammates into structured rosters, and track role coverage for your squad.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="chip" style="margin-bottom: 12px;">03</span>
+            <h3>Find Opportunities</h3>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Publish upcoming hackathons, project showcases, and ideathons with clear deadlines and the exact roles your team needs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container" style="padding-bottom: 32px;">
+      <div class="card" style="background-color: var(--color-lavender-bg); border-color: transparent;">
+        <h2 style="margin-bottom: 8px;">About UniSync</h2>
+        <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+          UniSync is an independent semester mini-project prototype built with plain HTML, CSS, JavaScript, Node.js, Express, and MySQL 8. All demonstration accounts use synthetic sample data.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="container" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center;">
+      <div>
+        <strong style="color: #FFFFFF;">UniSync</strong> — Connect Minds. Create Futures.
+      </div>
+      <div style="display: flex; gap: 16px; font-size: 0.9rem;">
+        <a href="login.html" style="color: #D7DCF5;">Login</a>
+        <a href="register.html" style="color: #D7DCF5;">Sign Up</a>
+        <a href="#features" style="color: #D7DCF5;">Features</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/landingPage.js"></script>
+</body>
+</html>

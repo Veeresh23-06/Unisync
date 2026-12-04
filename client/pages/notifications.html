@@ -1,1 +1,74 @@
-<!-- Notifications page showing collaboration requests, invitations, and updates. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications &amp; Requests — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">Notifications &amp; Requests</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Respond to collaboration requests and review recent campus updates.
+            </p>
+          </div>
+        </div>
+
+        <div id="notificationsLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading requests and notifications...</p>
+        </div>
+
+        <div id="notificationsError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="notificationsContent" hidden>
+          <div class="two-column-grid" style="margin-bottom: 24px;">
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Incoming Connection Requests</h2>
+              </div>
+              <div id="incomingRequestsList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Outgoing Connection Requests</h2>
+              </div>
+              <div id="outgoingRequestsList"></div>
+            </section>
+          </div>
+
+          <section class="card">
+            <div class="card-header">
+              <h2 class="card-title">Notifications</h2>
+            </div>
+            <div id="notificationsList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/notifications.js"></script>
+</body>
+</html>

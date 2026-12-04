@@ -1,1 +1,117 @@
-<!-- Main student dashboard showing profile completion, opportunities, and teams. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div id="dashboardLoading" class="loading-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading your UniSync dashboard...</p>
+        </div>
+
+        <div id="dashboardError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="dashboardContent" hidden>
+          <section class="welcome-banner">
+            <div>
+              <h1 id="welcomeHeading" style="font-size: 1.7rem; margin-bottom: 4px;">Welcome back!</h1>
+              <p style="margin-bottom: 0; color: #E2E6FF;">
+                Keep learning, keep collaborating, keep growing
+              </p>
+            </div>
+            <a href="edit-my-profile.html" class="button button-secondary button-sm">Edit Profile</a>
+          </section>
+
+          <section class="stats-grid" aria-label="Activity summary">
+            <div class="stat-card">
+              <div>
+                <div id="connectionsCount" class="stat-value">0</div>
+                <div class="stat-label">Connections</div>
+              </div>
+              <a href="notifications.html" class="button button-ghost button-sm">Requests</a>
+            </div>
+
+            <div class="stat-card">
+              <div>
+                <div id="teamsCount" class="stat-value">0</div>
+                <div class="stat-label">Teams</div>
+              </div>
+              <a href="my-teams.html" class="button button-ghost button-sm">View</a>
+            </div>
+
+            <div class="stat-card">
+              <div>
+                <div id="opportunitiesCount" class="stat-value">0</div>
+                <div class="stat-label">Open Opportunities</div>
+              </div>
+              <a href="opportunities.html" class="button button-ghost button-sm">Explore</a>
+            </div>
+
+            <div class="stat-card">
+              <div>
+                <div class="stat-label">Your Profile</div>
+                <a href="edit-my-profile.html" style="font-size: 0.85rem; font-weight: 600;">Complete profile</a>
+              </div>
+              <div id="completionRing" class="completion-ring" style="--completion-percent: 0;">
+                <span id="completionPercentLabel" class="completion-ring-label">0%</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="margin-bottom: 12px;">
+              <h2 class="card-title">Find a Teammate</h2>
+            </div>
+            <form id="findTeammateForm" class="input-with-button">
+              <label for="findTeammateInput" class="visually-hidden">Search by skill or name</label>
+              <input id="findTeammateInput" type="search" class="form-input" placeholder="Search by skill (e.g. Embedded Systems, Node.js) or student name...">
+              <button type="submit" class="button button-primary">Search</button>
+            </form>
+          </section>
+
+          <div class="two-column-grid">
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Upcoming Opportunities</h2>
+                <a href="opportunities.html" style="font-size: 0.88rem; font-weight: 600;">View All</a>
+              </div>
+              <div id="upcomingOpportunitiesList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Suggested Teammates</h2>
+                <a href="discover-students.html" style="font-size: 0.88rem; font-weight: 600;">View All</a>
+              </div>
+              <div id="suggestedTeammatesList"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/dashboard.js"></script>
+</body>
+</html>
