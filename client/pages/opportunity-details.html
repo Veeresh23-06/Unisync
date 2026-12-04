@@ -1,1 +1,152 @@
-<!-- Detailed view of a single hackathon or project opportunity and its team. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunity Details — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div style="margin-bottom: 16px;">
+          <a href="opportunities.html" class="button button-secondary button-sm">&larr; Back to Opportunities</a>
+        </div>
+
+        <div id="opportunityLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading opportunity details...</p>
+        </div>
+
+        <div id="opportunityError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="opportunityContent" hidden>
+          <section class="card" style="margin-bottom: 20px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px;">
+                  <h1 id="opportunityTitle" style="font-size: 1.55rem; margin-bottom: 0;"></h1>
+                  <span id="opportunityStatusBadge" class="badge"></span>
+                </div>
+                <p id="opportunityEventMeta" style="color: var(--color-primary); font-weight: 600; margin-bottom: 4px;"></p>
+                <p id="opportunityDeadlineMeta" style="color: var(--color-text-secondary); margin-bottom: 0;"></p>
+              </div>
+
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="openCreateTeamModalButton" class="button button-primary">
+                  Create Team
+                </button>
+                <button type="button" id="toggleEditOpportunityButton" class="button button-secondary" hidden>
+                  Edit
+                </button>
+                <button type="button" id="closeOpportunityButton" class="button button-danger" hidden>
+                  Close Opportunity
+                </button>
+                <a id="reportOpportunityLink" class="button button-ghost button-sm" href="#">
+                  Report
+                </a>
+              </div>
+            </div>
+
+            <p id="opportunityDescription" style="margin: 16px 0; white-space: pre-line;"></p>
+
+            <div style="padding-top: 12px; border-top: 1px solid var(--color-border);">
+              <span style="font-size: 0.9rem; color: var(--color-text-secondary);">Posted by: </span>
+              <a id="opportunityOwnerLink" style="font-weight: 600;" href="#"></a>
+            </div>
+          </section>
+
+          <section id="editOpportunityCard" class="card" style="margin-bottom: 20px;" hidden>
+            <h2 class="card-title" style="margin-bottom: 12px;">Edit Opportunity</h2>
+            <div id="editOpportunityError" class="alert alert-error" role="alert" hidden></div>
+            <form id="editOpportunityForm">
+              <div class="form-field">
+                <label class="form-label" for="editTitleInput">Title</label>
+                <input id="editTitleInput" class="form-input" type="text" required minlength="3" maxlength="160">
+              </div>
+              <div class="two-column-grid">
+                <div class="form-field">
+                  <label class="form-label" for="editEventNameInput">Event Name</label>
+                  <input id="editEventNameInput" class="form-input" type="text" maxlength="160">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="editDeadlineInput">Deadline</label>
+                  <input id="editDeadlineInput" class="form-input" type="date" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="editDescriptionInput">Description</label>
+                <textarea id="editDescriptionInput" class="form-textarea" rows="4" required minlength="10" maxlength="3000"></textarea>
+              </div>
+              <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" id="cancelEditButton" class="button button-secondary">Cancel</button>
+                <button type="submit" class="button button-primary">Save Changes</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="two-column-grid">
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Needed Roles</h2>
+              </div>
+              <div id="opportunityRolesList"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h2 class="card-title">Teams Forming</h2>
+              </div>
+              <div id="opportunityTeamsList"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <!-- Create Team Modal -->
+  <div id="createTeamModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="createTeamModalTitle">
+      <h2 id="createTeamModalTitle" class="card-title" style="margin-bottom: 12px;">Create a Team for This Opportunity</h2>
+      <div id="createTeamError" class="alert alert-error" role="alert" hidden></div>
+      <form id="createTeamForm">
+        <div class="form-field">
+          <label class="form-label" for="teamNameInput">Team Name</label>
+          <input id="teamNameInput" class="form-input" type="text" required minlength="2" maxlength="120" placeholder="e.g. Circuit & Code">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="teamTaglineInput">Tagline (optional)</label>
+          <input id="teamTaglineInput" class="form-input" type="text" maxlength="200" placeholder="e.g. Hardware meets campus software">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="leaderRoleInput">Your Role in Team</label>
+          <input id="leaderRoleInput" class="form-input" type="text" maxlength="80" value="Team Lead">
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" id="cancelCreateTeamButton" class="button button-secondary">Cancel</button>
+          <button type="submit" class="button button-primary">Create Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/opportunityDetails.js"></script>
+</body>
+</html>

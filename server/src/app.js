@@ -6,6 +6,7 @@ const {
   assertRequiredSettings
 } = require("./configuration/environmentSettings");
 const { generalApiRateLimiter } = require("./middleware/rateLimiter");
+const { csrfProtection } = require("./middleware/csrfProtection");
 const { notFoundHandler } = require("./middleware/notFoundHandler");
 const { errorHandler } = require("./middleware/errorHandler");
 const authRouter = require("./routes/authRoutes");
@@ -25,7 +26,8 @@ const dashboardRouter = require("./routes/dashboardRoutes");
 function createCorsOptions(settings) {
   return {
     origin: settings.clientOrigin,
-    credentials: true
+    credentials: true,
+    allowedHeaders: ["Content-Type", "X-Requested-With"]
   };
 }
 
@@ -47,6 +49,7 @@ function createApplication() {
   app.use(helmet());
   app.use(cors(createCorsOptions(settings)));
   app.use(express.json({ limit: "100kb" }));
+  app.use("/api", csrfProtection);
   app.use("/api", generalApiRateLimiter);
 
   app.get("/api/health", handleHealthCheck);

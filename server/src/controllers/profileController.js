@@ -1,3 +1,4 @@
+const { getEnvironmentSettings } = require("../configuration/environmentSettings");
 const { runQuery, runInTransaction } = require("../configuration/databaseConnection");
 const { ApplicationError } = require("../utilities/applicationError");
 const { calculateProfileCompletion } = require("../utilities/profileCompletion");
@@ -629,6 +630,55 @@ async function listInterests(request, response, next) {
   }
 }
 
+// Handle PATCH /api/me/visibility so the signed-in student can show or hide their profile.
+async function updateMyVisibility(request, response, next) {
+  try {
+    const isVisible = Boolean(request.body.isVisible);
+
+    await runQuery(
+      "UPDATE student_profiles SET is_visible = ? WHERE user_id = ?",
+      [isVisible, request.user.id]
+    );
+
+    return response.status(200).json({
+      success: true,
+      data: {
+        isVisible: isVisible
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+// Handle DELETE /api/me/account to delete the signed-in user's account and cascaded records.
+async function deleteMyAccount(request, response, next) {
+  try {
+    const settings = getEnvironmentSettings();
+    const result = await runQuery("DELETE FROM users WHERE id = ?", [request.user.id]);
+
+    if (result.affectedRows === 0) {
+      return next(new ApplicationError(404, "User account not found."));
+    }
+
+    response.clearCookie(settings.authCookieName, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: settings.isProduction,
+      path: "/"
+    });
+
+    return response.status(200).json({
+      success: true,
+      data: {
+        message: "Account deleted successfully."
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   searchProfiles,
   getProfileById,
@@ -636,6 +686,8 @@ module.exports = {
   updateMyProfile,
   handleProfileUpdateById,
   getMyProfileCompletion,
+  updateMyVisibility,
+  deleteMyAccount,
   listSkills,
   listDepartments,
   listInterests

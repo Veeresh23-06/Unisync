@@ -1,1 +1,111 @@
-<!-- Account settings page for managing visibility, privacy, and session options. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings &amp; Privacy — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">Settings &amp; Privacy</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Control who can discover your profile, manage blocked peers, and review how your data is handled.
+            </p>
+          </div>
+          <a href="report-content.html" class="button button-secondary">Report Content</a>
+        </div>
+
+        <div id="settingsLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading your settings...</p>
+        </div>
+
+        <div id="settingsError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="settingsContent" hidden>
+          <div class="two-column-grid" style="margin-bottom: 20px;">
+            <section class="card">
+              <h2 class="card-title" style="margin-bottom: 8px;">Profile Visibility</h2>
+              <p style="font-size: 0.92rem; color: var(--color-text-secondary); margin-bottom: 14px;">
+                When visible, signed-in peers can discover your name, department, year, bio, skills, and links. Your email is never shown on public profiles.
+              </p>
+              <label class="checkbox-row">
+                <input id="visibilityToggleCheckbox" type="checkbox">
+                <span>Show my profile in student discovery search</span>
+              </label>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title" style="margin-bottom: 8px;">Blocked Users</h2>
+              <p style="font-size: 0.92rem; color: var(--color-text-secondary); margin-bottom: 12px;">
+                Blocked students cannot view your profile, send connection requests, or invite you to teams.
+              </p>
+              <div id="blockedUsersList"></div>
+            </section>
+          </div>
+
+          <section class="card" style="margin-bottom: 20px;">
+            <h2 class="card-title" style="margin-bottom: 10px;">Privacy &amp; Data Notice</h2>
+            <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--color-text-secondary); margin-bottom: 0;">
+              <li><strong>What is collected:</strong> Only academic collaboration details—name, department, study year, skills, interests, bio, availability, and optional GitHub/portfolio links. No phone numbers, home addresses, marks, or government IDs are collected.</li>
+              <li><strong>Who sees your information:</strong> Only signed-in UniSync users can browse visible profiles. Your login email is used strictly for authentication and is never exposed in discovery responses.</li>
+              <li><strong>Retention:</strong> This prototype uses synthetic/voluntary demo data for the semester mini-project and should be cleared when the course project ends unless continued use is approved.</li>
+              <li><strong>Deletion:</strong> You can hide your profile at any time using the visibility toggle above, or permanently delete your account below.</li>
+            </ul>
+          </section>
+
+          <section class="card" style="border-color: #FCA5A5;">
+            <h2 class="card-title" style="color: var(--color-danger); margin-bottom: 8px;">Danger Zone</h2>
+            <p style="font-size: 0.92rem; color: var(--color-text-secondary); margin-bottom: 14px;">
+              Deleting your account permanently removes your login, profile, skills, interests, connection requests, team memberships, and notifications.
+            </p>
+            <button type="button" id="openDeleteAccountModalButton" class="button button-danger">
+              Delete my account
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="deleteAccountModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="deleteModalHeading">
+      <h2 id="deleteModalHeading" class="card-title" style="color: var(--color-danger); margin-bottom: 8px;">
+        Delete Your UniSync Account?
+      </h2>
+      <p style="font-size: 0.92rem; color: var(--color-text-secondary); margin-bottom: 16px;">
+        This action cannot be undone. Your profile, skills, requests, and team memberships will be permanently deleted.
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" id="cancelDeleteAccountButton" class="button button-secondary">Cancel</button>
+        <button type="button" id="confirmDeleteAccountButton" class="button button-danger">
+          Yes, Delete My Account
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/settings.js"></script>
+</body>
+</html>

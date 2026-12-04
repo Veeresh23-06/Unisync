@@ -478,12 +478,147 @@ async function leaveTeam(request, response, next) {
   }
 }
 
+// Verify the signed-in user is an accepted member or leader of a team.
+async function verifyTeamMembership(teamId, userId) {
+  const teamRows = await runQuery(
+    "SELECT id, created_by FROM teams WHERE id = ? LIMIT 1",
+    [teamId]
+  );
+
+  if (teamRows.length === 0) {
+    throw new ApplicationError(404, "Team not found.");
+  }
+
+  const membershipRows = await runQuery(
+    "SELECT status FROM team_members WHERE team_id = ? AND user_id = ? LIMIT 1",
+    [teamId, userId]
+  );
+
+  const isAccepted =
+    membershipRows.length > 0 && membershipRows[0].status === "accepted";
+
+  if (!isAccepted && teamRows[0].created_by !== userId) {
+    throw new ApplicationError(403, "Only team members can access this team.");
+  }
+
+  return teamRows[0];
+}
+
+// Handle GET /api/teams/:id/project-links for team members to view shared project links.
+async function listTeamProjectLinks(request, response, next) {
+  try {
+    const teamId = Number(request.params.id);
+    await verifyTeamMembership(teamId, request.user.id);
+
+    const links = await runQuery(
+      `SELECT
+         pl.id,
+         pl.team_id AS teamId,
+         pl.added_by AS addedBy,
+         sp.full_name AS addedByName,
+         pl.title,
+         pl.url,
+         pl.created_at AS createdAt
+       FROM team_project_links pl
+       JOIN student_profiles sp ON sp.user_id = pl.added_by
+       WHERE pl.team_id = ?
+       ORDER BY pl.created_at DESC, pl.id DESC`,
+      [teamId]
+    );
+
+    return response.status(200).json({
+      success: true,
+      data: {
+        links: links
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+// Handle POST /api/teams/:id/project-links so any accepted team member can add a project link.
+async function addTeamProjectLink(request, response, next) {
+  try {
+    const teamId = Number(request.params.id);
+    const userId = request.user.id;
+    await verifyTeamMembership(teamId, userId);
+
+    const title = request.body.title.trim();
+    const url = request.body.url.trim();
+
+    const result = await runQuery(
+      `INSERT INTO team_project_links (team_id, added_by, title, url)
+       VALUES (?, ?, ?, ?)`,
+      [teamId, userId, title, url]
+    );
+
+    return response.status(201).json({
+      success: true,
+      data: {
+        link: {
+          id: result.insertId,
+          teamId: teamId,
+          addedBy: userId,
+          title: title,
+          url: url
+        }
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+// Handle DELETE /api/teams/:id/project-links/:linkId (link creator or team owner only).
+async function deleteTeamProjectLink(request, response, next) {
+  try {
+    const teamId = Number(request.params.id);
+    const linkId = Number(request.params.linkId);
+    const userId = request.user.id;
+
+    const team = await verifyTeamMembership(teamId, userId);
+
+    const linkRows = await runQuery(
+      "SELECT id, added_by FROM team_project_links WHERE id = ? AND team_id = ? LIMIT 1",
+      [linkId, teamId]
+    );
+
+    if (linkRows.length === 0) {
+      return next(new ApplicationError(404, "Project link not found."));
+    }
+
+    if (linkRows[0].added_by !== userId && team.created_by !== userId) {
+      return next(
+        new ApplicationError(403, "Only the link author or team leader can remove this link.")
+      );
+    }
+
+    await runQuery(
+      "DELETE FROM team_project_links WHERE id = ? AND team_id = ?",
+      [linkId, teamId]
+    );
+
+    return response.status(200).json({
+      success: true,
+      data: {
+        message: "Project link removed."
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   createTeam,
   listMyTeams,
   getTeamDetails,
   inviteTeammate,
   respondToTeamInvitation,
-  leaveTeam
+  leaveTeam,
+  listTeamProjectLinks,
+  addTeamProjectLink,
+  deleteTeamProjectLink
 };
 

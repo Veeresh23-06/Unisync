@@ -219,3 +219,18 @@ CREATE TABLE IF NOT EXISTS blocked_users (
     FOREIGN KEY (blocked_id) REFERENCES users(id) ON DELETE CASCADE,
   INDEX idx_blocked_users_blocked (blocked_id)
 );
+
+-- 16. Project reference links shared by a team (e.g., GitHub repo, prototype, or demo link).
+CREATE TABLE IF NOT EXISTS team_project_links (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  team_id BIGINT NOT NULL,
+  added_by BIGINT NOT NULL,
+  title VARCHAR(120) NOT NULL,
+  url VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_team_project_links_team
+    FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE,
+  CONSTRAINT fk_team_project_links_user
+    FOREIGN KEY (added_by) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_team_project_links_team (team_id)
+);

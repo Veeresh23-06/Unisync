@@ -236,9 +236,20 @@ const updateProfileValidationRules = [
   body("interests").optional().custom(validateInterestsArray)
 ];
 
+// Validation rules for PATCH /api/me/visibility.
+const updateVisibilityValidationRules = [
+  body("isVisible")
+    .exists()
+    .withMessage("isVisible is required.")
+    .isBoolean()
+    .withMessage("isVisible must be true or false.")
+    .toBoolean()
+];
+
 module.exports = {
   profileSearchValidationRules,
   profileIdParamValidationRules,
-  updateProfileValidationRules
+  updateProfileValidationRules,
+  updateVisibilityValidationRules
 };
 

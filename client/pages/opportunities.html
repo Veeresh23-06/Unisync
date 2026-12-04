@@ -1,1 +1,90 @@
-<!-- Opportunities directory listing hackathons, competitions, and student projects. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opportunities — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">Hackathons &amp; Project Opportunities</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Find competitions and student-led projects looking for collaborators across VTU departments.
+            </p>
+          </div>
+          <a href="create-opportunity.html" class="button button-primary">+ Post Opportunity</a>
+        </div>
+
+        <section class="card" style="margin-bottom: 20px;">
+          <form id="opportunityFilterForm" class="two-column-grid" style="align-items: end;">
+            <div class="form-field" style="margin-bottom: 0;">
+              <label class="form-label" for="keywordInput">Search by title, event, or keyword</label>
+              <input
+                id="keywordInput"
+                class="form-input"
+                type="text"
+                maxlength="100"
+                placeholder="e.g. robotics, energy, hackathon"
+              >
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: end; flex-wrap: wrap;">
+              <div class="form-field" style="margin-bottom: 0; flex: 1; min-width: 150px;">
+                <label class="form-label" for="statusSelect">Status</label>
+                <select id="statusSelect" class="form-select">
+                  <option value="">All statuses</option>
+                  <option value="open" selected>Open only</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+              <button type="submit" class="button button-primary">Filter</button>
+              <button type="button" id="resetFilterButton" class="button button-secondary">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="opportunitiesLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading opportunities...</p>
+        </div>
+
+        <div id="opportunitiesError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="opportunitiesGrid" class="card-grid" hidden></div>
+
+        <div id="opportunitiesEmpty" class="empty-state card" hidden>
+          <p>No opportunities match your search yet. Try clearing filters or post a new opportunity!</p>
+        </div>
+
+        <div id="opportunitiesPagination" class="pagination-bar" hidden>
+          <button type="button" id="prevPageButton" class="button button-secondary button-sm">Previous</button>
+          <span id="paginationInfo" style="font-size: 0.9rem; color: var(--color-text-secondary);"></span>
+          <button type="button" id="nextPageButton" class="button button-secondary button-sm">Next</button>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/opportunities.js"></script>
+</body>
+</html>

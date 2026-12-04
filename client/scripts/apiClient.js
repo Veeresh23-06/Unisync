@@ -17,7 +17,9 @@ async function requestApi(endpoint, options = {}) {
   const fetchOptions = {
     method: options.method || "GET",
     credentials: "include",
-    headers: {}
+    headers: {
+      "X-Requested-With": "UniSync"
+    }
   };
 
   if (options.body !== undefined) {

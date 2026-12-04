@@ -1,1 +1,111 @@
-<!-- Form page for publishing a new hackathon or project opportunity. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Opportunity — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">Post an Opportunity</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Share a hackathon, competition, or project idea and list the roles your team needs.
+            </p>
+          </div>
+          <a href="opportunities.html" class="button button-secondary">Back to Opportunities</a>
+        </div>
+
+        <section class="card" style="max-width: 760px;">
+          <div id="createOpportunityError" class="alert alert-error" role="alert" hidden></div>
+
+          <form id="createOpportunityForm">
+            <div class="form-field">
+              <label class="form-label" for="titleInput">Project / Opportunity Title</label>
+              <input
+                id="titleInput"
+                class="form-input"
+                type="text"
+                required
+                minlength="3"
+                maxlength="160"
+                placeholder="e.g. Smart Campus Energy Monitor"
+              >
+            </div>
+
+            <div class="two-column-grid">
+              <div class="form-field">
+                <label class="form-label" for="eventNameInput">Event or Competition Name (optional)</label>
+                <input
+                  id="eventNameInput"
+                  class="form-input"
+                  type="text"
+                  maxlength="160"
+                  placeholder="e.g. VTU Innovation Hackathon 2026"
+                >
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="deadlineInput">Registration / Team Deadline</label>
+                <input id="deadlineInput" class="form-input" type="date" required>
+                <p class="field-hint">Must be a future date.</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="descriptionInput">Description</label>
+              <textarea
+                id="descriptionInput"
+                class="form-textarea"
+                rows="4"
+                required
+                minlength="10"
+                maxlength="3000"
+                placeholder="Describe what you are building, expected scope, and how teammates will collaborate."
+              ></textarea>
+            </div>
+
+            <div class="form-field">
+              <div class="card-header" style="margin-bottom: 8px;">
+                <label class="form-label" style="margin-bottom: 0;">Needed Roles (optional, up to 10)</label>
+                <button type="button" id="addRoleRowButton" class="button button-secondary button-sm">
+                  + Add Role
+                </button>
+              </div>
+              <div id="rolesContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+              <a href="opportunities.html" class="button button-secondary">Cancel</a>
+              <button type="submit" id="submitOpportunityButton" class="button button-primary">
+                Publish Opportunity
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/createOpportunity.js"></script>
+</body>
+</html>

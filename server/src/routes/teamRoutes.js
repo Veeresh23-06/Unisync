@@ -4,14 +4,19 @@ const { validateRequest } = require("../middleware/validateRequest");
 const {
   createTeamRules,
   teamIdParamRules,
-  inviteTeammateRules
+  inviteTeammateRules,
+  addProjectLinkRules,
+  deleteProjectLinkRules
 } = require("../validators/teamValidator");
 const {
   createTeam,
   listMyTeams,
   getTeamDetails,
   inviteTeammate,
-  leaveTeam
+  leaveTeam,
+  listTeamProjectLinks,
+  addTeamProjectLink,
+  deleteTeamProjectLink
 } = require("../controllers/teamController");
 
 const teamRouter = express.Router();
@@ -37,6 +42,30 @@ teamRouter.post(
 
 // Leave a team the signed-in student has joined.
 teamRouter.delete("/:id/leave", teamIdParamRules, validateRequest, leaveTeam);
+
+// List shared project links for a team (members only).
+teamRouter.get(
+  "/:id/project-links",
+  teamIdParamRules,
+  validateRequest,
+  listTeamProjectLinks
+);
+
+// Add a project link to a team (members only).
+teamRouter.post(
+  "/:id/project-links",
+  addProjectLinkRules,
+  validateRequest,
+  addTeamProjectLink
+);
+
+// Remove a project link from a team (author or team leader only).
+teamRouter.delete(
+  "/:id/project-links/:linkId",
+  deleteProjectLinkRules,
+  validateRequest,
+  deleteTeamProjectLink
+);
 
 module.exports = teamRouter;
 

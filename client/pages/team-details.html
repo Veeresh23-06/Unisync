@@ -1,1 +1,170 @@
-<!-- Team roster and workspace details page for managing members and roles. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Details — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div style="margin-bottom: 16px;">
+          <a href="my-teams.html" class="button button-secondary button-sm">&larr; Back to My Teams</a>
+        </div>
+
+        <div id="teamLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading team space...</p>
+        </div>
+
+        <div id="teamError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="teamContent" hidden>
+          <section class="card" style="margin-bottom: 20px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+              <div>
+                <h1 id="teamNameHeading" style="font-size: 1.6rem; margin-bottom: 4px;"></h1>
+                <p id="teamTaglineText" style="color: var(--color-text-secondary); margin-bottom: 0;"></p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="openInviteModalButton" class="button button-primary" hidden>
+                  + Invite Member
+                </button>
+                <button type="button" id="leaveTeamButton" class="button button-danger" hidden>
+                  Leave Team
+                </button>
+              </div>
+            </div>
+
+            <div class="tabs-bar" role="tablist" aria-label="Team sections">
+              <button type="button" class="tab-button is-active" role="tab" aria-selected="true" data-tab="overview">
+                Overview
+              </button>
+              <button type="button" class="tab-button" role="tab" aria-selected="false" data-tab="members">
+                Members
+              </button>
+              <button type="button" class="tab-button" role="tab" aria-selected="false" data-tab="projects">
+                Projects
+              </button>
+              <button type="button" class="tab-button" role="tab" aria-selected="false" data-tab="discussion">
+                Discussion
+              </button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="tabPanelOverview" role="tabpanel">
+              <div class="two-column-grid" style="margin-bottom: 20px;">
+                <div class="card" style="background-color: var(--color-surface-subtle);">
+                  <h2 class="card-title" style="margin-bottom: 8px;">About This Team</h2>
+                  <p id="aboutTeamOpportunity" style="font-size: 0.92rem; margin-bottom: 6px;"></p>
+                  <p id="aboutTeamEvent" style="font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 0;"></p>
+                </div>
+
+                <div class="card" style="background-color: var(--color-surface-subtle);">
+                  <h2 class="card-title" style="margin-bottom: 4px;">Role Coverage</h2>
+                  <p id="roleCoverageSummary" style="font-size: 0.9rem; color: var(--color-text-secondary); margin-bottom: 4px;"></p>
+                  <div class="progress-track">
+                    <div id="roleCoverageFill" class="progress-fill" style="width: 0%;"></div>
+                  </div>
+                  <div id="roleCoverageList" class="chip-list"></div>
+                </div>
+              </div>
+
+              <h2 class="card-title" style="margin-bottom: 12px;">Team Roster</h2>
+              <div id="overviewRosterGrid" class="card-grid"></div>
+            </div>
+
+            <!-- Members Tab -->
+            <div id="tabPanelMembers" role="tabpanel" hidden>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>Department &amp; Year</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="membersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Projects Tab -->
+            <div id="tabPanelProjects" role="tabpanel" hidden>
+              <form id="addProjectLinkForm" class="two-column-grid" style="align-items: end; margin-bottom: 16px;">
+                <div class="form-field" style="margin-bottom: 0;">
+                  <label class="form-label" for="projectLinkTitleInput">Link Title</label>
+                  <input id="projectLinkTitleInput" class="form-input" type="text" required minlength="2" maxlength="120" placeholder="e.g. GitHub Repository or Figma Prototype">
+                </div>
+                <div style="display: flex; gap: 8px; align-items: end;">
+                  <div class="form-field" style="margin-bottom: 0; flex: 1;">
+                    <label class="form-label" for="projectLinkUrlInput">URL (http/https)</label>
+                    <input id="projectLinkUrlInput" class="form-input" type="url" required maxlength="255" placeholder="https://github.com/...">
+                  </div>
+                  <button type="submit" class="button button-primary">Add Link</button>
+                </div>
+              </form>
+              <div id="projectLinksList"></div>
+            </div>
+
+            <!-- Discussion Tab -->
+            <div id="tabPanelDiscussion" role="tabpanel" hidden>
+              <div class="empty-state">
+                <span class="badge badge-coming-soon" style="margin-bottom: 10px;">Coming soon</span>
+                <p style="margin-bottom: 0;">
+                  Team discussion and direct messaging are outside the semester MVP scope. Coordinate meetings with your teammates outside UniSync!
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <!-- Invite Member Modal (Team Leader Only) -->
+  <div id="inviteMemberModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="inviteModalHeading">
+      <h2 id="inviteModalHeading" class="card-title" style="margin-bottom: 12px;">Invite a Student to Team</h2>
+      <div id="inviteError" class="alert alert-error" role="alert" hidden></div>
+
+      <form id="inviteSearchForm" style="display: flex; gap: 8px; margin-bottom: 12px;">
+        <input id="inviteSearchInput" class="form-input" type="text" maxlength="80" placeholder="Search students by name or skill...">
+        <button type="submit" class="button button-secondary">Search</button>
+      </form>
+
+      <div class="form-field">
+        <label class="form-label" for="inviteRoleInput">Role for Invited Member</label>
+        <input id="inviteRoleInput" class="form-input" type="text" maxlength="80" value="Developer" required>
+      </div>
+
+      <div id="inviteSearchResults" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;"></div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" id="closeInviteModalButton" class="button button-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/teamDetails.js"></script>
+</body>
+</html>

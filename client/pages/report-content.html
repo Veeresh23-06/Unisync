@@ -1,1 +1,113 @@
-<!-- Safety report page for flagging inappropriate content or user behavior. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safety &amp; Reports — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">Report Content or Behavior</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Help keep UniSync respectful and safe by flagging spam, harassment, or misleading listings.
+            </p>
+          </div>
+          <a href="settings.html" class="button button-secondary">Back to Settings</a>
+        </div>
+
+        <section class="card" style="max-width: 680px; margin-bottom: 24px;">
+          <div id="reportSuccess" class="alert alert-success" role="status" hidden></div>
+          <div id="reportError" class="alert alert-error" role="alert" hidden></div>
+
+          <form id="reportForm">
+            <div class="two-column-grid">
+              <div class="form-field">
+                <label class="form-label" for="reportTargetType">What are you reporting?</label>
+                <select id="reportTargetType" class="form-select" required>
+                  <option value="user">A Student Profile</option>
+                  <option value="opportunity">An Opportunity Listing</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="reportTargetId">Target ID</label>
+                <input
+                  id="reportTargetId"
+                  class="form-input"
+                  type="number"
+                  min="1"
+                  required
+                  placeholder="Enter user or opportunity ID"
+                >
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reportReasonCategory">Reason</label>
+              <select id="reportReasonCategory" class="form-select" required>
+                <option value="Spam or irrelevant content">Spam or irrelevant content</option>
+                <option value="Harassment or disrespectful conduct">Harassment or disrespectful conduct</option>
+                <option value="Misleading or fake opportunity details">Misleading or fake opportunity details</option>
+                <option value="Inappropriate profile information">Inappropriate profile information</option>
+                <option value="Other safety concern">Other safety concern</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reportDetailsInput">Additional Details</label>
+              <textarea
+                id="reportDetailsInput"
+                class="form-textarea"
+                rows="3"
+                maxlength="300"
+                placeholder="Briefly describe what happened (no personal phone numbers or private data)."
+              ></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="submit" id="submitReportButton" class="button button-primary">
+                Submit Report
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Admin-Only Moderation Queue -->
+        <section id="adminModerationSection" class="card" hidden>
+          <div class="card-header">
+            <h2 class="card-title">Admin Moderation Queue (Open Reports)</h2>
+            <button type="button" id="refreshReportsButton" class="button button-secondary button-sm">
+              Refresh
+            </button>
+          </div>
+
+          <div id="adminReportsError" class="alert alert-error" role="alert" hidden></div>
+          <div id="adminReportsContainer"></div>
+        </section>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/reportContent.js"></script>
+</body>
+</html>

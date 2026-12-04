@@ -1,1 +1,101 @@
-<!-- Teams overview page listing the student's teams and pending invitations. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Teams — UniSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/designSystem.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+    <aside id="appSidebar"></aside>
+
+    <div class="app-main">
+      <header id="appTopbar"></header>
+
+      <main class="app-content">
+        <div class="card-header" style="margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h1 style="font-size: 1.6rem; margin-bottom: 4px;">My Teams</h1>
+            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+              Manage your hackathon squads, view role coverage, and respond to team invitations.
+            </p>
+          </div>
+          <button type="button" id="openCreateTeamModalButton" class="button button-primary">
+            + Create Team
+          </button>
+        </div>
+
+        <div id="teamsLoading" class="loading-state card">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Loading your teams...</p>
+        </div>
+
+        <div id="teamsError" class="alert alert-error" role="alert" hidden></div>
+
+        <div id="teamsContent" hidden>
+          <section id="pendingInvitationsSection" class="card" style="margin-bottom: 24px;" hidden>
+            <div class="card-header">
+              <h2 class="card-title">Pending Team Invitations</h2>
+            </div>
+            <div id="pendingInvitationsList" class="card-grid"></div>
+          </section>
+
+          <section>
+            <h2 class="card-title" style="margin-bottom: 12px;">Active Teams</h2>
+            <div id="myTeamsGrid" class="card-grid"></div>
+            <div id="myTeamsEmpty" class="empty-state card" hidden>
+              <p>You have not joined any teams yet. Create a team or browse opportunities to get started!</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <nav id="mobileBottomNav"></nav>
+  </div>
+
+  <!-- Create Team Modal -->
+  <div id="createTeamModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="createTeamModalHeading">
+      <h2 id="createTeamModalHeading" class="card-title" style="margin-bottom: 12px;">Create a New Team</h2>
+      <div id="createTeamError" class="alert alert-error" role="alert" hidden></div>
+      <form id="createTeamForm">
+        <div class="form-field">
+          <label class="form-label" for="teamNameInput">Team Name</label>
+          <input id="teamNameInput" class="form-input" type="text" required minlength="2" maxlength="120" placeholder="e.g. RoboVision Crew">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="teamTaglineInput">Tagline (optional)</label>
+          <input id="teamTaglineInput" class="form-input" type="text" maxlength="200" placeholder="e.g. Building autonomous campus tools">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="opportunitySelect">Linked Opportunity (optional)</label>
+          <select id="opportunitySelect" class="form-select">
+            <option value="">Independent team (no linked opportunity)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="leaderRoleInput">Your Role</label>
+          <input id="leaderRoleInput" class="form-input" type="text" maxlength="80" value="Team Lead">
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" id="cancelCreateTeamButton" class="button button-secondary">Cancel</button>
+          <button type="submit" class="button button-primary">Create Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../scripts/apiClient.js"></script>
+  <script src="../scripts/authentication.js"></script>
+  <script src="../scripts/appShell.js"></script>
+  <script src="../scripts/myTeams.js"></script>
+</body>
+</html>

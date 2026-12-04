@@ -1,11 +1,16 @@
 const express = require("express");
 const { requireLogin } = require("../middleware/requireLogin");
 const { validateRequest } = require("../middleware/validateRequest");
-const { updateProfileValidationRules } = require("../validators/profileValidator");
+const {
+  updateProfileValidationRules,
+  updateVisibilityValidationRules
+} = require("../validators/profileValidator");
 const {
   getMyProfile,
   updateMyProfile,
-  getMyProfileCompletion
+  getMyProfileCompletion,
+  updateMyVisibility,
+  deleteMyAccount
 } = require("../controllers/profileController");
 
 const meRouter = express.Router();
@@ -25,6 +30,17 @@ meRouter.put(
 
 // Get the signed-in student's profile completion percentage for the dashboard ring.
 meRouter.get("/profile-completion", getMyProfileCompletion);
+
+// Toggle profile visibility for the signed-in student.
+meRouter.patch(
+  "/visibility",
+  updateVisibilityValidationRules,
+  validateRequest,
+  updateMyVisibility
+);
+
+// Permanently delete the signed-in student's account and cascaded data.
+meRouter.delete("/account", deleteMyAccount);
 
 module.exports = meRouter;
 
