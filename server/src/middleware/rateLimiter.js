@@ -1,6 +1,7 @@
 const rateLimit = require("express-rate-limit");
 
 const FIFTEEN_MINUTES_IN_MS = 15 * 60 * 1000;
+const isProduction = process.env.NODE_ENV === "production";
 
 // Send a consistent 429 JSON error when a client exceeds a rate limit.
 function buildRateLimitResponse(message) {
@@ -13,10 +14,10 @@ function buildRateLimitResponse(message) {
   };
 }
 
-// Strict rate limiter for login and register routes to slow down brute-force and spam attempts.
+// Strict rate limiter for login and register routes (tight in production, relaxed for local demos).
 const authRateLimiter = rateLimit({
   windowMs: FIFTEEN_MINUTES_IN_MS,
-  max: 10,
+  max: isProduction ? 10 : 100,
   standardHeaders: true,
   legacyHeaders: false,
   handler: buildRateLimitResponse(
@@ -27,7 +28,7 @@ const authRateLimiter = rateLimit({
 // Looser general rate limiter for all other API routes, skipping login/register so they use the strict limit.
 const generalApiRateLimiter = rateLimit({
   windowMs: FIFTEEN_MINUTES_IN_MS,
-  max: 100,
+  max: isProduction ? 100 : 1000,
   standardHeaders: true,
   legacyHeaders: false,
   skip: function shouldSkipStrictAuthRoutes(request) {
