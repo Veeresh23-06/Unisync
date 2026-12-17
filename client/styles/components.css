@@ -577,3 +577,67 @@
   color: var(--color-text-secondary);
   background-color: var(--color-surface-subtle);
 }
+
+/* ---------------- LinkedIn OAuth & Social Badges ---------------- */
+.button-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  background-color: #0A66C2;
+  color: #FFFFFF;
+  border: 1px solid #0A66C2;
+  font-weight: 600;
+}
+
+.button-linkedin:hover {
+  background-color: #004182;
+  border-color: #004182;
+  color: #FFFFFF;
+}
+
+.linkedin-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #0A66C2;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.badge-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: #E8F3FF;
+  color: #0A66C2;
+  border: 1px solid #B6D7FF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.4;
+}

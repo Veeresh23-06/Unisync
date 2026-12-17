@@ -225,6 +225,10 @@ const updateProfileValidationRules = [
 
   body("portfolioUrl").custom(validateOptionalHttpUrl),
 
+  body("linkedinUrl").custom(validateOptionalHttpUrl),
+
+  body("otherSocialUrl").custom(validateOptionalHttpUrl),
+
   body("isVisible")
     .optional()
     .isBoolean()

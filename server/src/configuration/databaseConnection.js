@@ -11,15 +11,27 @@ function getDatabasePool() {
 
   const settings = getEnvironmentSettings();
 
-  databasePool = mysql.createPool({
+  const isLocalHost =
+    settings.databaseHost === "localhost" || settings.databaseHost === "127.0.0.1";
+
+  const poolConfig = {
     host: settings.databaseHost,
     user: settings.databaseUser,
     password: settings.databasePassword,
     database: settings.databaseName,
+    allowPublicKeyRetrieval: isLocalHost,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0
-  });
+  };
+
+  if (settings.databaseSsl) {
+    poolConfig.ssl = {
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false"
+    };
+  }
+
+  databasePool = mysql.createPool(poolConfig);
 
   return databasePool;
 }

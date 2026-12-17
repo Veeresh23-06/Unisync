@@ -16,6 +16,8 @@ function showQueryStatusBanner() {
     showLoginBanner("Account created! Please sign in with your email and password.", "success");
   } else if (params.get("loggedOut") === "1") {
     showLoginBanner("You have been signed out safely.", "success");
+  } else if (params.get("oauthError")) {
+    showLoginBanner(params.get("oauthError"), "error");
   }
 }
 
@@ -78,6 +80,11 @@ function initializeLoginPage() {
   bindPasswordToggle(
     document.getElementById("loginPassword"),
     document.getElementById("toggleLoginPasswordButton")
+  );
+
+  bindLinkedInAuthButton(
+    document.getElementById("linkedinLoginButton"),
+    showLoginBanner
   );
 
   const form = document.getElementById("loginForm");

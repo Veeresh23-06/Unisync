@@ -96,3 +96,58 @@ function showToast(message, variant = "info") {
     toast.remove();
   }, 3500);
 }
+
+// Create a small LinkedIn badge DOM element indicating verified or linked LinkedIn presence.
+function createLinkedInBadge(isVerified) {
+  const badge = document.createElement("span");
+  badge.className = "badge-linkedin";
+  badge.title = isVerified
+    ? "Signed in with LinkedIn"
+    : "LinkedIn profile linked";
+
+  const icon = document.createElement("span");
+  icon.style.fontWeight = "800";
+  icon.textContent = "in";
+
+  const label = document.createElement("span");
+  label.textContent = isVerified ? "LinkedIn Verified" : "LinkedIn";
+
+  badge.appendChild(icon);
+  badge.appendChild(label);
+  return badge;
+}
+
+// Wire up a "Continue with LinkedIn" button to start LinkedIn OAuth or show a setup message.
+function bindLinkedInAuthButton(button, showBannerFn) {
+  if (!button) {
+    return;
+  }
+
+  button.addEventListener("click", async function onLinkedInClick() {
+    button.disabled = true;
+
+    try {
+      const status = await requestApi("/auth/linkedin/status", {
+        skipAuthRedirect: true
+      });
+
+      if (!status || !status.configured) {
+        if (typeof showBannerFn === "function") {
+          showBannerFn(
+            "LinkedIn Sign-In requires LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in server/.env. You can still sign in with email and password or add your LinkedIn URL in your profile.",
+            "error"
+          );
+        }
+        button.disabled = false;
+        return;
+      }
+
+      window.location.href = API_BASE_URL + "/auth/linkedin";
+    } catch (error) {
+      if (typeof showBannerFn === "function") {
+        showBannerFn(error.message || "Could not start LinkedIn sign-in.", "error");
+      }
+      button.disabled = false;
+    }
+  });
+}

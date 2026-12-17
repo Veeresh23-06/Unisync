@@ -20,6 +20,9 @@ function formatPublicProfile(row, skills = [], interests = []) {
     availability: row.availability || "",
     githubUrl: row.github_url || "",
     portfolioUrl: row.portfolio_url || "",
+    linkedinUrl: row.linkedin_url || "",
+    linkedinVerified: Boolean(row.linkedin_verified),
+    otherSocialUrl: row.other_social_url || "",
     skills: skills,
     interests: interests
   };
@@ -197,7 +200,10 @@ async function searchProfiles(request, response, next) {
          sp.bio,
          sp.availability,
          sp.github_url,
-         sp.portfolio_url
+         sp.portfolio_url,
+         sp.linkedin_url,
+         sp.linkedin_verified,
+         sp.other_social_url
        FROM student_profiles sp
        JOIN users u ON u.id = sp.user_id
        JOIN departments d ON d.id = sp.department_id
@@ -246,6 +252,9 @@ async function getProfileById(request, response, next) {
            sp.availability,
            sp.github_url,
            sp.portfolio_url,
+           sp.linkedin_url,
+           sp.linkedin_verified,
+           sp.other_social_url,
            sp.is_visible
          FROM student_profiles sp
          JOIN users u ON u.id = sp.user_id
@@ -265,7 +274,10 @@ async function getProfileById(request, response, next) {
            sp.bio,
            sp.availability,
            sp.github_url,
-           sp.portfolio_url
+           sp.portfolio_url,
+           sp.linkedin_url,
+           sp.linkedin_verified,
+           sp.other_social_url
          FROM student_profiles sp
          JOIN users u ON u.id = sp.user_id
          JOIN departments d ON d.id = sp.department_id
@@ -313,6 +325,9 @@ async function getMyProfile(request, response, next) {
          sp.availability,
          sp.github_url,
          sp.portfolio_url,
+         sp.linkedin_url,
+         sp.linkedin_verified,
+         sp.other_social_url,
          sp.is_visible
        FROM student_profiles sp
        JOIN departments d ON d.id = sp.department_id
@@ -475,6 +490,8 @@ async function updateMyProfile(request, response, next) {
       availability,
       githubUrl,
       portfolioUrl,
+      linkedinUrl,
+      otherSocialUrl,
       isVisible,
       skills,
       interests
@@ -512,6 +529,8 @@ async function updateMyProfile(request, response, next) {
              availability = ?,
              github_url = ?,
              portfolio_url = ?,
+             linkedin_url = ?,
+             other_social_url = ?,
              is_visible = ?
          WHERE user_id = ?`,
         [
@@ -522,6 +541,8 @@ async function updateMyProfile(request, response, next) {
           availability ? availability : null,
           githubUrl ? githubUrl.trim() : null,
           portfolioUrl ? portfolioUrl.trim() : null,
+          linkedinUrl ? linkedinUrl.trim() : null,
+          otherSocialUrl ? otherSocialUrl.trim() : null,
           nextVisibility,
           request.user.id
         ]

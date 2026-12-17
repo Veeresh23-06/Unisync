@@ -168,6 +168,8 @@ async function handleProfileSubmit(event) {
         availability: document.getElementById("profileAvailability").value.trim(),
         githubUrl: document.getElementById("profileGithubUrl").value.trim(),
         portfolioUrl: document.getElementById("profilePortfolioUrl").value.trim(),
+        linkedinUrl: document.getElementById("profileLinkedinUrl").value.trim(),
+        otherSocialUrl: document.getElementById("profileOtherSocialUrl").value.trim(),
         isVisible: document.getElementById("profileVisibilityToggle").checked,
         skills: selectedSkills,
         interests: selectedInterests
@@ -239,6 +241,9 @@ async function initializeEditProfilePage() {
     document.getElementById("profileAvailability").value = profile.availability || "";
     document.getElementById("profileGithubUrl").value = profile.githubUrl || "";
     document.getElementById("profilePortfolioUrl").value = profile.portfolioUrl || "";
+    document.getElementById("profileLinkedinUrl").value = profile.linkedinUrl || "";
+    document.getElementById("profileOtherSocialUrl").value = profile.otherSocialUrl || "";
+    document.getElementById("profileLinkedinVerifiedBadge").hidden = !profile.linkedinVerified;
     document.getElementById("profileVisibilityToggle").checked = Boolean(profile.isVisible);
 
     selectedSkills = (profile.skills || []).map(function mapSkill(item) {

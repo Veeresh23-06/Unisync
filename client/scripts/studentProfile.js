@@ -76,6 +76,15 @@ function renderPrimaryProfileAction(isOwnProfile, connectionState) {
 function renderProfileDetails(profile) {
   document.getElementById("profileAvatar").textContent = getInitials(profile.fullName);
   document.getElementById("profileFullName").textContent = profile.fullName;
+
+  const linkedinBadgeHost = document.getElementById("profileLinkedinBadgeHost");
+  if (linkedinBadgeHost) {
+    linkedinBadgeHost.replaceChildren();
+    if (profile.linkedinVerified || getSafeHttpUrl(profile.linkedinUrl)) {
+      linkedinBadgeHost.appendChild(createLinkedInBadge(Boolean(profile.linkedinVerified)));
+    }
+  }
+
   document.getElementById("profileMeta").textContent =
     profile.departmentName + " • Year " + profile.studyYear;
 
@@ -125,6 +134,18 @@ function renderProfileDetails(profile) {
 
   const safeGithub = getSafeHttpUrl(profile.githubUrl);
   const safePortfolio = getSafeHttpUrl(profile.portfolioUrl);
+  const safeLinkedin = getSafeHttpUrl(profile.linkedinUrl);
+  const safeOtherSocial = getSafeHttpUrl(profile.otherSocialUrl);
+
+  if (safeLinkedin) {
+    const link = document.createElement("a");
+    link.href = safeLinkedin;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "button button-secondary button-sm";
+    link.textContent = "LinkedIn";
+    linksList.appendChild(link);
+  }
 
   if (safeGithub) {
     const link = document.createElement("a");
@@ -146,10 +167,20 @@ function renderProfileDetails(profile) {
     linksList.appendChild(link);
   }
 
-  if (!safeGithub && !safePortfolio) {
+  if (safeOtherSocial) {
+    const link = document.createElement("a");
+    link.href = safeOtherSocial;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "button button-secondary button-sm";
+    link.textContent = "Other Social";
+    linksList.appendChild(link);
+  }
+
+  if (!safeGithub && !safePortfolio && !safeLinkedin && !safeOtherSocial) {
     const none = document.createElement("span");
     none.className = "field-hint";
-    none.textContent = "No project links added yet.";
+    none.textContent = "No project or social links added yet.";
     linksList.appendChild(none);
   }
 }

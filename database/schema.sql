@@ -43,6 +43,10 @@ CREATE TABLE IF NOT EXISTS student_profiles (
   availability VARCHAR(60) NULL,
   github_url VARCHAR(255) NULL,
   portfolio_url VARCHAR(255) NULL,
+  linkedin_url VARCHAR(255) NULL,
+  linkedin_id VARCHAR(120) NULL,
+  linkedin_verified BOOLEAN NOT NULL DEFAULT FALSE,
+  other_social_url VARCHAR(255) NULL,
   is_visible BOOLEAN NOT NULL DEFAULT TRUE,
   CONSTRAINT chk_study_year CHECK (study_year BETWEEN 1 AND 4),
   CONSTRAINT fk_student_profiles_user

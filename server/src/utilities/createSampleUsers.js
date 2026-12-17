@@ -41,11 +41,14 @@ async function openDatabaseConnection() {
     throw new Error("DB_USER is missing in server/.env");
   }
 
+  const isLocalHost = host === "localhost" || host === "127.0.0.1";
+
   return mysql.createConnection({
     host: host,
     user: user,
     password: password,
-    database: database
+    database: database,
+    allowPublicKeyRetrieval: isLocalHost
   });
 }
 

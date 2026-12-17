@@ -131,6 +131,13 @@ function initializeRegisterPage() {
     document.getElementById("toggleConfirmPasswordButton")
   );
 
+  bindLinkedInAuthButton(
+    document.getElementById("linkedinRegisterButton"),
+    function showLinkedInError(message) {
+      showRegisterError(message);
+    }
+  );
+
   const form = document.getElementById("registerForm");
   form.addEventListener("submit", handleRegisterSubmit);
 }

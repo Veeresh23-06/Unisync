@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
@@ -45,12 +46,34 @@ function handleHealthCheck(request, response) {
 function createApplication() {
   const settings = getEnvironmentSettings();
   const app = express();
+  const clientDirectory = path.resolve(__dirname, "../../client");
 
-  app.use(helmet());
+  app.set("trust proxy", 1);
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          scriptSrc: ["'self'"],
+          styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+          fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+          imgSrc: ["'self'", "data:", "https:"]
+        }
+      }
+    })
+  );
   app.use(cors(createCorsOptions(settings)));
   app.use(express.json({ limit: "100kb" }));
   app.use("/api", csrfProtection);
   app.use("/api", generalApiRateLimiter);
+
+  app.get("/favicon.ico", function redirectFavicon(request, response) {
+    response.redirect(302, "/favicon.svg");
+  });
+  app.get("/", function redirectRoot(request, response) {
+    response.redirect(302, "/pages/landing-page.html");
+  });
+  app.use(express.static(clientDirectory));
 
   app.get("/api/health", handleHealthCheck);
   app.use("/api/auth", authRouter);

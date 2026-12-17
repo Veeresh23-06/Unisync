@@ -85,12 +85,24 @@ function buildStudentCard(profile) {
   header.appendChild(avatar);
 
   const identity = document.createElement("div");
+  const nameRow = document.createElement("div");
+  nameRow.style.display = "flex";
+  nameRow.style.alignItems = "center";
+  nameRow.style.flexWrap = "wrap";
+  nameRow.style.gap = "6px";
+
   const nameLink = document.createElement("a");
   nameLink.href = "student-profile.html?id=" + encodeURIComponent(profile.userId);
   nameLink.style.fontWeight = "700";
   nameLink.style.fontSize = "1rem";
   nameLink.textContent = profile.fullName;
-  identity.appendChild(nameLink);
+  nameRow.appendChild(nameLink);
+
+  if (profile.linkedinVerified || getSafeHttpUrl(profile.linkedinUrl)) {
+    nameRow.appendChild(createLinkedInBadge(Boolean(profile.linkedinVerified)));
+  }
+
+  identity.appendChild(nameRow);
 
   const deptYear = document.createElement("div");
   deptYear.style.fontSize = "0.85rem";

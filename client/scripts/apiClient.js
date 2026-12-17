@@ -1,6 +1,8 @@
 // Shared fetch wrapper for calling the UniSync backend API with httpOnly session cookies.
 
-const API_BASE_URL = "http://localhost:5000/api";
+const isLocalStaticDevServer =
+  window.location.protocol === "file:" || window.location.port === "5500";
+const API_BASE_URL = isLocalStaticDevServer ? "http://localhost:5000/api" : "/api";
 
 // Custom error class holding HTTP status and validation errors returned by the backend.
 class ApiRequestError extends Error {

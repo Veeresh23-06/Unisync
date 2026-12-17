@@ -78,5 +78,6 @@ async function requireLogin(request, response, next) {
 }
 
 module.exports = {
+  extractCookieValue,
   requireLogin
 };

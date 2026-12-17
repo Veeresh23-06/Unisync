@@ -1,11 +1,14 @@
+const crypto = require("crypto");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { getEnvironmentSettings } = require("../configuration/environmentSettings");
 const { runQuery, runInTransaction } = require("../configuration/databaseConnection");
 const { ApplicationError } = require("../utilities/applicationError");
+const { extractCookieValue } = require("../middleware/requireLogin");
 
 const BCRYPT_SALT_ROUNDS = 12;
 const DEFAULT_COOKIE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+const LINKEDIN_STATE_COOKIE = "unisyncLinkedinState";
 
 // Convert a simple JWT expiry string like "1d" or "12h" into milliseconds for the auth cookie.
 function calculateCookieMaxAgeMs(expiresInValue) {
@@ -244,9 +247,230 @@ async function getCurrentUser(request, response, next) {
   }
 }
 
+// Handle GET /api/auth/linkedin/status so the client knows whether LinkedIn OAuth is configured.
+function getLinkedInStatus(request, response) {
+  const settings = getEnvironmentSettings();
+  const configured = Boolean(
+    settings.linkedinClientId && settings.linkedinClientSecret
+  );
+
+  return response.status(200).json({
+    success: true,
+    data: {
+      configured: configured
+    }
+  });
+}
+
+// Handle GET /api/auth/linkedin by redirecting to LinkedIn's OpenID Connect authorization page.
+function startLinkedInLogin(request, response) {
+  const settings = getEnvironmentSettings();
+
+  if (!settings.linkedinClientId || !settings.linkedinClientSecret) {
+    const fallbackUrl =
+      settings.clientOrigin +
+      "/pages/login.html?oauthError=" +
+      encodeURIComponent(
+        "LinkedIn Sign-In is not configured yet. Set LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in server/.env."
+      );
+    return response.redirect(302, fallbackUrl);
+  }
+
+  const stateToken = crypto.randomBytes(24).toString("hex");
+  const signedState = jwt.sign({ state: stateToken }, settings.jwtSecret, {
+    expiresIn: "10m"
+  });
+
+  response.cookie(LINKEDIN_STATE_COOKIE, signedState, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: settings.isProduction,
+    path: "/",
+    maxAge: 10 * 60 * 1000
+  });
+
+  const authParams = new URLSearchParams({
+    response_type: "code",
+    client_id: settings.linkedinClientId,
+    redirect_uri: settings.linkedinRedirectUri,
+    state: stateToken,
+    scope: "openid profile email"
+  });
+
+  return response.redirect(
+    302,
+    "https://www.linkedin.com/oauth/v2/authorization?" + authParams.toString()
+  );
+}
+
+// Handle GET /api/auth/linkedin/callback by exchanging the code, fetching profile info, and signing in.
+async function handleLinkedInCallback(request, response) {
+  const settings = getEnvironmentSettings();
+  const loginRedirectBase = settings.clientOrigin + "/pages/login.html";
+
+  try {
+    const { code, state, error, error_description: errorDescription } = request.query;
+
+    if (error) {
+      return response.redirect(
+        302,
+        loginRedirectBase +
+          "?oauthError=" +
+          encodeURIComponent(errorDescription || "LinkedIn sign-in was cancelled.")
+      );
+    }
+
+    const signedStateCookie = extractCookieValue(
+      request.headers.cookie,
+      LINKEDIN_STATE_COOKIE
+    );
+
+    response.clearCookie(LINKEDIN_STATE_COOKIE, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: settings.isProduction,
+      path: "/"
+    });
+
+    if (!code || !state || !signedStateCookie) {
+      return response.redirect(
+        302,
+        loginRedirectBase +
+          "?oauthError=" +
+          encodeURIComponent("Invalid or expired LinkedIn login state.")
+      );
+    }
+
+    const decodedState = jwt.verify(signedStateCookie, settings.jwtSecret);
+    if (decodedState.state !== state) {
+      return response.redirect(
+        302,
+        loginRedirectBase +
+          "?oauthError=" +
+          encodeURIComponent("LinkedIn state mismatch. Please try again.")
+      );
+    }
+
+    const tokenResponse = await fetch("https://www.linkedin.com/oauth/v2/accessToken", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "authorization_code",
+        code: String(code),
+        client_id: settings.linkedinClientId,
+        client_secret: settings.linkedinClientSecret,
+        redirect_uri: settings.linkedinRedirectUri
+      }).toString()
+    });
+
+    const tokenPayload = await tokenResponse.json();
+    if (!tokenResponse.ok || !tokenPayload.access_token) {
+      return response.redirect(
+        302,
+        loginRedirectBase +
+          "?oauthError=" +
+          encodeURIComponent("Could not verify LinkedIn authorization code.")
+      );
+    }
+
+    const userInfoResponse = await fetch("https://api.linkedin.com/v2/userinfo", {
+      headers: { Authorization: "Bearer " + tokenPayload.access_token }
+    });
+    const userInfo = await userInfoResponse.json();
+
+    if (!userInfoResponse.ok || !userInfo.email) {
+      return response.redirect(
+        302,
+        loginRedirectBase +
+          "?oauthError=" +
+          encodeURIComponent("LinkedIn did not return an email address.")
+      );
+    }
+
+    const email = String(userInfo.email).trim().toLowerCase();
+    const fullName =
+      (userInfo.name && String(userInfo.name).trim()) ||
+      [userInfo.given_name, userInfo.family_name].filter(Boolean).join(" ").trim() ||
+      email.split("@")[0];
+    const linkedinId = userInfo.sub ? String(userInfo.sub) : null;
+
+    const result = await runInTransaction(async function upsertLinkedInUser(connection) {
+      const [existingUsers] = await connection.execute(
+        "SELECT id, role, is_active FROM users WHERE email = ? LIMIT 1",
+        [email]
+      );
+
+      if (existingUsers.length > 0) {
+        const existingUser = existingUsers[0];
+        if (!existingUser.is_active) {
+          throw new ApplicationError(403, "This account is inactive.");
+        }
+
+        await connection.execute(
+          `UPDATE student_profiles
+           SET linkedin_id = COALESCE(linkedin_id, ?),
+               linkedin_verified = TRUE,
+               full_name = CASE WHEN full_name IS NULL OR full_name = '' THEN ? ELSE full_name END
+           WHERE user_id = ?`,
+          [linkedinId, fullName, existingUser.id]
+        );
+
+        return { userId: existingUser.id, role: existingUser.role, isNewUser: false };
+      }
+
+      const [departments] = await connection.execute(
+        "SELECT id FROM departments ORDER BY id ASC LIMIT 1"
+      );
+      if (departments.length === 0) {
+        throw new ApplicationError(500, "No departments configured.");
+      }
+
+      const placeholderPassword = crypto.randomBytes(32).toString("hex");
+      const passwordHash = await bcrypt.hash(placeholderPassword, BCRYPT_SALT_ROUNDS);
+
+      const [insertUser] = await connection.execute(
+        "INSERT INTO users (email, password_hash, role) VALUES (?, ?, 'student')",
+        [email, passwordHash]
+      );
+
+      await connection.execute(
+        `INSERT INTO student_profiles (
+           user_id, full_name, department_id, study_year, linkedin_id, linkedin_verified
+         ) VALUES (?, ?, ?, 1, ?, TRUE)`,
+        [insertUser.insertId, fullName.slice(0, 120), departments[0].id, linkedinId]
+      );
+
+      return { userId: insertUser.insertId, role: "student", isNewUser: true };
+    });
+
+    const token = jwt.sign(
+      { userId: result.userId, role: result.role },
+      settings.jwtSecret,
+      { expiresIn: settings.jwtExpiresIn }
+    );
+
+    response.cookie(settings.authCookieName, token, buildAuthCookieOptions(settings));
+
+    const targetPage = result.isNewUser
+      ? "/pages/edit-my-profile.html?welcome=linkedin"
+      : "/pages/dashboard.html";
+    return response.redirect(302, settings.clientOrigin + targetPage);
+  } catch (error) {
+    return response.redirect(
+      302,
+      loginRedirectBase +
+        "?oauthError=" +
+        encodeURIComponent("LinkedIn sign-in failed. Please try again.")
+    );
+  }
+}
+
 module.exports = {
   registerStudent,
   loginUser,
   logoutUser,
-  getCurrentUser
+  getCurrentUser,
+  getLinkedInStatus,
+  startLinkedInLogin,
+  handleLinkedInCallback
 };
