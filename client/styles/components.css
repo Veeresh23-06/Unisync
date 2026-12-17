@@ -6,14 +6,14 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
+  padding: 9px 20px;
+  border-radius: var(--radius-pill);
   font-family: inherit;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
   text-decoration: none;
 }
 
@@ -37,12 +37,12 @@
 
 .button-secondary {
   background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  border-color: var(--color-border);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .button-secondary:hover:not(:disabled) {
-  background-color: var(--color-lavender-bg);
+  background-color: var(--color-primary-light);
 }
 
 .button-ghost {
@@ -61,9 +61,9 @@
 }
 
 .button-sm {
-  padding: 6px 12px;
+  padding: 6px 14px;
   font-size: 0.84rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
 }
 
 .icon-button {
@@ -202,7 +202,7 @@
 }
 
 .welcome-banner {
-  background: linear-gradient(125deg, var(--color-navy-sidebar) 0%, var(--color-primary) 100%);
+  background: linear-gradient(125deg, #004182 0%, #0A66C2 100%);
   color: var(--color-text-inverse);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -274,9 +274,10 @@
 }
 
 .badge-coming-soon {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: #E2E6FF;
+  background-color: var(--color-lavender-bg);
+  color: var(--color-text-secondary);
   font-size: 0.68rem;
+  font-weight: 600;
   padding: 2px 7px;
   border-radius: var(--radius-pill);
 }
@@ -306,7 +307,7 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--color-primary), #7E67F3);
+  background: linear-gradient(135deg, #0A66C2, #004182);
   color: var(--color-text-inverse);
   font-weight: 700;
   font-size: 0.95rem;
