@@ -176,13 +176,32 @@ function renderTopbar(currentUser) {
   bellLink.href = "notifications.html";
   bellLink.className = "icon-button";
   bellLink.setAttribute("aria-label", "View notifications");
-  bellLink.textContent = "\uD83D\uDD14";
+  bellLink.title = "Notifications";
+
+  const bellSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  bellSvg.setAttribute("width", "18");
+  bellSvg.setAttribute("height", "18");
+  bellSvg.setAttribute("viewBox", "0 0 24 24");
+  bellSvg.setAttribute("fill", "none");
+  bellSvg.setAttribute("stroke", "currentColor");
+  bellSvg.setAttribute("stroke-width", "2");
+  bellSvg.setAttribute("stroke-linecap", "round");
+  bellSvg.setAttribute("stroke-linejoin", "round");
+  bellSvg.setAttribute("aria-hidden", "true");
+
+  const bellPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  bellPath.setAttribute("d", "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9");
+  const bellClapper = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  bellClapper.setAttribute("d", "M13.73 21a2 2 0 0 1-3.46 0");
+  bellSvg.appendChild(bellPath);
+  bellSvg.appendChild(bellClapper);
+  bellLink.appendChild(bellSvg);
 
   const bellBadge = document.createElement("span");
   bellBadge.id = "topbarUnreadBadge";
   bellBadge.className = "badge-count";
   bellBadge.hidden = true;
-  bellBadge.textContent = "0";
+  bellBadge.textContent = "";
   bellLink.appendChild(bellBadge);
   actions.appendChild(bellLink);
 
@@ -242,6 +261,7 @@ function updateUnreadNotificationBadges(unreadCount) {
       badge.textContent = count > 99 ? "99+" : String(count);
       badge.hidden = false;
     } else {
+      badge.textContent = "";
       badge.hidden = true;
     }
   }
