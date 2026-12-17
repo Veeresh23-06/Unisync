@@ -10,9 +10,16 @@ function csrfProtection(request, response, next) {
   }
 
   const settings = getEnvironmentSettings();
-  const originHeader = request.headers.origin;
+  const originHeader = request.headers && request.headers.origin;
+  const hostHeader = request.headers && request.headers.host;
+  const protocol = request.protocol || "http";
+  const sameOriginUrl = hostHeader ? protocol + "://" + hostHeader : null;
 
-  if (originHeader && originHeader !== settings.clientOrigin) {
+  if (
+    originHeader &&
+    originHeader !== settings.clientOrigin &&
+    originHeader !== sameOriginUrl
+  ) {
     return next(new ApplicationError(403, "Cross-site request origin is not allowed."));
   }
 
