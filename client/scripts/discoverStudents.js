@@ -81,7 +81,7 @@ function buildStudentCard(profile) {
 
   const avatar = document.createElement("div");
   avatar.className = "avatar";
-  avatar.textContent = getInitials(profile.fullName);
+  renderAvatarContent(avatar, profile.fullName, profile.avatarDataUrl);
   header.appendChild(avatar);
 
   const identity = document.createElement("div");

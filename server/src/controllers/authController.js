@@ -72,7 +72,8 @@ function formatUserSummary(row) {
     fullName: row.full_name || null,
     departmentId: row.department_id || null,
     departmentName: row.department_name || null,
-    studyYear: row.study_year || null
+    studyYear: row.study_year || null,
+    avatarDataUrl: row.avatar_data_url || ""
   };
 }
 
@@ -153,6 +154,7 @@ async function loginUser(request, response, next) {
          sp.full_name,
          sp.department_id,
          sp.study_year,
+         sp.avatar_data_url,
          d.name AS department_name
        FROM users u
        LEFT JOIN student_profiles sp ON sp.user_id = u.id
@@ -223,6 +225,7 @@ async function getCurrentUser(request, response, next) {
          sp.full_name,
          sp.department_id,
          sp.study_year,
+         sp.avatar_data_url,
          d.name AS department_name
        FROM users u
        LEFT JOIN student_profiles sp ON sp.user_id = u.id

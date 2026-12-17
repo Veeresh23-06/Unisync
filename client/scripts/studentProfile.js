@@ -74,7 +74,11 @@ function renderPrimaryProfileAction(isOwnProfile, connectionState) {
 
 // Render skills, interests, and safe external project links on the profile card.
 function renderProfileDetails(profile) {
-  document.getElementById("profileAvatar").textContent = getInitials(profile.fullName);
+  renderAvatarContent(
+    document.getElementById("profileAvatar"),
+    profile.fullName,
+    profile.avatarDataUrl
+  );
   document.getElementById("profileFullName").textContent = profile.fullName;
 
   const linkedinBadgeHost = document.getElementById("profileLinkedinBadgeHost");
@@ -324,13 +328,30 @@ async function initializeStudentProfilePage() {
 
     const isOwnProfile = viewedUserId === currentUser.id;
 
-    const [profileData, acceptedData, requestsData] = await Promise.all([
+    const [profileData, acceptedData, requestsData, postsData] = await Promise.all([
       requestApi("/profiles/" + encodeURIComponent(viewedUserId)),
       requestApi("/connections"),
-      requestApi("/connections/requests")
+      requestApi("/connections/requests"),
+      requestApi("/posts/user/" + encodeURIComponent(viewedUserId))
     ]);
 
     renderProfileDetails(profileData.profile);
+
+    const postsList = document.getElementById("studentPostsList");
+    if (postsList) {
+      postsList.replaceChildren();
+      const posts = (postsData && postsData.posts) || [];
+      if (posts.length === 0) {
+        const none = document.createElement("span");
+        none.className = "field-hint";
+        none.textContent = "No achievements or posts shared yet.";
+        postsList.appendChild(none);
+      } else {
+        for (const post of posts) {
+          postsList.appendChild(buildPostCardElement(post, currentUser.id));
+        }
+      }
+    }
 
     const connectionState = resolveConnectionState(
       viewedUserId,

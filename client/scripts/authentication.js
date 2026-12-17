@@ -151,3 +151,176 @@ function bindLinkedInAuthButton(button, showBannerFn) {
     }
   });
 }
+
+// Render either an uploaded profile picture or crisp initials inside an avatar element.
+function renderAvatarContent(avatarElement, fullName, avatarDataUrl) {
+  if (!avatarElement) {
+    return;
+  }
+
+  avatarElement.replaceChildren();
+
+  if (avatarDataUrl && typeof avatarDataUrl === "string" && avatarDataUrl.startsWith("data:image/")) {
+    const img = document.createElement("img");
+    img.src = avatarDataUrl;
+    img.alt = (fullName || "Student") + " profile picture";
+    img.className = "avatar-image";
+    avatarElement.appendChild(img);
+    return;
+  }
+
+  avatarElement.textContent = getInitials(fullName);
+}
+
+// Resize a selected image file in the browser via <canvas> so uploads stay fast and lightweight.
+function resizeImageFileToDataUrl(file, maxDimension, quality) {
+  return new Promise(function handleResize(resolve, reject) {
+    if (!file || !file.type || !file.type.startsWith("image/")) {
+      reject(new Error("Please choose a PNG, JPEG, or WebP image file."));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onerror = function onReadError() {
+      reject(new Error("Could not read the selected image."));
+    };
+    reader.onload = function onReadLoad() {
+      const img = new Image();
+      img.onerror = function onImgError() {
+        reject(new Error("Selected file is not a valid image."));
+      };
+      img.onload = function onImgLoad() {
+        const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale));
+        const height = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", quality || 0.85));
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// Build a LinkedIn-style achievement/project post card safely using DOM methods.
+function buildPostCardElement(post, currentUserId, onDeletePost) {
+  const card = document.createElement("article");
+  card.className = "post-card";
+
+  const header = document.createElement("div");
+  header.style.display = "flex";
+  header.style.justifyContent = "space-between";
+  header.style.alignItems = "flex-start";
+  header.style.gap = "12px";
+  header.style.marginBottom = "10px";
+
+  const authorRow = document.createElement("div");
+  authorRow.style.display = "flex";
+  authorRow.style.alignItems = "center";
+  authorRow.style.gap = "12px";
+
+  const avatar = document.createElement("div");
+  avatar.className = "avatar avatar-sm";
+  renderAvatarContent(avatar, post.authorName, post.authorAvatarDataUrl);
+  authorRow.appendChild(avatar);
+
+  const authorMeta = document.createElement("div");
+  const nameLine = document.createElement("div");
+  nameLine.style.display = "flex";
+  nameLine.style.alignItems = "center";
+  nameLine.style.flexWrap = "wrap";
+  nameLine.style.gap = "6px";
+
+  const authorLink = document.createElement("a");
+  authorLink.href = "student-profile.html?id=" + encodeURIComponent(post.userId);
+  authorLink.style.fontWeight = "700";
+  authorLink.textContent = post.authorName;
+  nameLine.appendChild(authorLink);
+
+  if (post.authorLinkedinVerified) {
+    nameLine.appendChild(createLinkedInBadge(true));
+  }
+
+  authorMeta.appendChild(nameLine);
+
+  const subLine = document.createElement("div");
+  subLine.style.fontSize = "0.82rem";
+  subLine.style.color = "var(--color-text-secondary)";
+  const dateText = post.createdAt ? new Date(post.createdAt).toLocaleDateString() : "";
+  subLine.textContent =
+    post.authorDepartment +
+    " • Year " +
+    post.authorStudyYear +
+    (dateText ? " • " + dateText : "");
+  authorMeta.appendChild(subLine);
+
+  authorRow.appendChild(authorMeta);
+  header.appendChild(authorRow);
+
+  const rightMeta = document.createElement("div");
+  rightMeta.style.display = "flex";
+  rightMeta.style.alignItems = "center";
+  rightMeta.style.gap = "8px";
+
+  const categoryBadge = document.createElement("span");
+  const safeCat = post.category || "achievement";
+  categoryBadge.className = "badge badge-category-" + safeCat;
+  categoryBadge.textContent = safeCat.charAt(0).toUpperCase() + safeCat.slice(1);
+  rightMeta.appendChild(categoryBadge);
+
+  if (Number(post.userId) === Number(currentUserId) && typeof onDeletePost === "function") {
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "button button-ghost button-sm";
+    deleteBtn.style.color = "var(--color-danger)";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", function handleDeleteClick() {
+      onDeletePost(post.id, deleteBtn);
+    });
+    rightMeta.appendChild(deleteBtn);
+  }
+
+  header.appendChild(rightMeta);
+  card.appendChild(header);
+
+  const title = document.createElement("h3");
+  title.style.fontSize = "1.05rem";
+  title.style.marginBottom = "6px";
+  title.textContent = post.title;
+  card.appendChild(title);
+
+  const body = document.createElement("p");
+  body.style.color = "var(--color-text-secondary)";
+  body.style.marginBottom = "0";
+  body.style.whiteSpace = "pre-line";
+  body.textContent = post.content;
+  card.appendChild(body);
+
+  if (post.imageDataUrl && post.imageDataUrl.startsWith("data:image/")) {
+    const img = document.createElement("img");
+    img.src = post.imageDataUrl;
+    img.alt = post.title;
+    img.className = "post-image-preview";
+    card.appendChild(img);
+  }
+
+  const safeLink = getSafeHttpUrl(post.externalUrl);
+  if (safeLink) {
+    const linkWrap = document.createElement("div");
+    linkWrap.style.marginTop = "12px";
+    const link = document.createElement("a");
+    link.href = safeLink;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "button button-secondary button-sm";
+    link.textContent = "View Certificate / Project Link";
+    linkWrap.appendChild(link);
+    card.appendChild(linkWrap);
+  }
+
+  return card;
+}

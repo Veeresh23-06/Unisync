@@ -117,7 +117,7 @@ function renderSuggestedTeammates(teammates) {
 
     const avatar = document.createElement("div");
     avatar.className = "avatar avatar-sm";
-    avatar.textContent = getInitials(student.fullName);
+    renderAvatarContent(avatar, student.fullName, student.avatarDataUrl);
     left.appendChild(avatar);
 
     const details = document.createElement("div");
@@ -149,7 +149,110 @@ function renderSuggestedTeammates(teammates) {
   }
 }
 
-// Load dashboard summary data and populate all cards on dashboard.html.
+let activeUserId = null;
+let pendingPostImageDataUrl = "";
+
+// Load and render the campus achievements & posts feed.
+async function loadPostsFeed() {
+  const container = document.getElementById("postsFeedList");
+  if (!container) {
+    return;
+  }
+
+  const data = await requestApi("/posts");
+  const posts = data.posts || [];
+  container.replaceChildren();
+
+  if (posts.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "card empty-state";
+    empty.textContent = "No achievements or posts shared yet. Be the first to post above!";
+    container.appendChild(empty);
+    return;
+  }
+
+  for (const post of posts) {
+    container.appendChild(
+      buildPostCardElement(post, activeUserId, async function handleDelete(postId, button) {
+        button.disabled = true;
+        try {
+          await requestApi("/posts/" + encodeURIComponent(postId), { method: "DELETE" });
+          showToast("Post deleted.", "success");
+          await loadPostsFeed();
+        } catch (err) {
+          button.disabled = false;
+          showToast(err.message || "Could not delete post.", "error");
+        }
+      })
+    );
+  }
+}
+
+// Wire up the achievement post composer form and optional image resize.
+function bindPostComposer() {
+  const form = document.getElementById("createPostForm");
+  const imageInput = document.getElementById("postImageInput");
+  const alertBox = document.getElementById("postComposerAlert");
+  const submitButton = document.getElementById("publishPostButton");
+
+  if (imageInput) {
+    imageInput.addEventListener("change", async function onPostImagePick(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        pendingPostImageDataUrl = "";
+        return;
+      }
+      try {
+        pendingPostImageDataUrl = await resizeImageFileToDataUrl(file, 960, 0.82);
+        showToast("Post image attached!", "info");
+      } catch (err) {
+        pendingPostImageDataUrl = "";
+        imageInput.value = "";
+        showToast(err.message || "Could not attach image.", "error");
+      }
+    });
+  }
+
+  if (form) {
+    form.addEventListener("submit", async function onPublishPost(event) {
+      event.preventDefault();
+      alertBox.hidden = true;
+      submitButton.disabled = true;
+      submitButton.textContent = "Publishing...";
+
+      try {
+        await requestApi("/posts", {
+          method: "POST",
+          body: {
+            title: document.getElementById("postTitleInput").value.trim(),
+            category: document.getElementById("postCategorySelect").value,
+            content: document.getElementById("postContentInput").value.trim(),
+            imageDataUrl: pendingPostImageDataUrl || undefined,
+            externalUrl: document.getElementById("postExternalUrlInput").value.trim() || undefined
+          }
+        });
+
+        form.reset();
+        pendingPostImageDataUrl = "";
+        showToast("Achievement posted!", "success");
+        await loadPostsFeed();
+      } catch (err) {
+        const msg =
+          err.errors && err.errors.length > 0
+            ? err.errors.map(function getM(e) { return e.message; }).join(" ")
+            : err.message;
+        alertBox.className = "alert alert-error";
+        alertBox.textContent = msg || "Could not publish post.";
+        alertBox.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Publish Post";
+      }
+    });
+  }
+}
+
+// Load My Profile summary data, achievements feed, and suggestions on dashboard.html.
 async function initializeDashboardPage() {
   const loadingBox = document.getElementById("dashboardLoading");
   const errorBox = document.getElementById("dashboardError");
@@ -157,9 +260,21 @@ async function initializeDashboardPage() {
 
   try {
     const currentUser = await initializeAppShell("dashboard");
-    const firstName = (currentUser.fullName || "Student").trim().split(/\s+/)[0];
+    activeUserId = currentUser.id;
     document.getElementById("welcomeHeading").textContent =
-      "Welcome back, " + firstName + "!";
+      currentUser.fullName || "My Profile";
+    const subline = document.getElementById("myProfileSubline");
+    if (subline && currentUser.departmentName) {
+      subline.textContent =
+        currentUser.departmentName +
+        (currentUser.studyYear ? " • Year " + currentUser.studyYear : "") +
+        " • Keep learning, collaborating, and growing";
+    }
+    renderAvatarContent(
+      document.getElementById("myProfileBannerAvatar"),
+      currentUser.fullName,
+      currentUser.avatarDataUrl
+    );
 
     const findForm = document.getElementById("findTeammateForm");
     findForm.addEventListener("submit", function onFindTeammate(event) {
@@ -171,7 +286,12 @@ async function initializeDashboardPage() {
       window.location.href = url;
     });
 
-    const summary = await requestApi("/dashboard/summary");
+    bindPostComposer();
+
+    const [summary] = await Promise.all([
+      requestApi("/dashboard/summary"),
+      loadPostsFeed()
+    ]);
 
     document.getElementById("connectionsCount").textContent = String(
       summary.counts.connections

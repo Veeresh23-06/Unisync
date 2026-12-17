@@ -46,6 +46,18 @@
         <div id="editProfileAlert" class="alert" role="alert" hidden></div>
 
         <form id="editProfileForm" class="card" hidden novalidate>
+          <div class="avatar-upload-row">
+            <div id="editAvatarPreview" class="avatar avatar-lg">US</div>
+            <div style="flex: 1; min-width: 200px;">
+              <label for="avatarFileInput" class="form-label" style="margin-bottom: 4px;">Profile Picture</label>
+              <p class="field-hint" style="margin-top: 0; margin-bottom: 8px;">Upload a PNG, JPG, or WebP photo (auto-resized for fast loading).</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                <input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="form-input" style="max-width: 260px; padding: 6px 10px;">
+                <button id="removeAvatarButton" type="button" class="button button-ghost button-sm" hidden>Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
           <div class="two-column-grid">
             <div class="form-field">
               <label for="profileFullName" class="form-label">Full Name</label>

@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS student_profiles (
   linkedin_id VARCHAR(120) NULL,
   linkedin_verified BOOLEAN NOT NULL DEFAULT FALSE,
   other_social_url VARCHAR(255) NULL,
+  avatar_data_url MEDIUMTEXT NULL,
   is_visible BOOLEAN NOT NULL DEFAULT TRUE,
   CONSTRAINT chk_study_year CHECK (study_year BETWEEN 1 AND 4),
   CONSTRAINT fk_student_profiles_user
@@ -237,4 +238,20 @@ CREATE TABLE IF NOT EXISTS team_project_links (
   CONSTRAINT fk_team_project_links_user
     FOREIGN KEY (added_by) REFERENCES users(id) ON DELETE CASCADE,
   INDEX idx_team_project_links_team (team_id)
+);
+
+-- 17. Student achievement & project posts (LinkedIn-style feed & profile showcase).
+CREATE TABLE IF NOT EXISTS student_posts (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  user_id BIGINT NOT NULL,
+  title VARCHAR(160) NOT NULL,
+  category ENUM('achievement', 'project', 'hackathon', 'certification') NOT NULL DEFAULT 'achievement',
+  content TEXT NOT NULL,
+  image_data_url MEDIUMTEXT NULL,
+  external_url VARCHAR(255) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_student_posts_user
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_student_posts_user_created (user_id, created_at),
+  INDEX idx_student_posts_created (created_at)
 );

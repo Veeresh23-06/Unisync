@@ -83,13 +83,13 @@ function renderSidebar(activeKey) {
   navList.className = "sidebar-nav";
 
   const primaryItems = [
-    { key: "dashboard", label: "Dashboard", href: "dashboard.html" },
+    { key: "dashboard", label: "My Profile", href: "dashboard.html" },
     { key: "discover", label: "Discover", href: "discover-students.html" },
     { key: "opportunities", label: "Opportunities", href: "opportunities.html" },
     { key: "teams", label: "Teams", href: "my-teams.html" },
     { key: "messages", label: "Messages", disabled: true },
     { key: "notifications", label: "Notifications", href: "notifications.html" },
-    { key: "profile", label: "Profile", href: "edit-my-profile.html" },
+    { key: "profile", label: "Edit Profile", href: "edit-my-profile.html" },
     { key: "settings", label: "Settings", href: "settings.html" }
   ];
 
@@ -124,15 +124,26 @@ function renderTopbar(currentUser) {
 
   const menuButton = document.createElement("button");
   menuButton.type = "button";
-  menuButton.className = "icon-button mobile-menu-button";
-  menuButton.setAttribute("aria-label", "Open navigation menu");
+  menuButton.className = "icon-button sidebar-toggle-button";
+  menuButton.setAttribute("aria-label", "Toggle navigation sidebar");
+  menuButton.title = "Toggle sidebar";
   menuButton.textContent = "\u2630";
-  menuButton.addEventListener("click", function toggleMobileSidebar() {
+  menuButton.addEventListener("click", function toggleSidebar() {
+    const appShell = document.querySelector(".app-shell");
     const sidebar = document.getElementById("appSidebar");
     const backdrop = document.getElementById("sidebarBackdrop");
-    if (sidebar && backdrop) {
-      sidebar.classList.toggle("is-open");
-      backdrop.classList.toggle("is-open");
+    if (window.innerWidth <= 900) {
+      if (sidebar && backdrop) {
+        sidebar.classList.toggle("is-open");
+        backdrop.classList.toggle("is-open");
+      }
+    } else if (appShell) {
+      const collapsed = appShell.classList.toggle("is-sidebar-collapsed");
+      try {
+        localStorage.setItem("unisyncSidebarCollapsed", collapsed ? "1" : "0");
+      } catch (e) {
+        // Ignore storage errors in private browsing.
+      }
     }
   });
   topbar.appendChild(menuButton);
@@ -176,10 +187,10 @@ function renderTopbar(currentUser) {
   actions.appendChild(bellLink);
 
   const avatarLink = document.createElement("a");
-  avatarLink.href = "edit-my-profile.html";
+  avatarLink.href = "dashboard.html";
   avatarLink.className = "avatar avatar-sm";
-  avatarLink.setAttribute("aria-label", "Edit my profile");
-  avatarLink.textContent = getInitials(currentUser.fullName);
+  avatarLink.setAttribute("aria-label", "Go to My Profile");
+  renderAvatarContent(avatarLink, currentUser.fullName, currentUser.avatarDataUrl);
   actions.appendChild(avatarLink);
 
   topbar.appendChild(actions);
@@ -259,6 +270,17 @@ async function initializeAppShell(activeKey) {
       }
       backdrop.classList.remove("is-open");
     });
+  }
+
+  const appShell = document.querySelector(".app-shell");
+  if (appShell && window.innerWidth > 900) {
+    try {
+      if (localStorage.getItem("unisyncSidebarCollapsed") === "1") {
+        appShell.classList.add("is-sidebar-collapsed");
+      }
+    } catch (e) {
+      // Ignore storage errors.
+    }
   }
 
   renderSidebar(activeKey);

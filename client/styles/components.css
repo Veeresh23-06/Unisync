@@ -333,10 +333,8 @@
   width: 64px;
   height: 64px;
   border-radius: var(--radius-pill);
-  background: conic-gradient(
-    var(--color-primary) calc(var(--completion-percent, 0) * 1%),
-    var(--color-lavender-bg) 0
-  );
+  background: conic-gradient(var(--color-primary) calc(var(--completion-percent, 0) * 1%),
+      var(--color-lavender-bg) 0);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -641,4 +639,103 @@
   font-size: 0.74rem;
   font-weight: 700;
   line-height: 1.4;
+}
+
+/* ---------------- Avatar Images, Multi-Color Accents & Achievement Posts ---------------- */
+.avatar {
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Vibrant color accents for stat cards and sections */
+.stats-grid .stat-card:nth-child(1) {
+  border-top: 3px solid #0A66C2;
+}
+
+.stats-grid .stat-card:nth-child(1) .stat-value {
+  color: #0A66C2;
+}
+
+.stats-grid .stat-card:nth-child(2) {
+  border-top: 3px solid #057642;
+}
+
+.stats-grid .stat-card:nth-child(2) .stat-value {
+  color: #057642;
+}
+
+.stats-grid .stat-card:nth-child(3) {
+  border-top: 3px solid #D97706;
+}
+
+.stats-grid .stat-card:nth-child(3) .stat-value {
+  color: #B45309;
+}
+
+.stats-grid .stat-card:nth-child(4) {
+  border-top: 3px solid #6D28D9;
+}
+
+.stats-grid .stat-card:nth-child(4) .stat-value {
+  color: #6D28D9;
+}
+
+.badge-category-achievement {
+  background-color: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.badge-category-project {
+  background-color: #E8F3FF;
+  color: #0A66C2;
+  border: 1px solid #B6D7FF;
+}
+
+.badge-category-hackathon {
+  background-color: #EDE9FE;
+  color: #6D28D9;
+  border: 1px solid #DDD6FE;
+}
+
+.badge-category-certification {
+  background-color: #DCFCE7;
+  color: #057642;
+  border: 1px solid #86EFAC;
+}
+
+.post-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.post-image-preview {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  margin-top: var(--space-3);
+}
+
+.avatar-upload-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-lavender-bg);
+  border: 1px dashed #93C5FD;
+  margin-bottom: var(--space-5);
 }

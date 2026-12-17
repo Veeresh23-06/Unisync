@@ -2,6 +2,7 @@
 
 let selectedSkills = [];
 let selectedInterests = [];
+let pendingAvatarDataUrl = undefined;
 
 // Update the live bio character counter as the student types.
 function updateBioCounter() {
@@ -170,6 +171,7 @@ async function handleProfileSubmit(event) {
         portfolioUrl: document.getElementById("profilePortfolioUrl").value.trim(),
         linkedinUrl: document.getElementById("profileLinkedinUrl").value.trim(),
         otherSocialUrl: document.getElementById("profileOtherSocialUrl").value.trim(),
+        avatarDataUrl: pendingAvatarDataUrl,
         isVisible: document.getElementById("profileVisibilityToggle").checked,
         skills: selectedSkills,
         interests: selectedInterests
@@ -245,6 +247,34 @@ async function initializeEditProfilePage() {
     document.getElementById("profileOtherSocialUrl").value = profile.otherSocialUrl || "";
     document.getElementById("profileLinkedinVerifiedBadge").hidden = !profile.linkedinVerified;
     document.getElementById("profileVisibilityToggle").checked = Boolean(profile.isVisible);
+
+    const avatarPreview = document.getElementById("editAvatarPreview");
+    const removeAvatarBtn = document.getElementById("removeAvatarButton");
+    pendingAvatarDataUrl = profile.avatarDataUrl || "";
+    renderAvatarContent(avatarPreview, profile.fullName, pendingAvatarDataUrl);
+    removeAvatarBtn.hidden = !pendingAvatarDataUrl;
+
+    document.getElementById("avatarFileInput").addEventListener("change", async function onAvatarPick(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        return;
+      }
+      try {
+        pendingAvatarDataUrl = await resizeImageFileToDataUrl(file, 256, 0.85);
+        renderAvatarContent(avatarPreview, profile.fullName, pendingAvatarDataUrl);
+        removeAvatarBtn.hidden = false;
+        showToast("Photo ready! Click Save Profile to apply.", "info");
+      } catch (err) {
+        showToast(err.message || "Could not process image.", "error");
+      }
+    });
+
+    removeAvatarBtn.addEventListener("click", function onRemoveAvatar() {
+      pendingAvatarDataUrl = "";
+      document.getElementById("avatarFileInput").value = "";
+      renderAvatarContent(avatarPreview, profile.fullName, "");
+      removeAvatarBtn.hidden = true;
+    });
 
     selectedSkills = (profile.skills || []).map(function mapSkill(item) {
       return { name: item.name, level: item.level || "intermediate" };

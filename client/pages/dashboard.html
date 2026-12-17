@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard — UniSync</title>
+  <title>My Profile — UniSync</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,20 +22,25 @@
       <main class="app-content">
         <div id="dashboardLoading" class="loading-state">
           <div class="spinner" aria-hidden="true"></div>
-          <p>Loading your UniSync dashboard...</p>
+          <p>Loading your profile &amp; campus feed...</p>
         </div>
 
         <div id="dashboardError" class="alert alert-error" role="alert" hidden></div>
 
         <div id="dashboardContent" hidden>
           <section class="welcome-banner">
-            <div>
-              <h1 id="welcomeHeading" style="font-size: 1.7rem; margin-bottom: 4px;">Welcome back!</h1>
-              <p style="margin-bottom: 0; color: #E2E6FF;">
-                Keep learning, keep collaborating, keep growing
-              </p>
+            <div style="display: flex; align-items: center; gap: 16px;">
+              <div id="myProfileBannerAvatar" class="avatar avatar-lg" style="border: 3px solid rgba(255,255,255,0.6);">US</div>
+              <div>
+                <h1 id="welcomeHeading" style="font-size: 1.65rem; margin-bottom: 4px;">My Profile</h1>
+                <p id="myProfileSubline" style="margin-bottom: 0; color: #E8F3FF;">
+                  Keep learning, keep collaborating, keep growing
+                </p>
+              </div>
             </div>
-            <a href="edit-my-profile.html" class="button button-secondary button-sm">Edit Profile</a>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="edit-my-profile.html" class="button button-secondary button-sm">Edit Profile &amp; Photo</a>
+            </div>
           </section>
 
           <section class="stats-grid" aria-label="Activity summary">
@@ -72,6 +77,54 @@
                 <span id="completionPercentLabel" class="completion-ring-label">0%</span>
               </div>
             </div>
+          </section>
+
+          <section class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="margin-bottom: 12px;">
+              <h2 class="card-title">Share an Achievement, Project, or Hackathon Update</h2>
+            </div>
+            <div id="postComposerAlert" class="alert" role="alert" hidden></div>
+            <form id="createPostForm">
+              <div class="two-column-grid" style="gap: 12px;">
+                <div class="form-field">
+                  <label for="postTitleInput" class="form-label">Title</label>
+                  <input id="postTitleInput" type="text" class="form-input" required minlength="3" maxlength="160" placeholder="e.g. Won 2nd Place at VTU Smart Campus Hackathon">
+                </div>
+                <div class="form-field">
+                  <label for="postCategorySelect" class="form-label">Category</label>
+                  <select id="postCategorySelect" class="form-select">
+                    <option value="achievement">Achievement</option>
+                    <option value="project">Project</option>
+                    <option value="hackathon">Hackathon</option>
+                    <option value="certification">Certification</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="postContentInput" class="form-label">What did you build or achieve?</label>
+                <textarea id="postContentInput" class="form-textarea" required minlength="5" maxlength="2000" placeholder="Share your experience, tech stack, teammates, or certificate details..."></textarea>
+              </div>
+              <div class="two-column-grid" style="gap: 12px;">
+                <div class="form-field">
+                  <label for="postImageInput" class="form-label">Upload Photo / Certificate (optional)</label>
+                  <input id="postImageInput" type="file" accept="image/png,image/jpeg,image/webp" class="form-input" style="padding: 6px 10px;">
+                </div>
+                <div class="form-field">
+                  <label for="postExternalUrlInput" class="form-label">Project / Certificate Link (optional)</label>
+                  <input id="postExternalUrlInput" type="url" class="form-input" maxlength="255" placeholder="https://github.com/... or certificate URL">
+                </div>
+              </div>
+              <div style="display: flex; justify-content: flex-end;">
+                <button id="publishPostButton" type="submit" class="button button-primary">Publish Post</button>
+              </div>
+            </form>
+          </section>
+
+          <section style="margin-bottom: 24px;">
+            <div class="card-header" style="margin-bottom: 12px;">
+              <h2 class="card-title">Campus Achievements &amp; Posts</h2>
+            </div>
+            <div id="postsFeedList" style="display: flex; flex-direction: column; gap: 16px;"></div>
           </section>
 
           <section class="card" style="margin-bottom: 24px;">

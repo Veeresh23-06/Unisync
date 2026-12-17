@@ -1,6 +1,29 @@
 const { body, param, query } = require("express-validator");
 
 const ALLOWED_SKILL_LEVELS = ["beginner", "intermediate", "advanced"];
+const AVATAR_DATA_REGEX = /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/i;
+const MAX_AVATAR_DATA_URL_LENGTH = 800000;
+
+// Validate optional profile photo data URL (PNG, JPEG, or WebP).
+function validateOptionalAvatarDataUrl(value) {
+  if (value === undefined || value === null || value === "") {
+    return true;
+  }
+
+  if (typeof value !== "string") {
+    throw new Error("Profile picture must be a valid image upload.");
+  }
+
+  if (value.length > MAX_AVATAR_DATA_URL_LENGTH) {
+    throw new Error("Profile picture is too large (please choose an image under 500 KB).");
+  }
+
+  if (!AVATAR_DATA_REGEX.test(value.trim())) {
+    throw new Error("Profile picture must be a PNG, JPEG, or WebP image.");
+  }
+
+  return true;
+}
 
 // Validate optional URL fields so only clean http or https links are accepted.
 function validateOptionalHttpUrl(value) {
@@ -228,6 +251,8 @@ const updateProfileValidationRules = [
   body("linkedinUrl").custom(validateOptionalHttpUrl),
 
   body("otherSocialUrl").custom(validateOptionalHttpUrl),
+
+  body("avatarDataUrl").optional({ nullable: true }).custom(validateOptionalAvatarDataUrl),
 
   body("isVisible")
     .optional()

@@ -22,6 +22,7 @@ const invitationRouter = require("./routes/invitationRoutes");
 const notificationRouter = require("./routes/notificationRoutes");
 const reportRouter = require("./routes/reportRoutes");
 const dashboardRouter = require("./routes/dashboardRoutes");
+const postRouter = require("./routes/postRoutes");
 
 // Build strict CORS options so only the configured frontend origin can send requests with credentials.
 function createCorsOptions(settings) {
@@ -63,7 +64,7 @@ function createApplication() {
     })
   );
   app.use(cors(createCorsOptions(settings)));
-  app.use(express.json({ limit: "100kb" }));
+  app.use(express.json({ limit: "2mb" }));
   app.use("/api", csrfProtection);
   app.use("/api", generalApiRateLimiter);
 
@@ -87,6 +88,7 @@ function createApplication() {
   app.use("/api/notifications", notificationRouter);
   app.use("/api/reports", reportRouter);
   app.use("/api/dashboard", dashboardRouter);
+  app.use("/api/posts", postRouter);
   app.use("/api", referenceRouter);
 
   app.use(notFoundHandler);
