@@ -86,6 +86,7 @@ function initializeLoginPage() {
     document.getElementById("linkedinLoginButton"),
     showLoginBanner
   );
+  bindAuthRollingTransition("toLogin", "auth-roll-in-up", "switchToRegisterLink", "toRegister");
 
   const form = document.getElementById("loginForm");
   form.addEventListener("submit", handleLoginSubmit);

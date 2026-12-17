@@ -324,3 +324,37 @@ function buildPostCardElement(post, currentUserId, onDeletePost) {
 
   return card;
 }
+
+// Play rolling entry animation when switching between Sign In and Sign Up, and bind exit animation on switch links.
+function bindAuthRollingTransition(expectedIncomingFlag, incomingClass, switchLinkId, outgoingFlag) {
+  const card = document.querySelector(".auth-card");
+  if (card) {
+    try {
+      const pending = sessionStorage.getItem("unisyncAuthTransition");
+      if (pending === expectedIncomingFlag) {
+        sessionStorage.removeItem("unisyncAuthTransition");
+        card.classList.add(incomingClass);
+      }
+    } catch (e) {
+      // Ignore storage errors.
+    }
+  }
+
+  const switchLink = document.getElementById(switchLinkId);
+  if (switchLink && card) {
+    switchLink.addEventListener("click", function onSwitchAuthClick(event) {
+      event.preventDefault();
+      const targetHref = switchLink.getAttribute("href");
+      try {
+        sessionStorage.setItem("unisyncAuthTransition", outgoingFlag);
+      } catch (e) {
+        // Ignore storage errors.
+      }
+      card.classList.remove("auth-roll-in", "auth-roll-in-up");
+      card.classList.add("auth-roll-out-up");
+      window.setTimeout(function navigateAfterRoll() {
+        window.location.href = targetHref;
+      }, 260);
+    });
+  }
+}

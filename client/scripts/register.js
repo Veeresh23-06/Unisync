@@ -120,6 +120,54 @@ async function handleRegisterSubmit(event) {
   }
 }
 
+// Update the mini horizontal signup progress bar (starts at 20% and reaches 100% as fields are filled).
+function updateSignupProgressBar() {
+  const fullNameFilled = document.getElementById("fullName").value.trim().length >= 2;
+  const emailFilled = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+    document.getElementById("email").value.trim()
+  );
+  const departmentFilled = Boolean(document.getElementById("department").value);
+  const studyYearFilled = Boolean(document.getElementById("studyYear").value);
+  const passwordVal = document.getElementById("password").value;
+  const passwordFilled =
+    passwordVal.length >= 8 && /[A-Za-z]/.test(passwordVal) && /[0-9]/.test(passwordVal);
+  const confirmVal = document.getElementById("confirmPassword").value;
+  const confirmFilled = Boolean(confirmVal) && confirmVal === passwordVal;
+
+  const completedSteps = [
+    fullNameFilled,
+    emailFilled,
+    departmentFilled,
+    studyYearFilled,
+    passwordFilled,
+    confirmFilled
+  ].filter(Boolean).length;
+
+  const percent = 20 + Math.round((completedSteps / 6) * 80);
+
+  const fill = document.getElementById("signupProgressFill");
+  const percentEl = document.getElementById("signupProgressPercent");
+  const textEl = document.getElementById("signupProgressText");
+  const track = document.getElementById("signupProgressBarTrack");
+
+  if (fill) {
+    fill.style.width = percent + "%";
+    fill.classList.toggle("is-complete", percent === 100);
+  }
+  if (percentEl) {
+    percentEl.textContent = percent + "%";
+  }
+  if (track) {
+    track.setAttribute("aria-valuenow", String(percent));
+  }
+  if (textEl) {
+    textEl.textContent =
+      percent === 100
+        ? "100% completed — ready to create your account!"
+        : percent + "% of account sign-up completed — continue to reach 100%";
+  }
+}
+
 // Initialize password toggle and form submit listener when register.html loads.
 function initializeRegisterPage() {
   bindPasswordToggle(
@@ -137,6 +185,24 @@ function initializeRegisterPage() {
       showRegisterError(message);
     }
   );
+  bindAuthRollingTransition("toRegister", "auth-roll-in", "switchToLoginLink", "toLogin");
+
+  const watchedIds = [
+    "fullName",
+    "email",
+    "department",
+    "studyYear",
+    "password",
+    "confirmPassword"
+  ];
+  for (const id of watchedIds) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", updateSignupProgressBar);
+      el.addEventListener("change", updateSignupProgressBar);
+    }
+  }
+  updateSignupProgressBar();
 
   const form = document.getElementById("registerForm");
   form.addEventListener("submit", handleRegisterSubmit);

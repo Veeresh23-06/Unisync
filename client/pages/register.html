@@ -33,6 +33,16 @@
 
     <div class="auth-divider"><span>or register with email</span></div>
 
+    <div class="signup-progress-wrap" aria-live="polite">
+      <div class="signup-progress-header">
+        <span id="signupProgressText">20% of account sign-up completed — continue to reach 100%</span>
+        <span id="signupProgressPercent" class="signup-progress-percent">20%</span>
+      </div>
+      <div class="signup-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="signupProgressBarTrack">
+        <div id="signupProgressFill" class="signup-progress-fill" style="width: 20%;"></div>
+      </div>
+    </div>
+
     <form id="registerForm" novalidate>
       <div class="form-field">
         <label for="fullName" class="form-label">Full Name</label>
@@ -100,7 +110,7 @@
     </form>
 
     <p style="text-align: center; margin-top: 20px; margin-bottom: 0; font-size: 0.9rem; color: var(--color-text-secondary);">
-      Already have an account? <a href="login.html">Sign in</a>
+      Already have an account? <a id="switchToLoginLink" href="login.html">Sign in</a>
     </p>
   </main>
 

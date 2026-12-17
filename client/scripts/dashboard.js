@@ -301,12 +301,6 @@ async function initializeDashboardPage() {
       summary.counts.opportunities
     );
 
-    const percent = Number(summary.counts.profileCompletion) || 0;
-    document
-      .getElementById("completionRing")
-      .style.setProperty("--completion-percent", String(percent));
-    document.getElementById("completionPercentLabel").textContent = percent + "%";
-
     renderUpcomingOpportunities(summary.upcomingOpportunities);
     renderSuggestedTeammates(summary.suggestedTeammates);
 
