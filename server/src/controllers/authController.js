@@ -164,8 +164,17 @@ async function loginUser(request, response, next) {
       [email]
     );
 
-    if (rows.length === 0 || !rows[0].is_active) {
-      return next(new ApplicationError(401, "Invalid email or password"));
+    if (rows.length === 0) {
+      return next(
+        new ApplicationError(
+          404,
+          "No account found on this email. Please create an account."
+        )
+      );
+    }
+
+    if (!rows[0].is_active) {
+      return next(new ApplicationError(403, "This account is inactive."));
     }
 
     const userRow = rows[0];

@@ -67,6 +67,18 @@ async function handleLoginSubmit(event) {
 
     window.location.href = "dashboard.html";
   } catch (error) {
+    if (error.status === 404) {
+      showLoginBanner(
+        "No account found on this email. Redirecting to Create Account...",
+        "error"
+      );
+      window.setTimeout(function redirectToRegister() {
+        window.location.href =
+          "register.html?email=" + encodeURIComponent(email);
+      }, 1500);
+      return;
+    }
+
     showLoginBanner(error.message || "Invalid email or password", "error");
   } finally {
     submitButton.disabled = false;

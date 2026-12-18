@@ -187,6 +187,13 @@ function initializeRegisterPage() {
   );
   bindAuthRollingTransition("toRegister", "auth-roll-in", "switchToLoginLink", "toLogin");
 
+  const params = new URLSearchParams(window.location.search);
+  const prefilledEmail = params.get("email");
+  const emailInput = document.getElementById("email");
+  if (prefilledEmail && emailInput) {
+    emailInput.value = prefilledEmail;
+  }
+
   const watchedIds = [
     "fullName",
     "email",
