@@ -33,6 +33,7 @@ function loadEnvironmentVariables() {
 // Create and return a single MySQL connection using values from environment variables.
 async function openDatabaseConnection() {
   const host = process.env.DB_HOST || "localhost";
+  const port = Number(process.env.DB_PORT) || 3306;
   const user = process.env.DB_USER;
   const password = process.env.DB_PASSWORD;
   const database = process.env.DB_NAME || "unisync";
@@ -45,6 +46,7 @@ async function openDatabaseConnection() {
 
   return mysql.createConnection({
     host: host,
+    port: port,
     user: user,
     password: password,
     database: database,

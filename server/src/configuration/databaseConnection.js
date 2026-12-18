@@ -16,6 +16,7 @@ function getDatabasePool() {
 
   const poolConfig = {
     host: settings.databaseHost,
+    port: settings.databasePort,
     user: settings.databaseUser,
     password: settings.databasePassword,
     database: settings.databaseName,

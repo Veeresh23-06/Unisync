@@ -21,6 +21,7 @@ function getEnvironmentSettings() {
     isProduction: nodeEnvironment === "production",
     clientOrigin: process.env.CLIENT_ORIGIN || "http://localhost:5500",
     databaseHost: process.env.DB_HOST || "localhost",
+    databasePort: Number(process.env.DB_PORT) || 3306,
     databaseUser: process.env.DB_USER || "",
     databasePassword: process.env.DB_PASSWORD || "",
     databaseName: process.env.DB_NAME || "unisync",
