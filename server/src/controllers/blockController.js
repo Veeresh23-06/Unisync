@@ -28,10 +28,9 @@ async function blockUser(request, response, next) {
 
       await connection.execute(
         `DELETE FROM connection_requests
-         WHERE pair_user_one = LEAST(?, ?)
-           AND pair_user_two = GREATEST(?, ?)
+         WHERE ((sender_id = ? AND receiver_id = ?) OR (sender_id = ? AND receiver_id = ?))
            AND status = 'pending'`,
-        [blockerId, blockedUserId, blockerId, blockedUserId]
+        [blockerId, blockedUserId, blockedUserId, blockerId]
       );
     });
 

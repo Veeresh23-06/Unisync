@@ -105,10 +105,8 @@ CREATE TABLE IF NOT EXISTS connection_requests (
   message VARCHAR(300) NULL,
   status ENUM('pending', 'accepted', 'declined') NOT NULL DEFAULT 'pending',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  pair_user_one BIGINT GENERATED ALWAYS AS (LEAST(sender_id, receiver_id)) STORED,
-  pair_user_two BIGINT GENERATED ALWAYS AS (GREATEST(sender_id, receiver_id)) STORED,
   CONSTRAINT chk_no_self_connection_request CHECK (sender_id <> receiver_id),
-  CONSTRAINT uq_connection_pair UNIQUE (pair_user_one, pair_user_two),
+  CONSTRAINT uq_connection_pair UNIQUE (sender_id, receiver_id),
   CONSTRAINT fk_connection_requests_sender
     FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT fk_connection_requests_receiver

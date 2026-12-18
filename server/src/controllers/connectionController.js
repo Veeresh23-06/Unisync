@@ -46,9 +46,9 @@ async function sendConnectionRequest(request, response, next) {
 
     const existingRows = await runQuery(
       `SELECT id, status FROM connection_requests
-       WHERE pair_user_one = LEAST(?, ?) AND pair_user_two = GREATEST(?, ?)
+       WHERE (sender_id = ? AND receiver_id = ?) OR (sender_id = ? AND receiver_id = ?)
        LIMIT 1`,
-      [senderId, receiverId, senderId, receiverId]
+      [senderId, receiverId, receiverId, senderId]
     );
 
     if (existingRows.length > 0) {
