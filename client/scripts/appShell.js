@@ -1,115 +1,15 @@
-// Reusable private app shell (navy sidebar, top bar, mobile navigation, and unread badge).
+// Reusable private app shell (LinkedIn-style topbar, Me menu, mobile bottom nav, and unread badge).
 
-// Build one sidebar navigation link or disabled item safely using DOM methods.
-function createSidebarItem(itemConfig, activeKey) {
-  const listItem = document.createElement("li");
-
-  if (itemConfig.disabled) {
-    const disabledSpan = document.createElement("span");
-    disabledSpan.className = "sidebar-link is-disabled";
-    disabledSpan.setAttribute("aria-disabled", "true");
-
-    const labelSpan = document.createElement("span");
-    labelSpan.textContent = itemConfig.label;
-
-    const tagSpan = document.createElement("span");
-    tagSpan.className = "badge-coming-soon";
-    tagSpan.textContent = "Coming soon";
-
-    disabledSpan.appendChild(labelSpan);
-    disabledSpan.appendChild(tagSpan);
-    listItem.appendChild(disabledSpan);
-    return listItem;
-  }
-
-  const link = document.createElement("a");
-  link.href = itemConfig.href;
-  link.className = "sidebar-link";
-  if (itemConfig.key === activeKey) {
-    link.classList.add("is-active");
-    link.setAttribute("aria-current", "page");
-  }
-
-  const labelSpan = document.createElement("span");
-  labelSpan.textContent = itemConfig.label;
-  link.appendChild(labelSpan);
-
-  if (itemConfig.key === "notifications") {
-    const badge = document.createElement("span");
-    badge.id = "sidebarUnreadBadge";
-    badge.className = "badge-count";
-    badge.hidden = true;
-    badge.textContent = "0";
-    link.appendChild(badge);
-  }
-
-  listItem.appendChild(link);
-  return listItem;
-}
-
-// Render the left navy sidebar with all navigation items in the required order.
-function renderSidebar(activeKey) {
+// Hide and clear any legacy sidebar elements so only the topbar and mobile bottom nav are used.
+function removeLegacySidebar() {
   const sidebar = document.getElementById("appSidebar");
-  if (!sidebar) {
-    return;
+  if (sidebar) {
+    sidebar.remove();
   }
-
-  sidebar.className = "app-sidebar";
-  sidebar.setAttribute("aria-label", "Application sidebar");
-  sidebar.replaceChildren();
-
-  const brandLink = document.createElement("a");
-  brandLink.href = "dashboard.html";
-  brandLink.className = "sidebar-brand";
-
-  const brandIcon = document.createElement("span");
-  brandIcon.className = "brand-icon";
-  brandIcon.setAttribute("aria-hidden", "true");
-  brandIcon.textContent = "U";
-
-  const brandTextWrap = document.createElement("span");
-  brandTextWrap.textContent = "UniSync";
-
-  const tagline = document.createElement("span");
-  tagline.className = "sidebar-tagline";
-  tagline.textContent = "Connect Minds. Create Futures.";
-  brandTextWrap.appendChild(tagline);
-
-  brandLink.appendChild(brandIcon);
-  brandLink.appendChild(brandTextWrap);
-  sidebar.appendChild(brandLink);
-
-  const navList = document.createElement("ul");
-  navList.className = "sidebar-nav";
-
-  const primaryItems = [
-    { key: "dashboard", label: "My Profile", href: "dashboard.html" },
-    { key: "discover", label: "Discover", href: "discover-students.html" },
-    { key: "opportunities", label: "Opportunities", href: "opportunities.html" },
-    { key: "teams", label: "Teams", href: "my-teams.html" },
-    { key: "messages", label: "Messages", disabled: true },
-    { key: "notifications", label: "Notifications", href: "notifications.html" },
-    { key: "profile", label: "Edit Profile", href: "edit-my-profile.html" },
-    { key: "settings", label: "Settings", href: "settings.html" }
-  ];
-
-  for (const item of primaryItems) {
-    navList.appendChild(createSidebarItem(item, activeKey));
+  const backdrop = document.getElementById("sidebarBackdrop");
+  if (backdrop) {
+    backdrop.remove();
   }
-
-  sidebar.appendChild(navList);
-
-  const footer = document.createElement("div");
-  footer.className = "sidebar-footer";
-
-  const logoutButton = document.createElement("button");
-  logoutButton.type = "button";
-  logoutButton.className = "sidebar-link";
-  logoutButton.textContent = "Logout";
-  logoutButton.addEventListener("click", logoutCurrentUser);
-
-  footer.appendChild(logoutButton);
-  sidebar.appendChild(footer);
 }
 
 // Build a crisp 20x20 inline SVG icon safely via createElementNS.
@@ -147,24 +47,9 @@ function renderTopbar(currentUser, activeKey) {
   const inner = document.createElement("div");
   inner.className = "topbar-inner";
 
-  // Left: Mobile menu button + Brand icon + Pill Search
+  // Left: Brand icon + Pill Search
   const left = document.createElement("div");
   left.className = "topbar-left";
-
-  const menuButton = document.createElement("button");
-  menuButton.type = "button";
-  menuButton.className = "icon-button sidebar-toggle-button";
-  menuButton.setAttribute("aria-label", "Open navigation menu");
-  menuButton.textContent = "\u2630";
-  menuButton.addEventListener("click", function toggleMobileSidebar() {
-    const sidebar = document.getElementById("appSidebar");
-    const backdrop = document.getElementById("sidebarBackdrop");
-    if (sidebar && backdrop) {
-      sidebar.classList.toggle("is-open");
-      backdrop.classList.toggle("is-open");
-    }
-  });
-  left.appendChild(menuButton);
 
   const brandLink = document.createElement("a");
   brandLink.href = "dashboard.html";
@@ -419,33 +304,11 @@ async function refreshUnreadNotificationBadge() {
   }
 }
 
-// Protect a private page, render the app shell, and return the authenticated user.
+// Protect a private page, render the topbar app shell, and return the authenticated user.
 async function initializeAppShell(activeKey) {
   const currentUser = await requireAuthenticatedUser();
 
-  const backdrop = document.getElementById("sidebarBackdrop");
-  if (backdrop) {
-    backdrop.addEventListener("click", function closeMobileSidebar() {
-      const sidebar = document.getElementById("appSidebar");
-      if (sidebar) {
-        sidebar.classList.remove("is-open");
-      }
-      backdrop.classList.remove("is-open");
-    });
-  }
-
-  const appShell = document.querySelector(".app-shell");
-  if (appShell && window.innerWidth > 900) {
-    try {
-      if (localStorage.getItem("unisyncSidebarCollapsed") === "1") {
-        appShell.classList.add("is-sidebar-collapsed");
-      }
-    } catch (e) {
-      // Ignore storage errors.
-    }
-  }
-
-  renderSidebar(activeKey);
+  removeLegacySidebar();
   renderTopbar(currentUser, activeKey);
   renderMobileBottomNav(activeKey);
   refreshUnreadNotificationBadge();
