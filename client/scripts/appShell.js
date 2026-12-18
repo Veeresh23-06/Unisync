@@ -112,8 +112,30 @@ function renderSidebar(activeKey) {
   sidebar.appendChild(footer);
 }
 
-// Render the sticky top bar with mobile menu button, search box, notification bell, and avatar.
-function renderTopbar(currentUser) {
+// Build a crisp 20x20 inline SVG icon safely via createElementNS.
+function createNavSvgIcon(paths) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("width", "20");
+  svg.setAttribute("height", "20");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+
+  for (const d of paths) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    svg.appendChild(path);
+  }
+
+  return svg;
+}
+
+// Render the sticky LinkedIn-style top navigation bar with brand, search, center icon tabs, and Me menu.
+function renderTopbar(currentUser, activeKey) {
   const topbar = document.getElementById("appTopbar");
   if (!topbar) {
     return;
@@ -122,31 +144,37 @@ function renderTopbar(currentUser) {
   topbar.className = "app-topbar";
   topbar.replaceChildren();
 
+  const inner = document.createElement("div");
+  inner.className = "topbar-inner";
+
+  // Left: Mobile menu button + Brand icon + Pill Search
+  const left = document.createElement("div");
+  left.className = "topbar-left";
+
   const menuButton = document.createElement("button");
   menuButton.type = "button";
   menuButton.className = "icon-button sidebar-toggle-button";
-  menuButton.setAttribute("aria-label", "Toggle navigation sidebar");
-  menuButton.title = "Toggle sidebar";
+  menuButton.setAttribute("aria-label", "Open navigation menu");
   menuButton.textContent = "\u2630";
-  menuButton.addEventListener("click", function toggleSidebar() {
-    const appShell = document.querySelector(".app-shell");
+  menuButton.addEventListener("click", function toggleMobileSidebar() {
     const sidebar = document.getElementById("appSidebar");
     const backdrop = document.getElementById("sidebarBackdrop");
-    if (window.innerWidth <= 900) {
-      if (sidebar && backdrop) {
-        sidebar.classList.toggle("is-open");
-        backdrop.classList.toggle("is-open");
-      }
-    } else if (appShell) {
-      const collapsed = appShell.classList.toggle("is-sidebar-collapsed");
-      try {
-        localStorage.setItem("unisyncSidebarCollapsed", collapsed ? "1" : "0");
-      } catch (e) {
-        // Ignore storage errors in private browsing.
-      }
+    if (sidebar && backdrop) {
+      sidebar.classList.toggle("is-open");
+      backdrop.classList.toggle("is-open");
     }
   });
-  topbar.appendChild(menuButton);
+  left.appendChild(menuButton);
+
+  const brandLink = document.createElement("a");
+  brandLink.href = "dashboard.html";
+  brandLink.className = "brand-mark";
+  brandLink.setAttribute("aria-label", "UniSync Home");
+  const brandIcon = document.createElement("span");
+  brandIcon.className = "brand-icon";
+  brandIcon.textContent = "U";
+  brandLink.appendChild(brandIcon);
+  left.appendChild(brandLink);
 
   const searchForm = document.createElement("form");
   searchForm.className = "topbar-search-form";
@@ -155,7 +183,7 @@ function renderTopbar(currentUser) {
   const searchInput = document.createElement("input");
   searchInput.type = "search";
   searchInput.className = "form-input";
-  searchInput.placeholder = "Search students, skills, or interests...";
+  searchInput.placeholder = "Search students, skills, hackathons...";
   searchInput.setAttribute("aria-label", "Search students");
   searchForm.appendChild(searchInput);
 
@@ -167,52 +195,166 @@ function renderTopbar(currentUser) {
       : "discover-students.html";
     window.location.href = targetUrl;
   });
-  topbar.appendChild(searchForm);
+  left.appendChild(searchForm);
+  inner.appendChild(left);
 
+  // Center: LinkedIn-style icon + label navigation tabs
+  const nav = document.createElement("nav");
+  nav.className = "topbar-nav";
+  nav.setAttribute("aria-label", "Primary navigation");
+
+  const navItems = [
+    {
+      key: "dashboard",
+      label: "Home",
+      href: "dashboard.html",
+      paths: ["M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "M9 22V12h6v10"]
+    },
+    {
+      key: "discover",
+      label: "Network",
+      href: "discover-students.html",
+      paths: ["M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2", "M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M23 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"]
+    },
+    {
+      key: "opportunities",
+      label: "Opportunities",
+      href: "opportunities.html",
+      paths: ["M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z", "M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"]
+    },
+    {
+      key: "teams",
+      label: "Teams",
+      href: "my-teams.html",
+      paths: ["M12 2L2 7l10 5 10-5-10-5z", "M2 17l10 5 10-5", "M2 12l10 5 10-5"]
+    },
+    {
+      key: "notifications",
+      label: "Notifications",
+      href: "notifications.html",
+      paths: ["M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9", "M13.73 21a2 2 0 0 1-3.46 0"],
+      hasBadge: true
+    }
+  ];
+
+  for (const item of navItems) {
+    const link = document.createElement("a");
+    link.href = item.href;
+    link.className = "topbar-nav-item";
+    if (item.key === activeKey) {
+      link.classList.add("is-active");
+      link.setAttribute("aria-current", "page");
+    }
+
+    link.appendChild(createNavSvgIcon(item.paths));
+
+    const label = document.createElement("span");
+    label.textContent = item.label;
+    link.appendChild(label);
+
+    if (item.hasBadge) {
+      const bellBadge = document.createElement("span");
+      bellBadge.id = "topbarUnreadBadge";
+      bellBadge.className = "badge-count";
+      bellBadge.hidden = true;
+      bellBadge.textContent = "";
+      link.appendChild(bellBadge);
+    }
+
+    nav.appendChild(link);
+  }
+  inner.appendChild(nav);
+
+  // Right: "Me ▾" Avatar & Dropdown Menu
   const actions = document.createElement("div");
   actions.className = "topbar-actions";
 
-  const bellLink = document.createElement("a");
-  bellLink.href = "notifications.html";
-  bellLink.className = "icon-button";
-  bellLink.setAttribute("aria-label", "View notifications");
-  bellLink.title = "Notifications";
+  const meTrigger = document.createElement("button");
+  meTrigger.type = "button";
+  meTrigger.className = "me-menu-trigger";
+  meTrigger.setAttribute("aria-expanded", "false");
+  meTrigger.setAttribute("aria-haspopup", "true");
 
-  const bellSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  bellSvg.setAttribute("width", "18");
-  bellSvg.setAttribute("height", "18");
-  bellSvg.setAttribute("viewBox", "0 0 24 24");
-  bellSvg.setAttribute("fill", "none");
-  bellSvg.setAttribute("stroke", "currentColor");
-  bellSvg.setAttribute("stroke-width", "2");
-  bellSvg.setAttribute("stroke-linecap", "round");
-  bellSvg.setAttribute("stroke-linejoin", "round");
-  bellSvg.setAttribute("aria-hidden", "true");
+  const avatarEl = document.createElement("span");
+  avatarEl.className = "avatar avatar-sm";
+  avatarEl.style.width = "26px";
+  avatarEl.style.height = "26px";
+  avatarEl.style.fontSize = "0.72rem";
+  renderAvatarContent(avatarEl, currentUser.fullName, currentUser.avatarDataUrl);
+  meTrigger.appendChild(avatarEl);
 
-  const bellPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  bellPath.setAttribute("d", "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9");
-  const bellClapper = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  bellClapper.setAttribute("d", "M13.73 21a2 2 0 0 1-3.46 0");
-  bellSvg.appendChild(bellPath);
-  bellSvg.appendChild(bellClapper);
-  bellLink.appendChild(bellSvg);
+  const meLabel = document.createElement("span");
+  meLabel.textContent = "Me \u25BE";
+  meTrigger.appendChild(meLabel);
+  actions.appendChild(meTrigger);
 
-  const bellBadge = document.createElement("span");
-  bellBadge.id = "topbarUnreadBadge";
-  bellBadge.className = "badge-count";
-  bellBadge.hidden = true;
-  bellBadge.textContent = "";
-  bellLink.appendChild(bellBadge);
-  actions.appendChild(bellLink);
+  const meDropdown = document.createElement("div");
+  meDropdown.className = "me-menu-dropdown";
+  meDropdown.hidden = true;
 
-  const avatarLink = document.createElement("a");
-  avatarLink.href = "dashboard.html";
-  avatarLink.className = "avatar avatar-sm";
-  avatarLink.setAttribute("aria-label", "Go to My Profile");
-  renderAvatarContent(avatarLink, currentUser.fullName, currentUser.avatarDataUrl);
-  actions.appendChild(avatarLink);
+  const meHeader = document.createElement("div");
+  meHeader.style.padding = "8px 10px 10px";
+  meHeader.style.borderBottom = "1px solid var(--color-border)";
+  meHeader.style.marginBottom = "6px";
 
-  topbar.appendChild(actions);
+  const meName = document.createElement("div");
+  meName.style.fontWeight = "700";
+  meName.style.fontSize = "0.95rem";
+  meName.textContent = currentUser.fullName || "Student";
+  meHeader.appendChild(meName);
+
+  const meDept = document.createElement("div");
+  meDept.style.fontSize = "0.8rem";
+  meDept.style.color = "var(--color-text-secondary)";
+  meDept.textContent =
+    (currentUser.departmentName || "VTU Student") +
+    (currentUser.studyYear ? " • Year " + currentUser.studyYear : "");
+  meHeader.appendChild(meDept);
+  meDropdown.appendChild(meHeader);
+
+  const menuLinks = [
+    { label: "My Profile & Feed", href: "dashboard.html" },
+    { label: "Edit Profile & Photo", href: "edit-my-profile.html" },
+    { label: "Settings & Privacy", href: "settings.html" },
+    { label: "Report / Safety", href: "report-content.html" }
+  ];
+
+  for (const m of menuLinks) {
+    const a = document.createElement("a");
+    a.href = m.href;
+    a.className = "action-menu-item";
+    a.style.display = "block";
+    a.textContent = m.label;
+    meDropdown.appendChild(a);
+  }
+
+  const signOutBtn = document.createElement("button");
+  signOutBtn.type = "button";
+  signOutBtn.className = "action-menu-item is-danger";
+  signOutBtn.style.borderTop = "1px solid var(--color-border)";
+  signOutBtn.style.marginTop = "4px";
+  signOutBtn.textContent = "Sign out";
+  signOutBtn.addEventListener("click", logoutCurrentUser);
+  meDropdown.appendChild(signOutBtn);
+
+  actions.appendChild(meDropdown);
+
+  meTrigger.addEventListener("click", function toggleMeDropdown(event) {
+    event.stopPropagation();
+    const willOpen = meDropdown.hidden;
+    meDropdown.hidden = !willOpen;
+    meTrigger.setAttribute("aria-expanded", String(willOpen));
+  });
+
+  document.addEventListener("click", function closeMeDropdownOutside(event) {
+    if (!event.target.closest(".topbar-actions")) {
+      meDropdown.hidden = true;
+      meTrigger.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  inner.appendChild(actions);
+  topbar.appendChild(inner);
 }
 
 // Render a compact bottom navigation bar on mobile screens.
@@ -304,7 +446,7 @@ async function initializeAppShell(activeKey) {
   }
 
   renderSidebar(activeKey);
-  renderTopbar(currentUser);
+  renderTopbar(currentUser, activeKey);
   renderMobileBottomNav(activeKey);
   refreshUnreadNotificationBadge();
 

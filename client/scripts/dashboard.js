@@ -188,12 +188,48 @@ async function loadPostsFeed() {
   }
 }
 
-// Wire up the achievement post composer form and optional image resize.
+// Wire up the LinkedIn-style "Start a post" drawer, category shortcuts, and image resize.
 function bindPostComposer() {
+  const drawer = document.getElementById("postComposerDrawer");
+  const openBtn = document.getElementById("openPostComposerBtn");
+  const cancelBtn = document.getElementById("cancelPostComposerBtn");
+  const categorySelect = document.getElementById("postCategorySelect");
+  const titleInput = document.getElementById("postTitleInput");
   const form = document.getElementById("createPostForm");
   const imageInput = document.getElementById("postImageInput");
   const alertBox = document.getElementById("postComposerAlert");
   const submitButton = document.getElementById("publishPostButton");
+
+  function openComposer(presetCategory) {
+    if (drawer) {
+      drawer.hidden = false;
+    }
+    if (presetCategory && categorySelect) {
+      categorySelect.value = presetCategory;
+    }
+    if (titleInput) {
+      titleInput.focus();
+    }
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener("click", function onOpenClick() {
+      openComposer();
+    });
+  }
+
+  if (cancelBtn && drawer) {
+    cancelBtn.addEventListener("click", function onCancelClick() {
+      drawer.hidden = true;
+    });
+  }
+
+  const shortcutButtons = document.querySelectorAll("[data-post-cat]");
+  for (const btn of shortcutButtons) {
+    btn.addEventListener("click", function onShortcutClick() {
+      openComposer(btn.getAttribute("data-post-cat"));
+    });
+  }
 
   if (imageInput) {
     imageInput.addEventListener("change", async function onPostImagePick(event) {
@@ -234,6 +270,9 @@ function bindPostComposer() {
 
         form.reset();
         pendingPostImageDataUrl = "";
+        if (drawer) {
+          drawer.hidden = true;
+        }
         showToast("Achievement posted!", "success");
         await loadPostsFeed();
       } catch (err) {
@@ -246,7 +285,7 @@ function bindPostComposer() {
         alertBox.hidden = false;
       } finally {
         submitButton.disabled = false;
-        submitButton.textContent = "Publish Post";
+        submitButton.textContent = "Post";
       }
     });
   }
@@ -275,16 +314,11 @@ async function initializeDashboardPage() {
       currentUser.fullName,
       currentUser.avatarDataUrl
     );
-
-    const findForm = document.getElementById("findTeammateForm");
-    findForm.addEventListener("submit", function onFindTeammate(event) {
-      event.preventDefault();
-      const term = document.getElementById("findTeammateInput").value.trim();
-      const url = term
-        ? "discover-students.html?search=" + encodeURIComponent(term)
-        : "discover-students.html";
-      window.location.href = url;
-    });
+    renderAvatarContent(
+      document.getElementById("composerAvatar"),
+      currentUser.fullName,
+      currentUser.avatarDataUrl
+    );
 
     bindPostComposer();
 

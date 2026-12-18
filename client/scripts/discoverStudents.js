@@ -62,32 +62,28 @@ async function sendQuickConnectionRequest(targetUserId, button) {
   }
 }
 
-// Build one student profile card safely using DOM nodes only.
+// Build one LinkedIn-style student profile card safely using DOM nodes only.
 function buildStudentCard(profile) {
   const card = document.createElement("article");
-  card.className = "card";
-  card.style.display = "flex";
-  card.style.flexDirection = "column";
-  card.style.justifyContent = "space-between";
-  card.style.gap = "14px";
+  card.className = "li-person-card";
 
-  const top = document.createElement("div");
+  const cover = document.createElement("div");
+  cover.className = "li-person-cover";
+  cover.setAttribute("aria-hidden", "true");
+  card.appendChild(cover);
 
-  const header = document.createElement("div");
-  header.style.display = "flex";
-  header.style.alignItems = "center";
-  header.style.gap = "12px";
-  header.style.marginBottom = "10px";
+  const body = document.createElement("div");
+  body.className = "li-person-body";
 
   const avatar = document.createElement("div");
-  avatar.className = "avatar";
+  avatar.className = "avatar li-person-avatar";
   renderAvatarContent(avatar, profile.fullName, profile.avatarDataUrl);
-  header.appendChild(avatar);
+  body.appendChild(avatar);
 
-  const identity = document.createElement("div");
   const nameRow = document.createElement("div");
   nameRow.style.display = "flex";
   nameRow.style.alignItems = "center";
+  nameRow.style.justifyContent = "center";
   nameRow.style.flexWrap = "wrap";
   nameRow.style.gap = "6px";
 
@@ -95,6 +91,7 @@ function buildStudentCard(profile) {
   nameLink.href = "student-profile.html?id=" + encodeURIComponent(profile.userId);
   nameLink.style.fontWeight = "700";
   nameLink.style.fontSize = "1rem";
+  nameLink.style.color = "var(--color-text-primary)";
   nameLink.textContent = profile.fullName;
   nameRow.appendChild(nameLink);
 
@@ -102,30 +99,28 @@ function buildStudentCard(profile) {
     nameRow.appendChild(createLinkedInBadge(Boolean(profile.linkedinVerified)));
   }
 
-  identity.appendChild(nameRow);
+  body.appendChild(nameRow);
 
   const deptYear = document.createElement("div");
-  deptYear.style.fontSize = "0.85rem";
+  deptYear.style.fontSize = "0.84rem";
   deptYear.style.color = "var(--color-text-secondary)";
-  deptYear.textContent = profile.departmentName + " • Year " + profile.studyYear;
-  identity.appendChild(deptYear);
-
-  header.appendChild(identity);
-  top.appendChild(header);
+  deptYear.textContent = profile.departmentName + " • Year " + profile.studyYear + " • VTU";
+  body.appendChild(deptYear);
 
   if (profile.bio) {
     const bio = document.createElement("p");
-    bio.style.fontSize = "0.88rem";
+    bio.style.fontSize = "0.82rem";
     bio.style.color = "var(--color-text-secondary)";
-    bio.style.marginBottom = "10px";
+    bio.style.marginBottom = "4px";
     bio.textContent =
-      profile.bio.length > 110 ? profile.bio.slice(0, 107) + "..." : profile.bio;
-    top.appendChild(bio);
+      profile.bio.length > 90 ? profile.bio.slice(0, 87) + "..." : profile.bio;
+    body.appendChild(bio);
   }
 
   const chips = document.createElement("div");
   chips.className = "chip-list";
-  const visibleSkills = (profile.skills || []).slice(0, 4);
+  chips.style.justifyContent = "center";
+  const visibleSkills = (profile.skills || []).slice(0, 3);
 
   for (const skill of visibleSkills) {
     const chip = document.createElement("span");
@@ -134,32 +129,33 @@ function buildStudentCard(profile) {
     chips.appendChild(chip);
   }
 
-  if ((profile.skills || []).length > 4) {
+  if ((profile.skills || []).length > 3) {
     const moreChip = document.createElement("span");
     moreChip.className = "chip chip-muted";
-    moreChip.textContent = "+" + (profile.skills.length - 4);
+    moreChip.textContent = "+" + (profile.skills.length - 3);
     chips.appendChild(moreChip);
   }
 
-  top.appendChild(chips);
-  card.appendChild(top);
+  body.appendChild(chips);
+  card.appendChild(body);
 
   const actions = document.createElement("div");
   actions.style.display = "flex";
   actions.style.gap = "8px";
+  actions.style.padding = "0 16px 16px";
 
   const viewButton = document.createElement("a");
   viewButton.href = "student-profile.html?id=" + encodeURIComponent(profile.userId);
-  viewButton.className = "button button-secondary button-sm";
+  viewButton.className = "button button-ghost button-sm";
   viewButton.style.flex = "1";
-  viewButton.textContent = "View Profile";
+  viewButton.textContent = "Profile";
   actions.appendChild(viewButton);
 
   const connectButton = document.createElement("button");
   connectButton.type = "button";
-  connectButton.className = "button button-primary button-sm";
+  connectButton.className = "button button-secondary button-sm";
   connectButton.style.flex = "1";
-  connectButton.textContent = "Connect";
+  connectButton.textContent = "+ Connect";
   connectButton.addEventListener("click", function onCardConnectClick() {
     sendQuickConnectionRequest(profile.userId, connectButton);
   });

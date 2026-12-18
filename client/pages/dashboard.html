@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Profile — UniSync</title>
+  <title>Home &amp; My Profile — UniSync</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,129 +22,137 @@
       <main class="app-content">
         <div id="dashboardLoading" class="loading-state">
           <div class="spinner" aria-hidden="true"></div>
-          <p>Loading your profile &amp; campus feed...</p>
+          <p>Loading your UniSync feed...</p>
         </div>
 
         <div id="dashboardError" class="alert alert-error" role="alert" hidden></div>
 
-        <div id="dashboardContent" hidden>
-          <section class="welcome-banner">
-            <div style="display: flex; align-items: center; gap: 16px;">
-              <div id="myProfileBannerAvatar" class="avatar avatar-lg" style="border: 3px solid rgba(255,255,255,0.6);">US</div>
-              <div>
-                <h1 id="welcomeHeading" style="font-size: 1.65rem; margin-bottom: 4px;">My Profile</h1>
-                <p id="myProfileSubline" style="margin-bottom: 0; color: #E8F3FF;">
-                  Keep learning, keep collaborating, keep growing
+        <div id="dashboardContent" class="linkedin-feed-grid" hidden>
+          <!-- Left Column: LinkedIn-style Mini Profile Card -->
+          <aside class="linkedin-feed-left" aria-label="My Profile summary">
+            <div class="li-profile-card">
+              <div class="li-profile-cover" aria-hidden="true"></div>
+              <div class="li-profile-body">
+                <div id="myProfileBannerAvatar" class="avatar li-profile-avatar">US</div>
+                <h1 id="welcomeHeading" style="font-size: 1.05rem; margin-bottom: 4px;">My Profile</h1>
+                <p id="myProfileSubline" style="font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 8px;">
+                  VTU Engineering Student
                 </p>
+                <span class="badge badge-linkedin" style="margin-bottom: 8px;">Visvesvaraya Technological University</span>
+              </div>
+
+              <div class="li-profile-stats">
+                <a href="notifications.html" class="li-profile-stat-row">
+                  <span>Connections</span>
+                  <span id="connectionsCount" class="li-profile-stat-num">0</span>
+                </a>
+                <a href="my-teams.html" class="li-profile-stat-row">
+                  <span>My Teams</span>
+                  <span id="teamsCount" class="li-profile-stat-num">0</span>
+                </a>
+                <a href="opportunities.html" class="li-profile-stat-row">
+                  <span>Open Hackathons</span>
+                  <span id="opportunitiesCount" class="li-profile-stat-num">0</span>
+                </a>
+              </div>
+
+              <div style="border-top: 1px solid var(--color-border); padding: 10px 16px;">
+                <a href="edit-my-profile.html" style="font-size: 0.82rem; font-weight: 700; display: block;">
+                  Edit Profile &amp; Photo
+                </a>
               </div>
             </div>
-            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a href="edit-my-profile.html" class="button button-secondary button-sm">Edit Profile &amp; Photo</a>
+          </aside>
+
+          <!-- Center Column: Start a Post + Campus Feed -->
+          <section class="linkedin-feed-center" aria-label="Campus achievements feed">
+            <div class="li-start-post-card">
+              <div class="li-start-post-top">
+                <div id="composerAvatar" class="avatar avatar-sm">US</div>
+                <button id="openPostComposerBtn" type="button" class="li-start-post-trigger">
+                  Start a post — share an achievement, project, or hackathon...
+                </button>
+              </div>
+              <div class="li-start-post-shortcuts">
+                <button type="button" class="li-post-shortcut" data-post-cat="achievement">
+                  <span aria-hidden="true">&#127942;</span>
+                  <span>Achievement</span>
+                </button>
+                <button type="button" class="li-post-shortcut" data-post-cat="project">
+                  <span aria-hidden="true">&#128187;</span>
+                  <span>Project</span>
+                </button>
+                <button type="button" class="li-post-shortcut" data-post-cat="hackathon">
+                  <span aria-hidden="true">&#128640;</span>
+                  <span>Hackathon</span>
+                </button>
+                <button type="button" class="li-post-shortcut" data-post-cat="certification">
+                  <span aria-hidden="true">&#128220;</span>
+                  <span>Certificate</span>
+                </button>
+              </div>
+
+              <div id="postComposerDrawer" hidden style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--color-border);">
+                <div id="postComposerAlert" class="alert" role="alert" hidden></div>
+                <form id="createPostForm">
+                  <div class="two-column-grid" style="gap: 12px;">
+                    <div class="form-field">
+                      <label for="postTitleInput" class="form-label">Title</label>
+                      <input id="postTitleInput" type="text" class="form-input" required minlength="3" maxlength="160" placeholder="e.g. Won 2nd Place at VTU Smart Campus Hackathon">
+                    </div>
+                    <div class="form-field">
+                      <label for="postCategorySelect" class="form-label">Category</label>
+                      <select id="postCategorySelect" class="form-select">
+                        <option value="achievement">Achievement</option>
+                        <option value="project">Project</option>
+                        <option value="hackathon">Hackathon</option>
+                        <option value="certification">Certification</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-field">
+                    <label for="postContentInput" class="form-label">What did you build or achieve?</label>
+                    <textarea id="postContentInput" class="form-textarea" required minlength="5" maxlength="2000" placeholder="Share your experience, tech stack, teammates, or certificate details..."></textarea>
+                  </div>
+                  <div class="two-column-grid" style="gap: 12px;">
+                    <div class="form-field">
+                      <label for="postImageInput" class="form-label">Upload Photo / Certificate (optional)</label>
+                      <input id="postImageInput" type="file" accept="image/png,image/jpeg,image/webp" class="form-input" style="padding: 6px 10px;">
+                    </div>
+                    <div class="form-field">
+                      <label for="postExternalUrlInput" class="form-label">Project / Certificate Link (optional)</label>
+                      <input id="postExternalUrlInput" type="url" class="form-input" maxlength="255" placeholder="https://github.com/... or certificate URL">
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button id="cancelPostComposerBtn" type="button" class="button button-ghost button-sm">Cancel</button>
+                    <button id="publishPostButton" type="submit" class="button button-primary button-sm">Post</button>
+                  </div>
+                </form>
+              </div>
             </div>
+
+            <div id="postsFeedList" style="display: flex; flex-direction: column; gap: 14px;"></div>
           </section>
 
-          <section class="stats-grid" aria-label="Activity summary">
-            <div class="stat-card">
-              <div>
-                <div id="connectionsCount" class="stat-value">0</div>
-                <div class="stat-label">Connections</div>
-              </div>
-              <a href="notifications.html" class="button button-ghost button-sm">Requests</a>
-            </div>
-
-            <div class="stat-card">
-              <div>
-                <div id="teamsCount" class="stat-value">0</div>
-                <div class="stat-label">Teams</div>
-              </div>
-              <a href="my-teams.html" class="button button-ghost button-sm">View</a>
-            </div>
-
-            <div class="stat-card">
-              <div>
-                <div id="opportunitiesCount" class="stat-value">0</div>
-                <div class="stat-label">Open Opportunities</div>
-              </div>
-              <a href="opportunities.html" class="button button-ghost button-sm">Explore</a>
-            </div>
-          </section>
-
-          <section class="card" style="margin-bottom: 24px;">
-            <div class="card-header" style="margin-bottom: 12px;">
-              <h2 class="card-title">Share an Achievement, Project, or Hackathon Update</h2>
-            </div>
-            <div id="postComposerAlert" class="alert" role="alert" hidden></div>
-            <form id="createPostForm">
-              <div class="two-column-grid" style="gap: 12px;">
-                <div class="form-field">
-                  <label for="postTitleInput" class="form-label">Title</label>
-                  <input id="postTitleInput" type="text" class="form-input" required minlength="3" maxlength="160" placeholder="e.g. Won 2nd Place at VTU Smart Campus Hackathon">
-                </div>
-                <div class="form-field">
-                  <label for="postCategorySelect" class="form-label">Category</label>
-                  <select id="postCategorySelect" class="form-select">
-                    <option value="achievement">Achievement</option>
-                    <option value="project">Project</option>
-                    <option value="hackathon">Hackathon</option>
-                    <option value="certification">Certification</option>
-                  </select>
-                </div>
-              </div>
-              <div class="form-field">
-                <label for="postContentInput" class="form-label">What did you build or achieve?</label>
-                <textarea id="postContentInput" class="form-textarea" required minlength="5" maxlength="2000" placeholder="Share your experience, tech stack, teammates, or certificate details..."></textarea>
-              </div>
-              <div class="two-column-grid" style="gap: 12px;">
-                <div class="form-field">
-                  <label for="postImageInput" class="form-label">Upload Photo / Certificate (optional)</label>
-                  <input id="postImageInput" type="file" accept="image/png,image/jpeg,image/webp" class="form-input" style="padding: 6px 10px;">
-                </div>
-                <div class="form-field">
-                  <label for="postExternalUrlInput" class="form-label">Project / Certificate Link (optional)</label>
-                  <input id="postExternalUrlInput" type="url" class="form-input" maxlength="255" placeholder="https://github.com/... or certificate URL">
-                </div>
-              </div>
-              <div style="display: flex; justify-content: flex-end;">
-                <button id="publishPostButton" type="submit" class="button button-primary">Publish Post</button>
-              </div>
-            </form>
-          </section>
-
-          <section style="margin-bottom: 24px;">
-            <div class="card-header" style="margin-bottom: 12px;">
-              <h2 class="card-title">Campus Achievements &amp; Posts</h2>
-            </div>
-            <div id="postsFeedList" style="display: flex; flex-direction: column; gap: 16px;"></div>
-          </section>
-
-          <section class="card" style="margin-bottom: 24px;">
-            <div class="card-header" style="margin-bottom: 12px;">
-              <h2 class="card-title">Find a Teammate</h2>
-            </div>
-            <form id="findTeammateForm" class="input-with-button">
-              <label for="findTeammateInput" class="visually-hidden">Search by skill or name</label>
-              <input id="findTeammateInput" type="search" class="form-input" placeholder="Search by skill (e.g. Embedded Systems, Node.js) or student name...">
-              <button type="submit" class="button button-primary">Search</button>
-            </form>
-          </section>
-
-          <div class="two-column-grid">
-            <section class="card">
-              <div class="card-header">
-                <h2 class="card-title">Upcoming Opportunities</h2>
-                <a href="opportunities.html" style="font-size: 0.88rem; font-weight: 600;">View All</a>
+          <!-- Right Column: Upcoming Opportunities & People You May Know -->
+          <aside class="linkedin-feed-right" aria-label="Campus opportunities and teammate suggestions">
+            <section class="card" style="margin-bottom: 16px;">
+              <div class="card-header" style="margin-bottom: 10px;">
+                <h2 class="card-title" style="font-size: 0.98rem;">Upcoming Hackathons</h2>
+                <a href="opportunities.html" style="font-size: 0.82rem; font-weight: 600;">View all</a>
               </div>
               <div id="upcomingOpportunitiesList"></div>
             </section>
 
             <section class="card">
-              <div class="card-header">
-                <h2 class="card-title">Suggested Teammates</h2>
-                <a href="discover-students.html" style="font-size: 0.88rem; font-weight: 600;">View All</a>
+              <div class="card-header" style="margin-bottom: 10px;">
+                <h2 class="card-title" style="font-size: 0.98rem;">Peers You May Know</h2>
+                <a href="discover-students.html" style="font-size: 0.82rem; font-weight: 600;">Show all</a>
               </div>
               <div id="suggestedTeammatesList"></div>
             </section>
-          </div>
+          </aside>
         </div>
       </main>
     </div>

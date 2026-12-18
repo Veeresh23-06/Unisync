@@ -184,3 +184,4 @@ UniSync is configured for **single-origin deployment** (one Node.js server servi
 2. MySQL 8.0 Reference Manual — https://dev.mysql.com/doc/refman/8.0/en/
 3. OWASP Cheat Sheet Series (Authentication, CSRF, XSS Prevention) — https://cheatsheetseries.owasp.org/
 4. LinkedIn Sign In with OpenID Connect Documentation — https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2
+

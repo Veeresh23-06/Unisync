@@ -28,8 +28,8 @@
       </ul>
 
       <div id="landingNavActions" class="landing-nav-actions">
-        <a href="login.html" class="button button-secondary button-sm">Login</a>
-        <a href="register.html" class="button button-primary button-sm">Sign Up</a>
+        <a href="login.html" class="button button-secondary button-sm">Sign in</a>
+        <a href="register.html" class="button button-primary button-sm">Join now</a>
       </div>
     </nav>
   </header>
@@ -38,17 +38,25 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div>
-          <span class="chip" style="margin-bottom: 16px;">VTU Student Network</span>
-          <h1 class="hero-title">
-            Connect Minds.
-            <span class="hero-title-accent">Create Futures.</span>
+          <span class="badge badge-linkedin" style="margin-bottom: 14px;">Visvesvaraya Technological University Network</span>
+          <h1 class="hero-title" style="font-weight: 400; color: #526A6E;">
+            Welcome to your
+            <span class="hero-title-accent" style="font-weight: 700; color: var(--color-primary);">VTU campus community</span>
           </h1>
           <p class="hero-subtext">
-            Discover talent. Find teammates. Build projects. Unlock opportunities.
+            Connect Minds. Create Futures. Discover skilled peers across departments, share achievements, and form hackathon teams.
           </p>
-          <div class="hero-actions">
-            <a href="register.html" class="button button-primary">Get Started</a>
-            <a href="#features" class="button button-secondary">Explore Platform</a>
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 360px;">
+            <a href="/api/auth/linkedin" class="button button-linkedin">
+              <span class="linkedin-mark" aria-hidden="true">in</span>
+              <span>Continue with LinkedIn</span>
+            </a>
+            <a href="login.html" class="button button-secondary" style="width: 100%; border-color: #191919; color: #191919;">
+              Sign in with email
+            </a>
+            <a href="register.html" class="button button-primary" style="width: 100%;">
+              Join UniSync — Create Account
+            </a>
           </div>
         </div>
 

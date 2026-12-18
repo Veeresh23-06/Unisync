@@ -838,3 +838,150 @@
     transform: translateY(-56px) rotateX(18deg) scaleY(0.86);
   }
 }
+
+/* ---------------- LinkedIn-Style Profile Card, Start-a-Post & Network Cards ---------------- */
+.li-profile-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.li-profile-cover {
+  height: 58px;
+  background: linear-gradient(135deg, #A0B4B7 0%, #BFD3E6 55%, #0A66C2 100%);
+}
+
+.li-profile-body {
+  padding: 0 var(--space-4) var(--space-4);
+  text-align: center;
+}
+
+.li-profile-avatar {
+  width: 68px;
+  height: 68px;
+  margin: -34px auto 10px;
+  border: 2px solid var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.li-profile-stats {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.li-profile-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.li-profile-stat-row:hover {
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+.li-profile-stat-num {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.li-start-post-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-4);
+}
+
+.li-start-post-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.li-start-post-trigger {
+  flex: 1;
+  text-align: left;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #B2B2B2;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.li-start-post-trigger:hover {
+  background: var(--color-navy-hover);
+}
+
+.li-start-post-shortcuts {
+  display: flex;
+  justify-content: space-around;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.li-post-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.li-post-shortcut:hover {
+  background: var(--color-navy-hover);
+  color: var(--color-text-primary);
+}
+
+.li-person-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.li-person-cover {
+  height: 56px;
+  background: linear-gradient(125deg, #1E3A5F 0%, #0A66C2 60%, #70B5F9 100%);
+}
+
+.li-person-body {
+  padding: 0 var(--space-4) var(--space-4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.li-person-avatar {
+  width: 68px;
+  height: 68px;
+  margin-top: -34px;
+  border: 2px solid var(--color-surface);
+}
