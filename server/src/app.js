@@ -118,6 +118,12 @@ async function startServer() {
 }
 
 if (require.main === module) {
+  process.on("unhandledRejection", function onUnhandledRejection(reason) {
+    console.error("Unhandled promise rejection:", reason);
+  });
+  process.on("uncaughtException", function onUncaughtException(error) {
+    console.error("Uncaught exception:", error);
+  });
   startServer();
 }
 

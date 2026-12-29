@@ -54,8 +54,11 @@ async function requestApi(endpoint, options = {}) {
   }
 
   if (!response.ok || !payload || payload.success === false) {
-    const message =
+    let message =
       (payload && payload.message) || "Request failed with status " + response.status + ".";
+    if (response.status === 502 || response.status === 503) {
+      message = "Server is waking up or restarting. Please wait a few seconds and try again.";
+    }
     const errors = payload && Array.isArray(payload.errors) ? payload.errors : [];
     throw new ApiRequestError(message, response.status, errors);
   }

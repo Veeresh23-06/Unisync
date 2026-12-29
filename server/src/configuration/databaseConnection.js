@@ -35,15 +35,33 @@ function getDatabasePool() {
   }
 
   databasePool = mysql.createPool(poolConfig);
+  databasePool.on("error", function handlePoolError(error) {
+    console.error("Database pool error:", error && error.code ? error.code : error.message);
+  });
 
   return databasePool;
 }
 
-// Run a parameterized SQL query safely using placeholders (?) instead of string concatenation.
+const TRANSIENT_DB_ERRORS = new Set([
+  "PROTOCOL_CONNECTION_LOST",
+  "ECONNRESET",
+  "ETIMEDOUT",
+  "EPIPE"
+]);
+
+// Run a parameterized SQL query safely using placeholders (?), retrying once on dropped connections.
 async function runQuery(sql, parameters = []) {
   const pool = getDatabasePool();
-  const [rows] = await pool.execute(sql, parameters);
-  return rows;
+  try {
+    const [rows] = await pool.execute(sql, parameters);
+    return rows;
+  } catch (error) {
+    if (error && TRANSIENT_DB_ERRORS.has(error.code)) {
+      const [rows] = await pool.execute(sql, parameters);
+      return rows;
+    }
+    throw error;
+  }
 }
 
 // Run multiple queries inside one MySQL transaction so all succeed together or all roll back on error.
