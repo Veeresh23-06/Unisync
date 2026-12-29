@@ -98,22 +98,22 @@ function createApplication() {
   return app;
 }
 
-// Validate required environment variables, ensure schema exists, and start listening for HTTP requests.
-async function startServer() {
+// Validate required environment variables, bind the HTTP port immediately, and verify schema in background.
+function startServer() {
   assertRequiredSettings();
 
   const settings = getEnvironmentSettings();
   const app = createApplication();
 
-  try {
-    await ensureDatabaseSchema();
-    console.log("Database schema verified.");
-  } catch (error) {
-    console.error("Database schema initialization warning:", error.message);
-  }
-
   app.listen(settings.port, "0.0.0.0", function onServerStarted() {
     console.log("UniSync API server listening on port " + settings.port);
+    ensureDatabaseSchema()
+      .then(function onSchemaReady() {
+        console.log("Database schema verified.");
+      })
+      .catch(function onSchemaWarning(error) {
+        console.error("Database schema initialization warning:", error.message);
+      });
   });
 }
 
