@@ -52,7 +52,7 @@ function renderUpcomingOpportunities(opportunities) {
 
     const viewLink = document.createElement("a");
     viewLink.href = "opportunity-details.html?id=" + encodeURIComponent(item.id);
-    viewLink.className = "button button-secondary button-sm";
+    viewLink.className = "button button-amber button-sm";
     viewLink.textContent = "View";
     row.appendChild(viewLink);
 
@@ -138,7 +138,7 @@ function renderSuggestedTeammates(teammates) {
 
     const connectButton = document.createElement("button");
     connectButton.type = "button";
-    connectButton.className = "button button-primary button-sm";
+    connectButton.className = "button button-teal button-sm";
     connectButton.textContent = "Connect";
     connectButton.addEventListener("click", function onConnectClick() {
       handleSuggestedConnect(student.userId, connectButton);
@@ -210,6 +210,13 @@ function bindPostComposer() {
     if (titleInput) {
       titleInput.focus();
     }
+  }
+
+  const tabShareBtn = document.getElementById("tabShareUpdateBtn");
+  if (tabShareBtn) {
+    tabShareBtn.addEventListener("click", function onTabShareClick() {
+      openComposer();
+    });
   }
 
   if (openBtn) {

@@ -28,49 +28,24 @@
         <div id="dashboardError" class="alert alert-error" role="alert" hidden></div>
 
         <div id="dashboardContent" class="linkedin-feed-grid" hidden>
-          <!-- Left Column: LinkedIn-style Mini Profile Card -->
-          <aside class="linkedin-feed-left" aria-label="My Profile summary">
-            <div class="li-profile-card">
-              <div class="li-profile-cover" aria-hidden="true"></div>
-              <div class="li-profile-body">
-                <div id="myProfileBannerAvatar" class="avatar li-profile-avatar">US</div>
-                <h1 id="welcomeHeading" style="font-size: 1.05rem; margin-bottom: 4px;">My Profile</h1>
-                <p id="myProfileSubline" style="font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 8px;">
-                  VTU Engineering Student
-                </p>
-                <span class="badge badge-linkedin" style="margin-bottom: 8px;">Visvesvaraya Technological University</span>
-              </div>
-
-              <div class="li-profile-stats">
-                <a href="notifications.html" class="li-profile-stat-row">
-                  <span>Connections</span>
-                  <span id="connectionsCount" class="li-profile-stat-num">0</span>
-                </a>
-                <a href="my-teams.html" class="li-profile-stat-row">
-                  <span>My Teams</span>
-                  <span id="teamsCount" class="li-profile-stat-num">0</span>
-                </a>
-                <a href="opportunities.html" class="li-profile-stat-row">
-                  <span>Open Hackathons</span>
-                  <span id="opportunitiesCount" class="li-profile-stat-num">0</span>
-                </a>
-              </div>
-
-              <div style="border-top: 1px solid var(--color-border); padding: 10px 16px;">
-                <a href="edit-my-profile.html" style="font-size: 0.82rem; font-weight: 700; display: block;">
-                  Edit Profile &amp; Photo
-                </a>
-              </div>
-            </div>
-          </aside>
-
-          <!-- Center Column: Start a Post + Campus Feed -->
+          <!-- Column 1 (Left / Main Feed): Tabbed Composer + Campus Feed -->
           <section class="linkedin-feed-center" aria-label="Campus achievements feed">
-            <div class="li-start-post-card">
+            <div class="li-start-post-card card-accent-violet">
+              <div class="home-composer-tabs">
+                <button id="tabShareUpdateBtn" type="button" class="home-composer-tab is-active">
+                  <span aria-hidden="true">&#128172;</span>
+                  <span>Share an Update</span>
+                </button>
+                <a href="create-opportunity.html" class="home-composer-tab is-amber">
+                  <span aria-hidden="true">&#128188;</span>
+                  <span>Post a Hackathon / Opening</span>
+                </a>
+              </div>
+
               <div class="li-start-post-top">
                 <div id="composerAvatar" class="avatar avatar-sm">US</div>
                 <button id="openPostComposerBtn" type="button" class="li-start-post-trigger">
-                  Start a post — share an achievement, project, or hackathon...
+                  What's happening? Share an achievement, project, or hackathon...
                 </button>
               </div>
               <div class="li-start-post-shortcuts">
@@ -135,22 +110,61 @@
             <div id="postsFeedList" style="display: flex; flex-direction: column; gap: 14px;"></div>
           </section>
 
-          <!-- Right Column: Upcoming Opportunities & People You May Know -->
-          <aside class="linkedin-feed-right" aria-label="Campus opportunities and teammate suggestions">
-            <section class="card" style="margin-bottom: 16px;">
-              <div class="card-header" style="margin-bottom: 10px;">
-                <h2 class="card-title" style="font-size: 0.98rem;">Upcoming Hackathons</h2>
-                <a href="opportunities.html" style="font-size: 0.82rem; font-weight: 600;">View all</a>
-              </div>
-              <div id="upcomingOpportunitiesList"></div>
-            </section>
-
-            <section class="card">
-              <div class="card-header" style="margin-bottom: 10px;">
-                <h2 class="card-title" style="font-size: 0.98rem;">Peers You May Know</h2>
-                <a href="discover-students.html" style="font-size: 0.82rem; font-weight: 600;">Show all</a>
+          <!-- Column 2 (Middle): People + Your Network + My Profile -->
+          <aside class="linkedin-feed-middle" aria-label="People and Network">
+            <section class="card card-accent-teal" style="margin-bottom: 16px;">
+              <div class="card-header" style="margin-bottom: 8px;">
+                <h2 class="card-title" style="font-size: 0.98rem;">People</h2>
+                <a href="discover-students.html" style="font-size: 0.8rem; font-weight: 700; color: var(--color-teal);">More people &rarr;</a>
               </div>
               <div id="suggestedTeammatesList"></div>
+            </section>
+
+            <section class="card card-accent-teal" style="margin-bottom: 16px;">
+              <div class="card-header" style="margin-bottom: 6px;">
+                <h2 class="card-title" style="font-size: 0.98rem;">Your Network</h2>
+              </div>
+              <div class="network-big-metric">
+                <span id="connectionsCount" class="network-big-number is-teal">0</span>
+                <span class="network-big-label">Connections</span>
+              </div>
+              <div class="network-big-metric">
+                <span id="teamsCount" class="network-big-number is-violet">0</span>
+                <span class="network-big-label">Active Teams</span>
+              </div>
+              <div class="network-big-metric">
+                <span id="opportunitiesCount" class="network-big-number is-amber">0</span>
+                <span class="network-big-label">Open Hackathons</span>
+              </div>
+              <a href="edit-my-profile.html" class="button button-teal button-sm" style="width: 100%; margin-top: 12px;">
+                Edit My Profile &amp; Photo
+              </a>
+            </section>
+
+            <div class="li-profile-card card-accent-violet">
+              <div class="li-profile-cover" aria-hidden="true"></div>
+              <div class="li-profile-body">
+                <div id="myProfileBannerAvatar" class="avatar li-profile-avatar">US</div>
+                <h1 id="welcomeHeading" style="font-size: 1.02rem; margin-bottom: 4px;">My Profile</h1>
+                <p id="myProfileSubline" style="font-size: 0.8rem; color: var(--color-text-secondary); margin-bottom: 8px;">
+                  VTU Engineering Student
+                </p>
+                <span class="badge badge-linkedin">VTU Campus Network</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Column 3 (Right): Hackathons / Opportunities -->
+          <aside class="linkedin-feed-right" aria-label="Upcoming Hackathons">
+            <section class="card card-accent-amber">
+              <div class="card-header" style="margin-bottom: 10px;">
+                <h2 class="card-title" style="font-size: 0.98rem;">Hackathons &amp; Openings</h2>
+                <a href="opportunities.html" style="font-size: 0.8rem; font-weight: 700; color: var(--color-amber);">More &rarr;</a>
+              </div>
+              <div id="upcomingOpportunitiesList"></div>
+              <a href="https://unstop.com/hackathons" target="_blank" rel="noopener noreferrer" class="button button-amber button-sm" style="width: 100%; margin-top: 12px;">
+                Explore All on Unstop &#8599;
+              </a>
             </section>
           </aside>
         </div>

@@ -1,21 +1,27 @@
 /* Design tokens for UniSync ("Connect Minds. Create Futures."). */
 
 :root {
-  /* Brand & surface colors (White & Violet campus network palette) */
+  /* Brand & surface colors (3-color palette: Royal Violet + Emerald Teal + Warm Coral/Amber) */
   --color-navy-sidebar: #FFFFFF;
   --color-navy-hover: #F5F0FF;
   --color-primary: #6D28D9;
   --color-primary-hover: #5B21B6;
   --color-primary-light: #F3EEFF;
-  --color-lavender-bg: #F5F0FF;
-  --color-page-bg: #F7F4FF;
+  --color-teal: #0D9488;
+  --color-teal-hover: #0F766E;
+  --color-teal-light: #CCFBF1;
+  --color-amber: #EA580C;
+  --color-amber-hover: #C2410C;
+  --color-amber-light: #FFEDD5;
+  --color-lavender-bg: #F3F4FA;
+  --color-page-bg: #F4F5F9;
   --color-surface: #FFFFFF;
-  --color-border: #E5DDFB;
+  --color-border: #E2E4EE;
 
-  /* Text colors (AA contrast on white & soft lavender) */
-  --color-text-primary: #1B1136;
-  --color-text-secondary: #524873;
-  --color-text-muted: #736896;
+  /* Text colors */
+  --color-text-primary: #181826;
+  --color-text-secondary: #4B5066;
+  --color-text-muted: #6E738A;
   --color-text-inverse: #FFFFFF;
 
   /* Semantic status colors */

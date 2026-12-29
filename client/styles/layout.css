@@ -344,8 +344,8 @@
 
 .linkedin-feed-grid {
   display: grid;
-  grid-template-columns: 235px minmax(0, 1fr) 300px;
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1.45fr) 300px 270px;
+  gap: var(--space-4);
   align-items: start;
 }
 

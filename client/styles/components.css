@@ -1009,3 +1009,118 @@ body.is-page-leaving .app-content {
   transform: translateY(-10px);
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
+
+/* ---------------- 3-Column Home Feed (Feed Left | People & Network Middle | Opportunities Right) ---------------- */
+.home-composer-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  margin: -16px -16px 14px;
+}
+
+.home-composer-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.home-composer-tab:hover {
+  background-color: var(--color-lavender-bg);
+  text-decoration: none;
+}
+
+.home-composer-tab.is-active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.home-composer-tab.is-amber:hover,
+.home-composer-tab.is-amber.is-active {
+  color: var(--color-amber);
+  border-bottom-color: var(--color-amber);
+  background-color: var(--color-amber-light);
+}
+
+.card-accent-violet {
+  border-top: 3px solid var(--color-primary);
+}
+
+.card-accent-teal {
+  border-top: 3px solid var(--color-teal);
+}
+
+.card-accent-amber {
+  border-top: 3px solid var(--color-amber);
+}
+
+.network-big-metric {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.network-big-metric:last-of-type {
+  border-bottom: none;
+}
+
+.network-big-number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.network-big-number.is-teal {
+  color: var(--color-teal);
+}
+
+.network-big-number.is-violet {
+  color: var(--color-primary);
+}
+
+.network-big-number.is-amber {
+  color: var(--color-amber);
+}
+
+.network-big-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.button-teal {
+  background-color: var(--color-teal);
+  color: #FFFFFF;
+  border-color: var(--color-teal);
+}
+
+.button-teal:hover:not(:disabled) {
+  background-color: var(--color-teal-hover);
+  border-color: var(--color-teal-hover);
+}
+
+.button-amber {
+  background-color: var(--color-amber-light);
+  color: var(--color-amber);
+  border-color: #FDBA74;
+}
+
+.button-amber:hover:not(:disabled) {
+  background-color: var(--color-amber);
+  color: #FFFFFF;
+}
