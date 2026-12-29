@@ -6,12 +6,13 @@
   <title>UniSync — Connect Minds. Create Futures.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/designSystem.css">
   <link rel="stylesheet" href="../styles/layout.css">
   <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/landingTheme.css">
 </head>
-<body>
+<body class="landing-quantum">
   <header class="landing-navbar">
     <nav class="container landing-navbar-inner" aria-label="Primary navigation">
       <a href="landing-page.html" class="brand-mark">
@@ -36,12 +37,18 @@
 
   <main id="home">
     <section class="hero-section">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge badge-linkedin" style="margin-bottom: 14px;">Visvesvaraya Technological University Network</span>
-          <h1 class="hero-title" style="font-weight: 400; color: #526A6E;">
+      <div class="q-orb q-orb-violet" aria-hidden="true"></div>
+      <div class="q-orb q-orb-orchid" aria-hidden="true"></div>
+
+      <div class="container hero-grid" style="position: relative; z-index: 1;">
+        <div class="q-reveal is-visible">
+          <span class="q-mono-pill" style="margin-bottom: 18px;">
+            <span class="q-mono-dot" aria-hidden="true"></span>
+            <span>Visvesvaraya Technological University Network</span>
+          </span>
+          <h1 class="hero-title">
             Welcome to your
-            <span class="hero-title-accent" style="font-weight: 700; color: var(--color-primary);">VTU campus community</span>
+            <span class="hero-title-accent">VTU campus community</span>
           </h1>
           <p class="hero-subtext">
             Connect Minds. Create Futures. Discover skilled peers across departments, share achievements, and form hackathon teams.
@@ -51,7 +58,7 @@
               <span class="linkedin-mark" aria-hidden="true">in</span>
               <span>Continue with LinkedIn</span>
             </a>
-            <a href="login.html" class="button button-secondary" style="width: 100%; border-color: #191919; color: #191919;">
+            <a href="login.html" class="button button-secondary" style="width: 100%;">
               Sign in with email
             </a>
             <a href="register.html" class="button button-primary" style="width: 100%;">
@@ -60,13 +67,13 @@
           </div>
         </div>
 
-        <div class="hero-visual-panel" aria-label="UniSync campus collaboration preview">
+        <div class="hero-visual-panel q-reveal is-visible" aria-label="UniSync campus collaboration preview">
           <div>
-            <span class="badge badge-coming-soon">Cross-Department Collaboration</span>
-            <h2 style="margin-top: 12px; font-size: 1.35rem; margin-bottom: 8px;">
+            <span class="q-mono-pill" style="font-size: 0.68rem;">Cross-Department Collaboration</span>
+            <h2 style="margin-top: 14px; font-size: 1.4rem; margin-bottom: 8px; color: #FFFFFF;">
               Built for Engineering Teams
             </h2>
-            <p style="color: #D7DCF5; font-size: 0.94rem; margin-bottom: 20px;">
+            <p style="color: rgba(255, 255, 255, 0.72); font-size: 0.94rem; margin-bottom: 20px;">
               Connect CSE, CSBS, AI&amp;DS, VLSI, Robotics, ECE, and Civil Engineering students around shared hackathons and projects.
             </p>
           </div>
@@ -93,36 +100,58 @@
       </div>
     </section>
 
+    <div class="q-marquee-strip" aria-hidden="true">
+      <div class="q-marquee-track">
+        <span><strong>VTU</strong> · CSE</span>
+        <span>CSBS</span>
+        <span>AI&amp;DS</span>
+        <span>VLSI</span>
+        <span>Robotics</span>
+        <span>ECE</span>
+        <span>Civil Engineering</span>
+        <span><strong>UNSTOP</strong> Hackathons</span>
+        <span><strong>VTU</strong> · CSE</span>
+        <span>CSBS</span>
+        <span>AI&amp;DS</span>
+        <span>VLSI</span>
+        <span>Robotics</span>
+        <span>ECE</span>
+        <span>Civil Engineering</span>
+        <span><strong>UNSTOP</strong> Hackathons</span>
+      </div>
+    </div>
+
     <section id="features" class="features-section">
       <div class="container">
-        <div style="text-align: center; max-width: 640px; margin: 0 auto 32px;">
-          <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Everything You Need to Form Balanced Teams</h2>
-          <p style="color: var(--color-text-secondary);">
+        <div class="q-reveal" style="text-align: center; max-width: 640px; margin: 0 auto 36px;">
+          <span class="q-mono-pill" style="margin-bottom: 12px;">Platform Capabilities</span>
+          <h2 style="font-size: 1.9rem; margin-bottom: 8px; color: #FFFFFF;">Everything You Need to Form Balanced Teams</h2>
+          <p style="color: rgba(255, 255, 255, 0.68);">
             Stop relying on scattered group chats. Present your skills clearly and collaborate across departments.
           </p>
         </div>
 
         <div class="features-grid">
-          <article class="card">
+          <article class="card q-reveal">
             <span class="chip" style="margin-bottom: 12px;">01</span>
-            <h3>Discover Talent</h3>
-            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+            <h3 style="color: #FFFFFF;">Discover Talent</h3>
+            <p style="color: rgba(255, 255, 255, 0.68); margin-bottom: 0;">
               Search and filter peers by department, technical skills, and shared competition interests with clear student profiles.
             </p>
           </article>
 
-          <article class="card">
+          <article class="card q-reveal">
             <span class="chip" style="margin-bottom: 12px;">02</span>
-            <h3>Collaborate</h3>
-            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+            <h3 style="color: #FFFFFF;">Collaborate</h3>
+            <p style="color: rgba(255, 255, 255, 0.68); margin-bottom: 0;">
               Send focused collaboration requests, invite teammates into structured rosters, and track role coverage for your squad.
             </p>
           </article>
 
-          <article class="card">
+          <article class="card q-reveal">
             <span class="chip" style="margin-bottom: 12px;">03</span>
-            <h3>Find Opportunities</h3>
-            <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+            <h3 style="color: #FFFFFF;">Find Opportunities</h3>
+            <p style="color: rgba(255, 255, 255, 0.68); margin-bottom: 0;">
               Publish upcoming hackathons, project showcases, and ideathons with clear deadlines and the exact roles your team needs.
             </p>
           </article>
@@ -130,10 +159,11 @@
       </div>
     </section>
 
-    <section id="about" class="container" style="padding-bottom: 32px;">
-      <div class="card" style="background-color: var(--color-lavender-bg); border-color: transparent;">
-        <h2 style="margin-bottom: 8px;">About UniSync</h2>
-        <p style="color: var(--color-text-secondary); margin-bottom: 0;">
+    <section id="about" class="container" style="padding-bottom: 40px;">
+      <div class="card q-about-card q-reveal">
+        <span class="q-mono-pill" style="margin-bottom: 10px;">About</span>
+        <h2 style="margin-bottom: 8px; color: #FFFFFF;">About UniSync</h2>
+        <p style="color: rgba(255, 255, 255, 0.72); margin-bottom: 0;">
           UniSync is an independent semester mini-project prototype built with plain HTML, CSS, JavaScript, Node.js, Express, and MySQL 8. All demonstration accounts use synthetic sample data.
         </p>
       </div>
@@ -146,9 +176,9 @@
         <strong style="color: #FFFFFF;">UniSync</strong> — Connect Minds. Create Futures.
       </div>
       <div style="display: flex; gap: 16px; font-size: 0.9rem;">
-        <a href="login.html" style="color: #D7DCF5;">Login</a>
-        <a href="register.html" style="color: #D7DCF5;">Sign Up</a>
-        <a href="#features" style="color: #D7DCF5;">Features</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Sign Up</a>
+        <a href="#features">Features</a>
       </div>
     </div>
   </footer>
