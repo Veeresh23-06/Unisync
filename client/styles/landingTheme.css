@@ -315,3 +315,58 @@ body.landing-quantum {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ---------------- Enhanced White & Violet Landing Animations ---------------- */
+.landing-quantum .hero-section {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(109, 40, 217, 0.18), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(217, 70, 239, 0.15), transparent 44%),
+    linear-gradient(165deg, #FFFFFF 0%, #F5F0FF 52%, #EDE4FF 100%);
+}
+
+.landing-quantum .hero-title-accent {
+  background: linear-gradient(95deg, #4C1D95 0%, #7E5EFF 35%, #D946EF 70%, #6D28D9 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wvGradientShift 6s ease-in-out infinite;
+}
+
+@keyframes wvGradientShift {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+.landing-quantum .hero-floating-chip {
+  animation: wvChipFloat 4.8s ease-in-out infinite;
+}
+
+.landing-quantum .hero-floating-chip:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.landing-quantum .hero-floating-chip:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+.landing-quantum .hero-floating-chip:nth-child(4) {
+  animation-delay: 1.8s;
+}
+
+@keyframes wvChipFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.landing-quantum .features-grid .card:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.landing-quantum .features-grid .card:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.landing-quantum .features-grid .card:nth-child(3) {
+  transition-delay: 0.25s;
+}

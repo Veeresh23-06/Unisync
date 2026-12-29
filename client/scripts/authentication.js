@@ -358,3 +358,37 @@ function bindAuthRollingTransition(expectedIncomingFlag, incomingClass, switchLi
     });
   }
 }
+
+// Animate page-exit smoothly when clicking internal .html links (excluding hash links, new tabs, and auth roll links).
+function bindSmoothPageTransitions() {
+  document.addEventListener("click", function onDocumentLinkClick(event) {
+    const link = event.target.closest("a[href]");
+    if (!link) {
+      return;
+    }
+
+    if (
+      link.id === "switchToRegisterLink" ||
+      link.id === "switchToLoginLink" ||
+      link.target === "_blank" ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey
+    ) {
+      return;
+    }
+
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("/api/")) {
+      return;
+    }
+
+    event.preventDefault();
+    document.body.classList.add("is-page-leaving");
+    window.setTimeout(function navigateAfterLeave() {
+      window.location.href = href;
+    }, 180);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", bindSmoothPageTransitions);

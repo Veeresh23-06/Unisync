@@ -58,4 +58,20 @@ function initializeLandingRevealAnimations() {
 document.addEventListener("DOMContentLoaded", function onLandingReady() {
   checkExistingSessionForNavbar();
   initializeLandingRevealAnimations();
+
+  document.addEventListener("click", function onLandingNavClick(event) {
+    const link = event.target.closest("a[href]");
+    if (!link || link.target === "_blank" || event.metaKey || event.ctrlKey) {
+      return;
+    }
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("/api/")) {
+      return;
+    }
+    event.preventDefault();
+    document.body.classList.add("is-page-leaving");
+    window.setTimeout(function go() {
+      window.location.href = href;
+    }, 180);
+  });
 });

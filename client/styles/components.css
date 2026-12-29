@@ -202,7 +202,7 @@
 }
 
 .welcome-banner {
-  background: linear-gradient(125deg, #004182 0%, #0A66C2 100%);
+  background: linear-gradient(125deg, #4C1D95 0%, #6D28D9 60%, #9333EA 100%);
   color: var(--color-text-inverse);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
@@ -307,7 +307,7 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #0A66C2, #004182);
+  background: linear-gradient(135deg, #6D28D9, #9333EA);
   color: var(--color-text-inverse);
   font-weight: 700;
   font-size: 0.95rem;
@@ -850,7 +850,7 @@
 
 .li-profile-cover {
   height: 58px;
-  background: linear-gradient(135deg, #A0B4B7 0%, #BFD3E6 55%, #0A66C2 100%);
+  background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 55%, #A855F7 100%);
 }
 
 .li-profile-body {
@@ -967,7 +967,7 @@
 
 .li-person-cover {
   height: 56px;
-  background: linear-gradient(125deg, #1E3A5F 0%, #0A66C2 60%, #70B5F9 100%);
+  background: linear-gradient(125deg, #4C1D95 0%, #6D28D9 60%, #C084FC 100%);
 }
 
 .li-person-body {
@@ -984,4 +984,28 @@
   height: 68px;
   margin-top: -34px;
   border: 2px solid var(--color-surface);
+}
+
+/* ---------------- Smooth Page-Switch Animations ---------------- */
+@keyframes pageEnterFadeSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main,
+.app-content {
+  animation: pageEnterFadeSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.is-page-leaving main,
+body.is-page-leaving .app-content {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
