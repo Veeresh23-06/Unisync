@@ -1,62 +1,64 @@
-/* Quantum-inspired dark obsidian, violet/magenta glow, Fragment Mono + Inter theme for landing-page.html */
+/* White & Violet Quantum-inspired theme (Fragment Mono + Inter, soft violet glow, smooth animations) */
 
 :root {
-  --q-bg: #020202;
-  --q-bg-elevated: #0E0F11;
-  --q-surface: #181818;
-  --q-glass: rgba(255, 255, 255, 0.04);
-  --q-glass-hover: rgba(255, 255, 255, 0.08);
-  --q-border: rgba(255, 255, 255, 0.14);
-  --q-border-strong: rgba(255, 255, 255, 0.24);
-  --q-violet: #7E5EFF;
-  --q-orchid: #D35CFF;
-  --q-gold: #FAD878;
-  --q-text: #FFFFFF;
-  --q-text-muted: rgba(255, 255, 255, 0.68);
-  --q-text-subtle: rgba(255, 255, 255, 0.52);
-  --q-mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --wv-bg: #FFFFFF;
+  --wv-bg-soft: #FAF8FF;
+  --wv-bg-tint: #F3EEFF;
+  --wv-surface: #FFFFFF;
+  --wv-border: #E5DDFB;
+  --wv-border-strong: #C9B8F7;
+  --wv-violet-deep: #4C1D95;
+  --wv-violet: #6D28D9;
+  --wv-violet-bright: #7E5EFF;
+  --wv-orchid: #A855F7;
+  --wv-magenta: #D946EF;
+  --wv-text: #1B1136;
+  --wv-text-muted: #524873;
+  --wv-text-subtle: #736896;
+  --wv-mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body.landing-quantum {
-  background-color: var(--q-bg);
-  color: var(--q-text);
+  background-color: var(--wv-bg);
+  color: var(--wv-text);
   overflow-x: hidden;
 }
 
-/* Sticky frosted-glass navbar */
+/* Sticky frosted-white navbar */
 .landing-quantum .landing-navbar {
-  background-color: rgba(2, 2, 2, 0.72);
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--q-border);
+  border-bottom: 1px solid var(--wv-border);
 }
 
 .landing-quantum .brand-mark {
-  color: var(--q-text);
+  color: var(--wv-text);
 }
 
 .landing-quantum .brand-icon {
-  background: linear-gradient(135deg, var(--q-violet), var(--q-orchid));
-  box-shadow: 0 0 20px rgba(126, 94, 255, 0.45);
+  background: linear-gradient(135deg, var(--wv-violet), var(--wv-orchid));
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.32);
 }
 
 .landing-quantum .landing-nav-links a {
-  color: var(--q-text-muted);
+  color: var(--wv-text-muted);
   transition: color 0.2s ease;
 }
 
 .landing-quantum .landing-nav-links a:hover {
-  color: var(--q-text);
+  color: var(--wv-violet);
 }
 
-/* Hero with animated cosmic nebula orbs + subtle grid */
+/* Hero with soft white-to-lavender radial aura + subtle grid */
 .landing-quantum .hero-section {
   position: relative;
-  background: radial-gradient(circle at 18% 20%, rgba(126, 94, 255, 0.24), transparent 46%),
-              radial-gradient(circle at 82% 28%, rgba(211, 92, 255, 0.18), transparent 44%),
-              radial-gradient(circle at 50% 90%, rgba(250, 216, 120, 0.08), transparent 40%),
-              var(--q-bg);
-  border-bottom: 1px solid var(--q-border);
+  background:
+    radial-gradient(circle at 16% 18%, rgba(126, 94, 255, 0.14), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(217, 70, 239, 0.11), transparent 44%),
+    radial-gradient(circle at 50% 95%, rgba(168, 85, 247, 0.08), transparent 45%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--wv-bg-soft) 100%);
+  border-bottom: 1px solid var(--wv-border);
   padding: 72px 0 64px;
   overflow: hidden;
 }
@@ -66,8 +68,8 @@ body.landing-quantum {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(109, 40, 217, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 40, 217, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
   pointer-events: none;
@@ -76,8 +78,8 @@ body.landing-quantum {
 .q-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.45;
+  filter: blur(75px);
+  opacity: 0.42;
   pointer-events: none;
   animation: qOrbFloat 11s ease-in-out infinite alternate;
 }
@@ -85,7 +87,7 @@ body.landing-quantum {
 .q-orb-violet {
   width: 340px;
   height: 340px;
-  background: var(--q-violet);
+  background: #C4B5FD;
   top: -90px;
   left: -80px;
 }
@@ -93,42 +95,38 @@ body.landing-quantum {
 .q-orb-orchid {
   width: 300px;
   height: 300px;
-  background: var(--q-orchid);
+  background: #F0ABFC;
   bottom: -80px;
   right: 6%;
   animation-delay: -4s;
 }
 
 @keyframes qOrbFloat {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    transform: translate(28px, -22px) scale(1.08);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(28px, -22px) scale(1.08); }
 }
 
 .q-mono-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--q-mono);
+  font-family: var(--wv-mono);
   font-size: 0.74rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
-  background: var(--q-glass);
-  border: 1px solid var(--q-border-strong);
-  color: var(--q-gold);
+  background: var(--wv-bg-tint);
+  border: 1px solid var(--wv-border-strong);
+  color: var(--wv-violet);
 }
 
 .q-mono-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--q-gold);
-  box-shadow: 0 0 10px var(--q-gold);
+  background: var(--wv-orchid);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
   animation: qPulse 2s ease-in-out infinite;
 }
 
@@ -138,72 +136,85 @@ body.landing-quantum {
 }
 
 .landing-quantum .hero-title {
-  color: var(--q-text);
-  font-weight: 700;
+  color: var(--wv-text);
+  font-weight: 800;
   letter-spacing: -0.035em;
 }
 
 .landing-quantum .hero-title-accent {
-  background: linear-gradient(95deg, #FFFFFF 0%, var(--q-orchid) 52%, var(--q-violet) 100%);
+  background: linear-gradient(95deg, var(--wv-violet-deep) 0%, var(--wv-violet-bright) 52%, var(--wv-magenta) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .landing-quantum .hero-subtext {
-  color: var(--q-text-muted);
+  color: var(--wv-text-muted);
 }
 
-/* Quantum Glowing Buttons */
+/* White & Violet Buttons */
 .landing-quantum .button-primary {
-  background: linear-gradient(135deg, var(--q-violet) 0%, var(--q-orchid) 100%);
+  background: linear-gradient(135deg, var(--wv-violet) 0%, var(--wv-violet-bright) 60%, var(--wv-orchid) 100%);
   color: #FFFFFF;
   border: none;
-  box-shadow: 0 6px 24px rgba(126, 94, 255, 0.35);
+  box-shadow: 0 6px 20px rgba(109, 40, 217, 0.28);
 }
 
 .landing-quantum .button-primary:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 10px 30px rgba(211, 92, 255, 0.45);
+  box-shadow: 0 10px 26px rgba(126, 94, 255, 0.38);
 }
 
 .landing-quantum .button-secondary {
-  background: var(--q-glass);
-  color: var(--q-text);
-  border: 1px solid var(--q-border-strong);
+  background: #FFFFFF;
+  color: var(--wv-violet);
+  border: 1px solid var(--wv-border-strong);
 }
 
 .landing-quantum .button-secondary:hover:not(:disabled) {
-  background: var(--q-glass-hover);
-  border-color: var(--q-violet);
+  background: var(--wv-bg-tint);
+  border-color: var(--wv-violet);
 }
 
-/* Visual preview panel on right */
+/* Right Hero Visual Card (Rich Violet Gradient Showcase) */
 .landing-quantum .hero-visual-panel {
-  background: linear-gradient(160deg, rgba(24, 24, 24, 0.92) 0%, rgba(14, 15, 17, 0.96) 100%);
-  border: 1px solid var(--q-border-strong);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(126, 94, 255, 0.16);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(145deg, #2E1065 0%, #5B21B6 52%, #7E5EFF 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 50px rgba(76, 29, 149, 0.25);
+  color: #FFFFFF;
+}
+
+.landing-quantum .hero-visual-panel .q-mono-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #F5F3FF;
+}
+
+.landing-quantum .hero-visual-panel h2 {
+  color: #FFFFFF;
+}
+
+.landing-quantum .hero-visual-panel p {
+  color: #EDE9FE;
 }
 
 .landing-quantum .hero-floating-chip {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--q-border);
-  color: var(--q-text);
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: var(--wv-text);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .landing-quantum .hero-floating-chip:hover {
   transform: translateY(-3px);
-  border-color: var(--q-violet);
-  background: rgba(126, 94, 255, 0.14);
+  box-shadow: 0 10px 22px rgba(46, 16, 101, 0.25);
 }
 
 /* Department Marquee Strip */
 .q-marquee-strip {
-  border-bottom: 1px solid var(--q-border);
-  background: var(--q-bg-elevated);
-  padding: 14px 0;
+  border-bottom: 1px solid var(--wv-border);
+  background: var(--wv-bg-tint);
+  padding: 13px 0;
   overflow: hidden;
   white-space: nowrap;
 }
@@ -212,15 +223,15 @@ body.landing-quantum {
   display: inline-flex;
   gap: 36px;
   animation: qMarquee 26s linear infinite;
-  font-family: var(--q-mono);
+  font-family: var(--wv-mono);
   font-size: 0.78rem;
-  color: var(--q-text-subtle);
+  color: var(--wv-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .q-marquee-track span strong {
-  color: var(--q-gold);
+  color: var(--wv-violet);
 }
 
 @keyframes qMarquee {
@@ -228,48 +239,69 @@ body.landing-quantum {
   100% { transform: translateX(-50%); }
 }
 
-/* Feature Cards & About Card */
+/* Feature Cards & About Section */
 .landing-quantum .features-section {
-  background: var(--q-bg);
+  background: var(--wv-bg);
+}
+
+.landing-quantum .q-section-heading {
+  color: var(--wv-text);
+}
+
+.landing-quantum .q-section-subtext {
+  color: var(--wv-text-muted);
 }
 
 .landing-quantum .card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid var(--q-border);
-  color: var(--q-text);
+  background: var(--wv-surface);
+  border: 1px solid var(--wv-border);
+  color: var(--wv-text);
+  box-shadow: 0 4px 18px rgba(109, 40, 217, 0.05);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .landing-quantum .card:hover {
   transform: translateY(-5px);
-  border-color: rgba(126, 94, 255, 0.6);
-  box-shadow: 0 18px 40px rgba(126, 94, 255, 0.14);
+  border-color: var(--wv-violet-bright);
+  box-shadow: 0 16px 36px rgba(109, 40, 217, 0.12);
+}
+
+.landing-quantum .card h3 {
+  color: var(--wv-text);
+}
+
+.landing-quantum .card p {
+  color: var(--wv-text-muted);
 }
 
 .landing-quantum .chip {
-  font-family: var(--q-mono);
-  background: rgba(126, 94, 255, 0.18);
-  color: #D7CCFF;
-  border: 1px solid rgba(126, 94, 255, 0.38);
+  font-family: var(--wv-mono);
+  background: var(--wv-bg-tint);
+  color: var(--wv-violet);
+  border: 1px solid var(--wv-border-strong);
 }
 
 .landing-quantum .q-about-card {
-  background: linear-gradient(135deg, rgba(126, 94, 255, 0.14) 0%, rgba(211, 92, 255, 0.08) 100%);
-  border: 1px solid rgba(126, 94, 255, 0.35);
+  background: linear-gradient(135deg, #FAF8FF 0%, #F3EEFF 100%);
+  border: 1px solid var(--wv-border-strong);
+}
+
+.landing-quantum .q-about-card h2 {
+  color: var(--wv-text);
 }
 
 .landing-quantum .landing-footer {
-  background-color: var(--q-bg-elevated);
-  border-top: 1px solid var(--q-border);
-  color: var(--q-text-muted);
+  background: linear-gradient(135deg, #1B1136 0%, #2E1065 100%);
+  border-top: 1px solid var(--wv-border);
+  color: #DDD6FE;
 }
 
 .landing-quantum .landing-footer a {
-  color: var(--q-text-muted);
+  color: #DDD6FE;
 }
 
 .landing-quantum .landing-footer a:hover {
-  color: var(--q-text);
+  color: #FFFFFF;
 }
 
 /* Scroll-reveal entrance animation */
@@ -283,4 +315,3 @@ body.landing-quantum {
   opacity: 1;
   transform: translateY(0);
 }
-
