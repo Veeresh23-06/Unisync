@@ -21,6 +21,8 @@ function getDatabasePool() {
     password: settings.databasePassword,
     database: settings.databaseName,
     allowPublicKeyRetrieval: isLocalHost,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10000,
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0

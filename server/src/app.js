@@ -6,6 +6,7 @@ const {
   getEnvironmentSettings,
   assertRequiredSettings
 } = require("./configuration/environmentSettings");
+const { ensureDatabaseSchema } = require("./configuration/databaseSchema");
 const { generalApiRateLimiter } = require("./middleware/rateLimiter");
 const { csrfProtection } = require("./middleware/csrfProtection");
 const { notFoundHandler } = require("./middleware/notFoundHandler");
@@ -97,14 +98,21 @@ function createApplication() {
   return app;
 }
 
-// Validate required environment variables and start listening for HTTP requests.
-function startServer() {
+// Validate required environment variables, ensure schema exists, and start listening for HTTP requests.
+async function startServer() {
   assertRequiredSettings();
 
   const settings = getEnvironmentSettings();
   const app = createApplication();
 
-  app.listen(settings.port, function onServerStarted() {
+  try {
+    await ensureDatabaseSchema();
+    console.log("Database schema verified.");
+  } catch (error) {
+    console.error("Database schema initialization warning:", error.message);
+  }
+
+  app.listen(settings.port, "0.0.0.0", function onServerStarted() {
     console.log("UniSync API server listening on port " + settings.port);
   });
 }
