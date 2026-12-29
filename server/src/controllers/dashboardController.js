@@ -59,7 +59,7 @@ async function findSuggestedTeammates(userId, userDepartmentId) {
   }
 
   if (suggestions.length < 5 && userDepartmentId) {
-    const remainingSlots = 5 - suggestions.length;
+    const remainingSlots = Math.max(1, Math.min(5, Math.trunc(5 - suggestions.length)));
     const excludedIds = Array.from(selectedIds);
     const excludedPlaceholders = excludedIds.map(function buildPlaceholder() {
       return "?";
@@ -85,8 +85,8 @@ async function findSuggestedTeammates(userId, userDepartmentId) {
               OR (bu.blocker_id = sp.user_id AND bu.blocked_id = ?)
          )
        ORDER BY sp.full_name ASC
-       LIMIT ?`,
-      [userDepartmentId, ...excludedIds, userId, userId, remainingSlots]
+       LIMIT ${remainingSlots}`,
+      [userDepartmentId, ...excludedIds, userId, userId]
     );
 
     for (const row of crossDeptRows) {

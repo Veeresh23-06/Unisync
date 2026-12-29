@@ -196,7 +196,11 @@ async function ensureDatabaseSchema() {
   const pool = getDatabasePool();
 
   for (const statement of TABLE_STATEMENTS) {
-    await pool.query(statement);
+    try {
+      await pool.query(statement);
+    } catch (err) {
+      console.error("Schema statement warning:", err.message);
+    }
   }
 
   const [columns] = await pool.query("SHOW COLUMNS FROM student_profiles");

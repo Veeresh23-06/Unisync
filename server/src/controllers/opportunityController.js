@@ -181,8 +181,8 @@ async function listOpportunities(request, response, next) {
        JOIN departments d ON d.id = sp.department_id
        WHERE ${whereClause}
        ORDER BY o.status ASC, o.deadline ASC, o.created_at DESC
-       LIMIT ? OFFSET ?`,
-      [...parameters, limit, offset]
+       LIMIT ${Math.max(1, Math.min(20, Math.trunc(Number(limit))))} OFFSET ${Math.max(0, Math.trunc(Number(offset)))}`,
+      parameters
     );
 
     const opportunityIds = rows.map(function getOppId(row) {

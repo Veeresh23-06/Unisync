@@ -211,8 +211,8 @@ async function searchProfiles(request, response, next) {
        JOIN departments d ON d.id = sp.department_id
        WHERE ${whereClause}
        ORDER BY sp.full_name ASC
-       LIMIT ? OFFSET ?`,
-      [...parameters, limit, offset]
+       LIMIT ${Math.max(1, Math.min(20, Math.trunc(Number(limit))))} OFFSET ${Math.max(0, Math.trunc(Number(offset)))}`,
+      parameters
     );
 
     const profiles = await attachSkillsAndInterests(profileRows, false);
