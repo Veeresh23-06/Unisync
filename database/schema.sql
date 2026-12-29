@@ -122,6 +122,7 @@ CREATE TABLE IF NOT EXISTS opportunities (
   title VARCHAR(160) NOT NULL,
   description TEXT NOT NULL,
   event_name VARCHAR(160) NULL,
+  external_url VARCHAR(255) NULL,
   deadline DATE NULL,
   status ENUM('open', 'closed') NOT NULL DEFAULT 'open',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

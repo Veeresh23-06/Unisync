@@ -92,19 +92,20 @@ async function fetchRolesByOpportunityIds(opportunityIds) {
 async function createOpportunity(request, response, next) {
   try {
     const ownerId = request.user.id;
-    const { title, description, eventName, deadline, roles } = request.body;
+    const { title, description, eventName, externalUrl, deadline, roles } = request.body;
 
     const opportunityId = await runInTransaction(async function insertOpportunity(
       connection
     ) {
       const [result] = await connection.execute(
-        `INSERT INTO opportunities (owner_id, title, description, event_name, deadline, status)
-         VALUES (?, ?, ?, ?, ?, 'open')`,
+        `INSERT INTO opportunities (owner_id, title, description, event_name, external_url, deadline, status)
+         VALUES (?, ?, ?, ?, ?, ?, 'open')`,
         [
           ownerId,
           title,
           description,
           eventName ? eventName : null,
+          externalUrl ? externalUrl.trim() : null,
           deadline.trim()
         ]
       );
@@ -172,6 +173,7 @@ async function listOpportunities(request, response, next) {
          o.title,
          o.description,
          o.event_name AS eventName,
+         o.external_url AS externalUrl,
          DATE_FORMAT(o.deadline, '%Y-%m-%d') AS deadline,
          o.status,
          o.created_at AS createdAt
@@ -229,6 +231,7 @@ async function getOpportunityById(request, response, next, statusCode = 200) {
          o.title,
          o.description,
          o.event_name AS eventName,
+         o.external_url AS externalUrl,
          DATE_FORMAT(o.deadline, '%Y-%m-%d') AS deadline,
          o.status,
          o.created_at AS createdAt

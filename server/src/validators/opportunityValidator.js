@@ -72,6 +72,26 @@ function validateRolesArray(rolesList) {
   return true;
 }
 
+// Validate optional external event URL (e.g. Unstop, Devfolio, or official hackathon page).
+function validateOptionalEventUrl(value) {
+  if (value === undefined || value === null || value === "") {
+    return true;
+  }
+  if (typeof value !== "string" || value.trim().length > 255) {
+    throw new Error("Event link must be 255 characters or fewer.");
+  }
+  let parsed;
+  try {
+    parsed = new URL(value.trim());
+  } catch (error) {
+    throw new Error("Please enter a valid http or https event URL.");
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    throw new Error("Event link must start with http:// or https://.");
+  }
+  return true;
+}
+
 // Validation rules for POST /api/opportunities.
 const createOpportunityRules = [
   body("title")
@@ -93,6 +113,8 @@ const createOpportunityRules = [
     .trim()
     .isLength({ max: 160 })
     .withMessage("Event name must be 160 characters or fewer."),
+
+  body("externalUrl").optional({ nullable: true }).custom(validateOptionalEventUrl),
 
   body("deadline")
     .notEmpty()
@@ -158,6 +180,8 @@ const updateOpportunityRules = [
     .trim()
     .isLength({ max: 160 })
     .withMessage("Event name must be 160 characters or fewer."),
+
+  body("externalUrl").optional({ nullable: true }).custom(validateOptionalEventUrl),
 
   body("deadline").optional().custom(validateFutureDateString),
 

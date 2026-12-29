@@ -123,6 +123,7 @@ async function handleCreateOpportunitySubmit(event) {
     const payload = {
       title: document.getElementById("titleInput").value.trim(),
       eventName: document.getElementById("eventNameInput").value.trim(),
+      externalUrl: document.getElementById("externalUrlInput").value.trim(),
       deadline: document.getElementById("deadlineInput").value,
       description: document.getElementById("descriptionInput").value.trim(),
       roles: collectRoleEntries()

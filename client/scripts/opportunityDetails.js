@@ -112,6 +112,14 @@ function renderOpportunity(opportunity) {
     opportunity.status === "open" ? "badge badge-success" : "badge badge-warning";
   badge.textContent = opportunity.status === "open" ? "Open" : "Closed";
 
+  const unstopLink = document.getElementById("unstopRegisterLink");
+  if (unstopLink) {
+    unstopLink.href =
+      getSafeHttpUrl(opportunity.externalUrl) ||
+      "https://unstop.com/hackathons?search=" +
+        encodeURIComponent(opportunity.eventName || opportunity.title);
+  }
+
   const ownerLink = document.getElementById("opportunityOwnerLink");
   ownerLink.href = "student-profile.html?id=" + encodeURIComponent(opportunity.ownerId);
   ownerLink.textContent =

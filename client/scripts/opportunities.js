@@ -99,7 +99,22 @@ function createOpportunityCard(opportunity) {
 
   const footerRow = document.createElement("div");
   footerRow.style.display = "flex";
-  footerRow.style.justifyContent = "flex-end";
+  footerRow.style.justifyContent = "space-between";
+  footerRow.style.alignItems = "center";
+  footerRow.style.gap = "8px";
+  footerRow.style.flexWrap = "wrap";
+
+  const unstopUrl =
+    getSafeHttpUrl(opportunity.externalUrl) ||
+    "https://unstop.com/hackathons?search=" + encodeURIComponent(opportunity.eventName || opportunity.title);
+
+  const unstopLink = document.createElement("a");
+  unstopLink.href = unstopUrl;
+  unstopLink.target = "_blank";
+  unstopLink.rel = "noopener noreferrer";
+  unstopLink.className = "button button-secondary button-sm";
+  unstopLink.textContent = "Register on Unstop \u2197";
+  footerRow.appendChild(unstopLink);
 
   const viewLink = document.createElement("a");
   viewLink.href = "opportunity-details.html?id=" + encodeURIComponent(opportunity.id);
