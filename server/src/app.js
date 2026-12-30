@@ -72,9 +72,72 @@ function createApplication() {
   app.get("/favicon.ico", function redirectFavicon(request, response) {
     response.redirect(302, "/favicon.svg");
   });
-  app.get("/", function redirectRoot(request, response) {
-    response.redirect(302, "/pages/landing-page.html");
+
+  const pagesDirectory = path.join(clientDirectory, "pages");
+  const CLEAN_ROUTE_FILES = {
+    "/": "landing-page.html",
+    "/home": "dashboard.html",
+    "/dashboard": "dashboard.html",
+    "/network": "discover-students.html",
+    "/discover": "discover-students.html",
+    "/opportunities": "opportunities.html",
+    "/opportunity": "opportunity-details.html",
+    "/create-opportunity": "create-opportunity.html",
+    "/teams": "my-teams.html",
+    "/team": "team-details.html",
+    "/notifications": "notifications.html",
+    "/profile": "student-profile.html",
+    "/edit-profile": "edit-my-profile.html",
+    "/settings": "settings.html",
+    "/report": "report-content.html",
+    "/login": "login.html",
+    "/register": "register.html"
+  };
+
+  const FILE_TO_CLEAN_URL = {
+    "landing-page.html": "/",
+    "dashboard.html": "/home",
+    "discover-students.html": "/network",
+    "opportunities.html": "/opportunities",
+    "opportunity-details.html": "/opportunity",
+    "create-opportunity.html": "/create-opportunity",
+    "my-teams.html": "/teams",
+    "team-details.html": "/team",
+    "notifications.html": "/notifications",
+    "student-profile.html": "/profile",
+    "edit-my-profile.html": "/edit-profile",
+    "settings.html": "/settings",
+    "report-content.html": "/report",
+    "login.html": "/login",
+    "register.html": "/register"
+  };
+
+  // Redirect legacy /pages/*.html and /*.html URLs to clean URLs while preserving query strings.
+  app.use(function redirectLegacyHtmlUrls(request, response, next) {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return next();
+    }
+    const cleanPath = request.path;
+    let fileName = null;
+    if (cleanPath.startsWith("/pages/") && cleanPath.endsWith(".html")) {
+      fileName = cleanPath.slice("/pages/".length);
+    } else if (cleanPath.startsWith("/") && cleanPath.endsWith(".html")) {
+      fileName = cleanPath.slice(1);
+    }
+    if (fileName && FILE_TO_CLEAN_URL[fileName]) {
+      const qIndex = request.originalUrl.indexOf("?");
+      const querySuffix = qIndex !== -1 ? request.originalUrl.slice(qIndex) : "";
+      return response.redirect(302, FILE_TO_CLEAN_URL[fileName] + querySuffix);
+    }
+    return next();
   });
+
+  for (const [routePath, htmlFile] of Object.entries(CLEAN_ROUTE_FILES)) {
+    app.get(routePath, function serveCleanPage(request, response) {
+      response.sendFile(path.join(pagesDirectory, htmlFile));
+    });
+  }
+
   app.use(express.static(clientDirectory));
 
   app.get("/api/health", handleHealthCheck);
