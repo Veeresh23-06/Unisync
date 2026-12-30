@@ -241,7 +241,7 @@ body.landing-quantum {
 
 /* Feature Cards & About Section */
 .landing-quantum .features-section {
-  background: var(--wv-bg);
+  background: transparent;
 }
 
 .landing-quantum .q-section-heading {

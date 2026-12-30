@@ -19,10 +19,10 @@
   --color-surface: rgba(255, 255, 255, 0.92);
   --color-border: rgba(124, 58, 237, 0.14);
 
-  /* Text colors (crisp modern contrast) */
-  --color-text-primary: #14112B;
-  --color-text-secondary: #47416A;
-  --color-text-muted: #6E6791;
+  /* Text colors (ultra-crisp high contrast) */
+  --color-text-primary: #0F0A24;
+  --color-text-secondary: #342E54;
+  --color-text-muted: #524B75;
   --color-text-inverse: #FFFFFF;
 
   /* Semantic status colors */
@@ -35,6 +35,7 @@
 
   /* Typography */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
 
   /* Bento Radii & luminous elevation */
   --radius-sm: 10px;
@@ -74,15 +75,32 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--color-text-primary);
-  background-color: var(--color-page-bg);
+  background-color: #EFEAFE;
   background-image:
-    radial-gradient(at 8% 4%, rgba(124, 58, 237, 0.14) 0px, transparent 42%),
-    radial-gradient(at 92% 10%, rgba(6, 182, 212, 0.13) 0px, transparent 40%),
-    radial-gradient(at 82% 88%, rgba(249, 115, 22, 0.11) 0px, transparent 44%),
-    radial-gradient(at 14% 92%, rgba(236, 72, 153, 0.09) 0px, transparent 40%);
+    radial-gradient(rgba(109, 40, 217, 0.14) 1px, transparent 1px),
+    radial-gradient(circle at 6% 8%, rgba(124, 58, 237, 0.28) 0px, transparent 38%),
+    radial-gradient(circle at 94% 12%, rgba(6, 182, 212, 0.26) 0px, transparent 36%),
+    radial-gradient(circle at 84% 88%, rgba(249, 115, 22, 0.22) 0px, transparent 40%),
+    radial-gradient(circle at 12% 90%, rgba(236, 72, 153, 0.2) 0px, transparent 38%),
+    linear-gradient(145deg, #F5F1FF 0%, #ECFEFF 50%, #FFF4ED 100%);
+  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
-  line-height: 1.55;
+  line-height: 1.58;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .card-title, .brand-mark, .network-big-number {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-weight: 800;
+}
+
+h2, .card-title {
+  font-weight: 700;
 }
 
 a {
