@@ -1297,3 +1297,42 @@ body.is-page-leaving .app-content {
     radial-gradient(at 75% 85%, rgba(249, 115, 22, 0.16) 0px, transparent 44%),
     radial-gradient(at 20% 85%, rgba(236, 72, 153, 0.15) 0px, transparent 42%);
 }
+
+/* ---------------- Modern Styled File Upload Inputs ---------------- */
+input[type="file"].form-input {
+  padding: 6px 10px;
+  background: linear-gradient(135deg, #FAF8FF 0%, #F0FDFE 100%);
+  border: 1.5px dashed rgba(124, 58, 237, 0.38);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="file"].form-input:hover {
+  border-color: var(--color-primary);
+  background: linear-gradient(135deg, #F3EEFF 0%, #E0F7FA 100%);
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.14);
+}
+
+input[type="file"].form-input::file-selector-button {
+  margin-right: 12px;
+  padding: 7px 15px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.24);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="file"].form-input::file-selector-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.34);
+}
